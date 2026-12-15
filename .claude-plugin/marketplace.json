@@ -8,7 +8,7 @@
   "plugins": [
     {
       "name": "temenara",
-      "source": "./",
+      "source": "./temenara",
       "description": "Practice admin for therapists in private practice: waiting list, diary, invoices, tax prep and renewals."
     }
   ]

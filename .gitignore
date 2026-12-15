@@ -6,4 +6,4 @@ __pycache__/
 *.plugin
 skills/email-client/scripts/out/
 docs/handoffs/
-scripts/private-terms.txt
+dev-tools/private-terms.txt
