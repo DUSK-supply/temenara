@@ -8,7 +8,7 @@ How to read the **Use** column:
 - **Called on**: the plugin skill invokes it by name (with the Skill tool) for that step, and the practice rules still apply on top: codes only, no clinical content, the practitioner's yes before anything outward.
 - **Not used**: not part of the plugin's way of working, with the reason.
 
-Whenever a companion skill would send, post, publish, delete, pay or file, Temenara rules win and the guard still asks or refuses.
+Whenever a companion skill would send, post, publish, delete, pay or file, Temenara rules win and the practitioner's approval is still needed (practice-guardrails, section 5).
 
 ## Email and client communication
 

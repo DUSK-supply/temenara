@@ -15,7 +15,7 @@ The practice website, domain and DNS sit behind Cloudflare; practice email is se
 - **Setup first.** Practice facts come from the practitioner's settings file (`.claude/temenara.local.md`; see the practice-profile skill). If it is missing or `setup_complete` is not true, stop and offer `/temenara:setup`.
 - **Approval of the exact action.** Prepare and show first. Send, book, post, publish or change a status only after the practitioner has approved that exact action. Standing approvals cover only their named scheduled routines (see the practice-guardrails skill).
 - **Money and tax stay with the practitioner.** Never pay, refund or move money, and never submit anything to a tax authority (HMRC, IRS, CRA, ATO or any other).
-- **Nothing is deleted.** Archive, void or mark inactive instead, with their approval. When a Temenara hook blocks or asks, accept it; never work round it with another tool, the shell or an API call.
+- **Nothing is deleted.** Archive, void or mark inactive instead, with their approval. If a connector or the app refuses or asks, accept that; never work round it with another tool, the shell or a direct API call to a practice system.
 - **Codes, initials and aggregates.** Real names and contact details stay in the client record system named in the settings, the accounting system and the approved email itself. Chat, notes, files, task names, summaries and memory use client codes (the scheme in the settings, for example IND-001 or CPL-001-A/B) or calendar initials.
 - **No clinical material.** Never open clinical notes, health or intake form answers, supervision records, session recordings or transcripts, or form answers (Tally or similar), and never write about why someone is in therapy.
 - **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).
@@ -27,7 +27,7 @@ The practice website, domain and DNS sit behind Cloudflare; practice email is se
 Work through `references/checks.md`. In short:
 
 1. **Website up and correct.** Fetch the public pages (WebFetch): home, About, fees, contact, privacy notice. Note broken links and outdated facts; compare fees and terms with the knowledge-base skill.
-2. **DNS and email authentication.** Cloudflare connector reads only (`search`, `docs`, and `execute` with read calls, which the guard asks about and refuses if they write). Check MX, SPF, DKIM for Resend, DMARC policy and reporting address, and the Resend domain status (`list-domains`, `get-domain`).
+2. **DNS and email authentication.** Cloudflare connector reads only (`search`, `docs`, and `execute` with read calls, and ask the practitioner before each call; never make a write call). Check MX, SPF, DKIM for Resend, DMARC policy and reporting address, and the Resend domain status (`list-domains`, `get-domain`).
 3. **Deliverability.** Resend `list-emails` and `get-email` for recent bounces, complaints and suppressions (counts only); `list-suppressions`. Never remove a suppression without the practitioner's yes.
 4. **Accessibility.** Key pages, forms and email templates against WCAG 2.2 AA with design:accessibility-review or design-skills:accessibility-audit: contrast, headings, link text, alt text, form labels, focus order, plain language.
 5. **Copy.** design:ux-copy for buttons, labels and form messages, in practice-voice: warm, plain, no sales language.

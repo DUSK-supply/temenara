@@ -1,6 +1,6 @@
 # Workspace layouts
 
-What setup offers to build once the settings file is saved (the guard allows building only after that). Show the layout first and build only with the practitioner's yes. Never move or rename anything that already exists: add alongside it, and list what was created.
+What setup offers to build once the settings file is saved (build only after that). Show the layout first and build only with the practitioner's yes. Never move or rename anything that already exists: add alongside it, and list what was created.
 
 ## Local folder or cloud drive
 
@@ -21,7 +21,7 @@ Practice/
 ```
 
 - Clinical notes do not go in this tree. They stay in the practitioner's clinical notes tool, which is never connected.
-- If the practitioner keeps restricted client records in a folder, suggest a name the guard already refuses to open, such as `Client_Records_RESTRICTED` or `Clinical_Notes`, so Claude can never read it by accident.
+- If the practitioner keeps restricted client records in a folder, suggest a name that is clearly restricted, such as `Client_Records_RESTRICTED` or `Clinical_Notes`, so Claude can never read it by accident.
 - Cloud drive: confirm the provider's data-processing terms suit health information under the practitioner's data law [CONFIRM]; the practitioner decides.
 
 ## Notion

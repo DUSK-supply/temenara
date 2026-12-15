@@ -1,11 +1,11 @@
 ---
 name: practice-setup
-description: This skill should be used when Temenara has not been set up yet, when a hook says setup is not finished, or when the practitioner wants to change their practice details - country, modality, website, systems, qualifications and ethical framework, client codes, where the practice runs from, the accounting platform, fees, rooms or hours. Trigger phrases include "set up the plugin", "run setup", "setup isn't finished", "change my practice details", "I've moved to Xero", "update my fees", "add my new accreditation" and "rebuild my settings".
+description: This skill should be used when Temenara has not been set up yet, when the settings file is missing or setup is not finished, or when the practitioner wants to change their practice details - country, modality, website, systems, qualifications and ethical framework, client codes, where the practice runs from, the accounting platform, fees, rooms or hours. Trigger phrases include "set up the plugin", "run setup", "setup isn't finished", "change my practice details", "I've moved to Xero", "update my fees", "add my new accreditation" and "rebuild my settings".
 ---
 
 # Practice setup
 
-A friendly interview that writes the practitioner's settings file (`.claude/temenara.local.md`) and, if they want, builds their folders or Notion workspace. Until the file exists with `setup_complete: true`, the plugin's guard pauses practice actions; it allows reading, questions and writing the settings file itself.
+A friendly interview that writes the practitioner's settings file (`.claude/temenara.local.md`) and, if they want, builds their folders or Notion workspace. Until the file exists with `setup_complete: true`, practice actions pause (see practice-guardrails, section 5); it allows reading, questions and writing the settings file itself.
 
 ## Practice boundaries (apply throughout)
 
@@ -49,7 +49,7 @@ Use the AskUserQuestion tool where a short list of options fits, with a sensible
 
 1. Fill `references/settings-template.md` with the answers. Show the whole file in chat and ask for a yes.
 2. Write it with the Write tool to the chosen location, with `setup_complete: true`. If the practitioner stops early, save what there is with `setup_complete: false` and say how to resume.
-3. Tell them: keep the file private (it is `.local`, so it stays out of git); on a shared computer, restrict it to their user account; restart Claude Code (or start a new session) so the hooks pick it up.
+3. Tell them: keep the file private (it is `.local`, so it stays out of git); on a shared computer, restrict it to their user account; restart Claude Code (or start a new session) so the settings are read afresh.
 
 ## After saving (each step optional, each with a yes)
 
@@ -61,7 +61,7 @@ Use the AskUserQuestion tool where a short list of options fits, with a sensible
 
 ## Edge cases
 
-- **Setup skipped.** The guard keeps refusing practice actions. Offer setup again when a practice task comes up; never work round the guard.
+- **Setup skipped.** Practice actions stay paused until the settings file exists with `setup_complete: true`. Offer setup again when a practice task comes up; never work round it.
 - **No tax module for the country.** Show a FLAG with the official source. Do not guess rules, rates or dates.
 - **Real names as client IDs.** Refuse and suggest codes, as in step 6.
 - **A connector is not available.** Offer the alternatives from connector-routing.json, or record the system as not connected; the skills will ask for exports or manual figures instead.

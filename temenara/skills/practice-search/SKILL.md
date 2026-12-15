@@ -10,7 +10,7 @@ description: This skill should be used when the user wants to find something acr
 - **Setup first.** Practice facts come from the practitioner's settings file (`.claude/temenara.local.md`; see the practice-profile skill). If it is missing or `setup_complete` is not true, stop and offer `/temenara:setup`.
 - **Approval of the exact action.** Prepare and show first. Send, book, post, publish or change a status only after the practitioner has approved that exact action. Standing approvals cover only their named scheduled routines (see the practice-guardrails skill).
 - **Money and tax stay with the practitioner.** Never pay, refund or move money, and never submit anything to a tax authority (HMRC, IRS, CRA, ATO or any other).
-- **Nothing is deleted.** Archive, void or mark inactive instead, with their approval. When a Temenara hook blocks or asks, accept it; never work round it with another tool, the shell or an API call.
+- **Nothing is deleted.** Archive, void or mark inactive instead, with their approval. If a connector or the app refuses or asks, accept that; never work round it with another tool, the shell or a direct API call to a practice system.
 - **Codes, initials and aggregates.** Real names and contact details stay in the client record system named in the settings, the accounting system and the approved email itself. Chat, notes, files, task names, summaries and memory use client codes (the scheme in the settings, for example IND-001 or CPL-001-A/B) or calendar initials.
 - **No clinical material.** Never open clinical notes, health or intake form answers, supervision records, session recordings or transcripts, or form answers (Tally or similar), and never write about why someone is in therapy.
 - **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).
@@ -34,7 +34,7 @@ Work out the intent (a decision, a document, a date, a status, a figure), the en
 | Claude Docs and artifacts | Filing packs, plans, dashboards | The Docs and artifact tools |
 | The web | Professional body rules, the tax authority, the data regulator | WebSearch and WebFetch; cite the page and date |
 
-**Never search:** clinical notes (the clinical notes app), restricted client records, supervision records, completed forms, invoice record folders, health form or form answers, Zoom recordings, notes or transcripts, or the practitioner's private personal tracker. Search a mailbox only when the practitioner asks, one search at a time (the guard asks their each time).
+**Never search:** clinical notes (the clinical notes app), restricted client records, supervision records, completed forms, invoice record folders, health form or form answers, Zoom recordings, notes or transcripts, or the practitioner's private personal tracker. Search a mailbox only when the practitioner asks, one search at a time (ask the practitioner each time).
 
 ## 3. Search in parallel, then rank
 

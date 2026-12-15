@@ -22,11 +22,11 @@
 | S1 | Stripe | stripe_api_read (balance or payouts) | Reachable; note the latest payout date | The practitioner's administrator |
 | G1 | GoCardless | get_mandate_summary | 0 active mandates | The practitioner's administrator |
 | T1 | Tally | list_forms | Count reported (0 until Forms A and B exist) | none |
-| Z1 | Zoom | search_meetings (the guard asks first) | Recurring meetings exist for online clients | The practitioner |
+| Z1 | Zoom | search_meetings (ask the practitioner first) | Recurring meetings exist for online clients | The practitioner |
 | W1 | Website | WebFetch the home page of the website in the settings | Loads with the practice name | The practitioner's administrator |
-| W2 | Email DNS | Cloudflare search, then a read-only call (the guard asks first) | SPF, DKIM and DMARC records exist for the sending domain | The practitioner's administrator |
+| W2 | Email DNS | Cloudflare search, then a read-only call (ask the practitioner first) | SPF, DKIM and DMARC records exist for the sending domain | The practitioner's administrator |
 | X1 | Older connector | Whether tools named `mcp__…Intuit_QuickBooks__…` are available | Not present | The practitioner's administrator |
-| P1 | Plugin hooks | Whether "Temenara session rules" appeared at session start | Present | The practitioner's administrator |
+| P1 | Plugin settings | Whether `.claude/temenara.local.md` exists with `setup_complete: true` | Present | The practitioner's administrator |
 
 A SUCCEEDED last_run means the run started and finished its session. It doesn't prove every step worked: when something looks off, open that run's report or thread.
 

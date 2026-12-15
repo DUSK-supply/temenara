@@ -15,7 +15,7 @@ Temenara is the single home for running the practice's business side. Every prac
 - **Setup first.** Practice facts come from the practitioner's settings file (`.claude/temenara.local.md`; see the practice-profile skill). If it is missing or `setup_complete` is not true, stop and offer `/temenara:setup`.
 - **Approval of the exact action.** Prepare and show first. Send, book, post, publish or change a status only after the practitioner has approved that exact action. Standing approvals cover only their named scheduled routines (see the practice-guardrails skill).
 - **Money and tax stay with the practitioner.** Never pay, refund or move money, and never submit anything to a tax authority (HMRC, IRS, CRA, ATO or any other).
-- **Nothing is deleted.** Archive, void or mark inactive instead, with their approval. When a Temenara hook blocks or asks, accept it; never work round it with another tool, the shell or an API call.
+- **Nothing is deleted.** Archive, void or mark inactive instead, with their approval. If a connector or the app refuses or asks, accept that; never work round it with another tool, the shell or a direct API call to a practice system.
 - **Codes, initials and aggregates.** Real names and contact details stay in the client record system named in the settings, the accounting system and the approved email itself. Chat, notes, files, task names, summaries and memory use client codes (the scheme in the settings, for example IND-001 or CPL-001-A/B) or calendar initials.
 - **No clinical material.** Never open clinical notes, health or intake form answers, supervision records, session recordings or transcripts, or form answers (Tally or similar), and never write about why someone is in therapy.
 - **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).
@@ -61,7 +61,7 @@ The Notion teamspace (named in the settings) is the master record for documents,
 
 ## Connectors
 
-The plugin uses the connectors already signed in on the practitioner's account; it does not add its own copies. Which connector does what, the primary and fallback for each job, and how the guard treats each one are in `${CLAUDE_PLUGIN_ROOT}/CONNECTORS.md` and `${CLAUDE_PLUGIN_ROOT}/config/connector-routing.json`.
+The plugin uses the connectors already signed in on the practitioner's account; it does not add its own copies. Which connector does what, the primary and fallback for each job, and how each one is used are in `${CLAUDE_PLUGIN_ROOT}/CONNECTORS.md` and `${CLAUDE_PLUGIN_ROOT}/config/connector-routing.json`.
 
 ## Additional resources
 
