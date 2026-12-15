@@ -7,9 +7,14 @@
   },
   "plugins": [
     {
-      "name": "temenara",
-      "source": "./temenara",
-      "description": "Practice admin for therapists in private practice: waiting list, diary, invoices, tax prep and renewals."
+      "name": "temenara-starter",
+      "source": "./temenara-starter",
+      "description": "Free practice admin for therapists in private practice: profile, waiting list, diary, client emails, referrals and CPD, with safeguards built in."
+    },
+    {
+      "name": "temenara-practice",
+      "source": "./temenara-practice",
+      "description": "Paid add-on for Temenara Starter: tax and MTD prep, month end, legal sources, compliance audits, routines and practice agents for therapists."
     }
   ]
 }

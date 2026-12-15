@@ -13,7 +13,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_ROOT = os.path.join(HERE, "..", "temenara")
+DEFAULT_ROOT = os.path.join(HERE, "..", "temenara-starter")
 DEFAULT_TERMS = os.path.join(HERE, "private-terms.txt")
 
 RULES = [

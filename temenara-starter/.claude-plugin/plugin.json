@@ -1,8 +1,8 @@
 {
-  "name": "temenara",
-  "displayName": "Temenara for Claude",
+  "name": "temenara-starter",
+  "displayName": "Temenara Starter for Claude",
   "version": "1.0.0",
-  "description": "Practice admin for therapists in private practice: waiting list, diary, invoices, tax prep and renewals.",
+  "description": "Free practice admin for therapists in private practice: profile, waiting list, diary, client emails, referrals and CPD, with safeguards built in.",
   "author": {
     "name": "DUSK Solutions (Dan Mackenzie)",
     "email": "support@dusk.solutions"

@@ -1,0 +1,30 @@
+{
+  "name": "temenara-practice",
+  "displayName": "Temenara Practice for Claude",
+  "version": "1.0.0",
+  "description": "Paid add-on for Temenara Starter: tax and MTD prep, month end, legal sources, compliance audits, routines and practice agents for therapists.",
+  "author": {
+    "name": "DUSK Solutions (Dan Mackenzie)",
+    "email": "support@dusk.solutions"
+  },
+  "homepage": "https://github.com/DUSK-supply/temenara",
+  "repository": "https://github.com/DUSK-supply/temenara",
+  "license": "Apache-2.0",
+  "keywords": [
+    "therapist",
+    "counsellor",
+    "psychotherapist",
+    "private-practice",
+    "practice-admin",
+    "practice-management",
+    "invoicing",
+    "making-tax-digital",
+    "self-assessment",
+    "cpd",
+    "gdpr",
+    "bookkeeping",
+    "month-end",
+    "compliance"
+  ],
+  "icon": "./.claude-plugin/icon.png"
+}

@@ -13,4 +13,6 @@ jobs:
       - name: Validator tests
         run: python3 -m unittest discover -s dev-tools/tests
       - name: Plugin checks
-        run: python3 dev-tools/check_plugin.py temenara
+        run: |
+          python3 dev-tools/check_plugin.py temenara-starter
+          python3 dev-tools/check_plugin.py temenara-practice

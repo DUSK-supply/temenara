@@ -1,4 +1,4 @@
-# Temenara for Claude
+# Temenara Starter for Claude
 
 Practice admin for therapists in private practice, kept firmly outside the therapy room.
 
@@ -6,9 +6,11 @@ Practice admin for therapists in private practice, kept firmly outside the thera
 - Prepares month-end, Making Tax Digital and Self Assessment figures
 - Uses client codes, never names, and asks before every send
 
-Temenara is a Claude plugin for therapists, counsellors and psychotherapists. It looks after the business side of a solo or small practice: the waiting list, free session times, client emails, invoices, month-end, tax preparation, renewals, policies, data protection and routines. It never touches the therapeutic work. It does not read clinical notes, does not give clinical opinions, and stops if a message mentions risk to a real person.
+Temenara Starter is the free Claude plugin for therapists, counsellors and psychotherapists. It looks after the business side of a solo or small practice: the waiting list, free session times, client emails, invoices, month-end, tax preparation, renewals, policies, data protection and routines. It never touches the therapeutic work. It does not read clinical notes, does not give clinical opinions, and stops if a message mentions risk to a real person.
 
 Version 1.0.0. Made by DUSK Solutions. Licence: Apache-2.0.
+
+**Starter and Practice.** This plugin is the free front door: profile, waiting list, diary reads, client emails, referrals, CPD hours, weekly briefs and the safeguards. [Temenara Practice](../temenara-practice/README.md) is a separate plugin, designed to be used alongside this one, that adds tax, month end, legal sources, compliance audits, routines and agents.
 
 ## Contents
 
@@ -28,13 +30,13 @@ Version 1.0.0. Made by DUSK Solutions. Licence: Apache-2.0.
 Install the plugin from the Claude plugin directory, or in Claude Code (see the [official plugin docs](https://docs.claude.com/en/docs/claude-code/plugins)):
 
 ```text
-/plugin install temenara --marketplace DUSK-supply/temenara
+/plugin install temenara-starter --marketplace DUSK-supply/temenara
 ```
 
 Then run:
 
 ```text
-/temenara:setup
+/temenara-starter:setup
 ```
 
 Setup is a conversation of about 15 minutes. Claude asks about:
@@ -55,22 +57,20 @@ Ask in plain words, or use a command. Some examples:
 
 | You want to | Say or type |
 | --- | --- |
-| See what needs doing this week | "Monday brief" or `/temenara:monday-brief` |
-| Find free session times | `/temenara:open-slots` |
-| Match an open slot to the waiting list | `/temenara:match-slot` |
-| Review who has waited longest | `/temenara:waitlist-review` |
-| Offer consultation times | `/temenara:consultation-options` |
-| Email a client from a template | "Email CPL-004 a session reminder" or `/temenara:email-client` |
-| Draft this month's invoices | `/temenara:monthly-invoicing` |
-| Get the month's money summary | `/temenara:month-summary` |
-| Prepare the next MTD quarterly update (UK) | `/temenara:mtd-check` |
-| See renewals and dates coming up | `/temenara:renewals` |
-| Check CPD and supervision hours | `/temenara:cpd-check` |
-| Check a draft for names or clinical detail | `/temenara:privacy-check` |
-| Check a policy or privacy notice | `/temenara:policy-check` |
-| Check every connected system | `/temenara:systems-check` |
-| Wrap up the week | `/temenara:friday-wrapup` |
-| Get help | `/temenara:practice-help` |
+| See what needs doing this week | "Monday brief" or `/temenara-starter:monday-brief` |
+| Find free session times | `/temenara-starter:open-slots` |
+| Match an open slot to the waiting list | `/temenara-starter:match-slot` |
+| Review who has waited longest | `/temenara-starter:waitlist-review` |
+| Offer consultation times | `/temenara-starter:consultation-options` |
+| Email a client from a template | "Email CPL-004 a session reminder" or `/temenara-starter:email-client` |
+| Get the month's money summary | `/temenara-starter:month-summary` |
+| See renewals and dates coming up | `/temenara-starter:renewals` |
+| Check CPD and supervision hours | `/temenara-starter:cpd-check` |
+| Check a draft for names or clinical detail | `/temenara-starter:privacy-check` |
+| Check a policy or privacy notice | `/temenara-starter:policy-check` |
+| Check every connected system | `/temenara-starter:systems-check` |
+| Wrap up the week | `/temenara-starter:friday-wrapup` |
+| Get help | `/temenara-starter:practice-help` |
 
 Claude always prepares and shows first. It sends, books, changes a status or creates an invoice only after you say yes to that exact action.
 
@@ -128,8 +128,8 @@ Setup writes `.claude/temenara.local.md`. The top of the file holds settings suc
 
 ## What's inside
 
-- **51 skills.** Hubs for the practice, the waiting list, capacity, client email, invoicing, month-end, tax, renewals, ethics and compliance, Notion, SOPs and routines, plus user commands such as `/temenara:open-slots`.
-- **15 read-only agents.** Each one reads and reports; none can write, send or run commands. One of them, `setup-researcher`, reads your public website during setup.
+- **37 skills.** Hubs for the practice, the waiting list, capacity, client email, referrals, CPD, renewals, Notion, plus user commands such as `/temenara-starter:open-slots`.
+- **3 read-only agents.** `setup-researcher` reads your public website during setup, `send-gate-reviewer` checks an email before it goes, and `privacy-reviewer` checks a draft for client-identifying content.
 - **Guardrails.** Plain instructions in the `practice-guardrails` skill: a setup check at the start of each session, a risk-language check, a confirm-before-send rule for email and broadcasts, a confirm-and-standardise rule for accounting contacts, and a check of tool results before acting.
 - **Configuration.** `config/tool-policy.json` (what is refused, asked or allowed, as guidance for Claude), `config/connector-routing.json`, `config/settings.json` (defaults), risk terms and protected paths.
 
