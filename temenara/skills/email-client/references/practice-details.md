@@ -8,8 +8,7 @@ Templates use practice details instead of hard-coded values. Take every value fr
 | `%%PRACTITIONER%%` | Name used as the sender name and in the calendar entry title | `practitioner_name` |
 | `%%SITE%%` | Website with https, no trailing slash | `website` |
 | `%%DOMAIN%%` | Site host without `www.` | derived from `%%SITE%%` |
-| `%%ASSETS%%` | Folder on the website that holds the logo and payment icons | ask once; default `%%SITE%%/assets` |
-| `%%LOGO%%` | Logo image URL | ask once; default `%%ASSETS%%/logo.png` |
+| `%%LOGO%%` | The practice's own logo image URL | settings `logo_url`; ask once. If there is none, use the practice name as text in the header and leave the image out |
 | `%%CONTACT%%` | Contact address, also the reply-to | settings; default `contact@%%DOMAIN%%` |
 | `%%INVOICES%%` | Sender for payment reminders | settings; default `invoices@%%DOMAIN%%` |
 | `%%UPDATES%%` | Sender for one-off notes and group mailings | settings; default `updates@%%DOMAIN%%` |

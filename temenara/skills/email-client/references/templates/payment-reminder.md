@@ -30,7 +30,7 @@ Amount, due date and pay link come from the accounting system (read the invoice,
 1. Heading, greeting.
 2. Fixed paragraph: "This is a gentle reminder that the invoice below is now past its due date. If you've already paid, thank you, and please disregard this email."
 3. Details box: "Invoice number" `{{{INVOICE_NUMBER}}}`; "Due date" `{{{DUE_DATE}}}`; "Amount outstanding" `{{{AMOUNT}}}` (bold).
-4. Button "View and pay invoice" to `{{{PAY_LINK}}}`, then the payment icons (see `_shared.md`).
+4. Button "View and pay invoice" to `{{{PAY_LINK}}}`, then the payment methods line (see `_shared.md`).
 5. `{{{BODY_1}}}{{{BODY_2}}}{{{BODY_3}}}`.
 
 ## Plain text

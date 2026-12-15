@@ -35,7 +35,7 @@ Standard wording (replaced entirely by an approved custom message; it mentions t
 ## Layout, top to bottom
 
 1. Heading, `{{{SESSION_BOX}}}`, greeting, message slots (left-aligned row).
-2. Card "Your link for this session" (mist, teal border): Zoom logo; heading "Your link for this session"; "Please use the button below at our session time. If Zoom asks for your name and email, use the ones you registered with."; large button "Join our session on Zoom" to `{{{ZOOM_LINK}}}`; muted 13px: "If the button doesn't work, copy this link into your browser:" and the link written out (teal, underlined, `word-break:break-all`); muted 13px: "Please keep this link private. It's set up only for our sessions."
+2. Card "Your link for this session" (mist, teal border): heading "Your link for this session"; "Please use the button below at our session time. If Zoom asks for your name and email, use the ones you registered with."; large button "Join our session on Zoom" to `{{{ZOOM_LINK}}}`; muted 13px: "If the button doesn't work, copy this link into your browser:" and the link written out (teal, underlined, `word-break:break-all`); muted 13px: "Please keep this link private. It's set up only for our sessions."
 3. Card "A few moments to prepare" (white): eyebrow "Before we meet"; ticks:
    - "Find a quiet, private space where you won't be interrupted or overheard."
    - "Use headphones if you can, for privacy and clearer sound."

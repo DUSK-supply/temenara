@@ -31,7 +31,7 @@ Always ask for the booking payment link and the Zoom meeting link for that sessi
 
 1. Heading, `{{{SESSION_BOX}}}`, greeting, message slots (left-aligned row).
 2. Card "Confirm your place" (primary): see `_shared.md`.
-3. Card "Joining your session" (white, sage border): Zoom logo; heading "Joining your session"; "We'll meet on Zoom, a widely used video platform chosen for its privacy features, ease of use and reliable connection. It supports a safe and confidential space for our work together."; large button "Join your session on Zoom" to `{{{ZOOM_LINK}}}`; muted 13px: "Use this link at your session time. It's also in the calendar invite."
+3. Card "Joining your session" (white, sage border): heading "Joining your session"; "We'll meet on Zoom, a widely used video platform chosen for its privacy features, ease of use and reliable connection. It supports a safe and confidential space for our work together."; large button "Join your session on Zoom" to `{{{ZOOM_LINK}}}`; muted 13px: "Use this link at your session time. It's also in the calendar invite."
 4. Card "Preparing for your session" (white): eyebrow "Before we meet"; "Sessions happen in real time, so you can join from the comfort and privacy of your own space."; ticks: "Find a quiet, private space where you won't be interrupted or overheard." and "Use headphones if you can."
 5. Card "Setting up Zoom" (mist): eyebrow "Step by step"; the five numbered steps below; muted 14px: "If you need any help, please get in touch before your session."
 6. Card "Keeping your session private" (white): eyebrow "Privacy and security"; ticks for the four privacy tips below.

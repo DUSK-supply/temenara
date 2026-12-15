@@ -71,7 +71,7 @@ Button (teal pill):
 <tr><td align="center" style="padding-top:8px;padding-bottom:12px;padding-left:40px;padding-right:40px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="#0E909A" style="background-color:#0E909A;border-radius:22px;"><a href="%%HREF%%" target="_blank" style="display:inline-block;padding-top:12px;padding-bottom:12px;padding-left:30px;padding-right:30px;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:18px;color:#FFFFFF;text-decoration:none;">%%TEXT%%</a></td></tr></table></td></tr>
 ```
 
-Payment icons (payment-reminder only; images from `%%ASSETS%%/payments/`: `visa-icon.png` 14px high, `mastercard-icon-logo.png` 24px, `bank-transfer-icon.png` 24px; alt text "Visa", "Mastercard", "Bank transfer").
+Payment methods (payment-reminder only): a plain 12px line of text under the button, for example "Pay by card or bank transfer". No images.
 
 Footer (top note, practice details, optional bold notice, copyright and links). `%%TOP_NOTE%%` and `%%BOLD_NOTE%%` come from each template. Include the Unsubscribe link only where the template says so.
 
@@ -132,7 +132,6 @@ Tick list row (preparation and privacy lists): a 20px teal tick `&#10003;` cell,
 
 Numbered step row (Zoom setup): a 26px teal circle holding the step number (white, bold, 13px), then a bold step title, a line break and the step text.
 
-Zoom logo: `<img src="%%ASSETS%%/zoom-logo.png" height="28" alt="Zoom">`, 28px high, above the Join card heading.
 
 Consultation templates also add a small-screen style block in the head: `@media only screen and (max-width:480px){.nav-ic{height:44px !important;max-width:120px !important;}}`.
 
