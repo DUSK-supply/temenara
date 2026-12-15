@@ -1,6 +1,6 @@
 ---
 name: automations
-description: This skill should be used to list, design, propose or check scheduled tasks, recurring routines and automated loops for the practice - what runs when, which Temenara agent a scheduled task should call, writing the prompt for a new routine, or deciding whether something should be automated at all. Trigger phrases include "automate", "schedule this", "run this every", "scheduled task", "routine", "loop", "set up a reminder" and "what runs automatically".
+description: "Use when listing, designing, proposing or checking scheduled tasks, recurring routines and automated loops: what runs when, which Temenara agent a scheduled task should call, the prompt for a new routine, or whether something should be automated at all. Triggers: 'automate', 'schedule this', 'run this every', 'routine', 'what runs automatically'. Does not create a scheduled task without the practitioner's approval of the exact task."
 argument-hint: "<the job to automate, or 'list' to see what runs now>"
 ---
 
@@ -43,7 +43,7 @@ Use the loop design from ai-native-os:design-a-loop, adapted in `references/loop
 
 ## Proposing a new routine
 
-1. Show the practitioner the loop design and the exact prompt, the schedule in UK time, and whether it needs a new standing approval (see section 3 of the practice-guardrails skill, `references/guardrails.md`).
+1. Show the practitioner the loop design and the exact prompt, the schedule in UK time, and whether it needs a new standing approval (see the Standing approvals section of the practice-guardrails skill and its `references/unattended-runs.md`).
 2. Creating a scheduled task needs their approval of the exact task. Create it only on their yes, then run it once with them watching if they want.
 3. Add it to routines.md, the runbook catalogue (sops-and-runbooks skill) and a Notion Change Log row.
 
