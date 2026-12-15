@@ -1,0 +1,31 @@
+{
+  // Scaffold only. Not deployed. No account ID, no real resource IDs.
+  // Account (Dusk State) and route are set at deploy time by the deploy ticket.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "temenara-mcp",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "vars": {
+    // "dev" enables header-based fake auth for local work. Leave unset in any deployed environment:
+    // the Worker then refuses every request (fail closed). Use "oauth" once the auth server exists.
+    // "AUTH_MODE": "dev",
+    "MCP_SERVER_URL": "http://localhost:8787/mcp",
+    "AUTH_SERVER_URL": "http://localhost:8788"
+  }
+
+  // TODO (B1, auth server): bind the OAuth authorization server for token validation.
+  // "services": [{ "binding": "AUTH_SERVER", "service": "temenara-mcp-auth" }],
+
+  // TODO (B3, starter tools): control database. Create it at deploy time, then paste the real ID.
+  // "d1_databases": [{ "binding": "DB", "database_name": "temenara-control", "database_id": "<TODO>" }],
+
+  // TODO (B5, legal fetch): documents bucket for Markdown copies of official pages.
+  // "r2_buckets": [{ "binding": "LEGAL_DOCS", "bucket_name": "<TODO>" }],
+
+  // TODO (B3): reference data or rate-limit counters, if KV is chosen over D1.
+  // "kv_namespaces": [{ "binding": "REFERENCE_KV", "id": "<TODO>" }],
+
+  // TODO (B5): AI Search instance for the public legal corpus (binding shape to confirm in spike S1).
+  // "ai_search": [...]
+}
