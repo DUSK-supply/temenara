@@ -1,6 +1,6 @@
 # Month-end close checklist (UK sole trader, cash basis)
 
-Tick each line in the close report. "Ask" means the guard asks, or the practitioner's yes is needed.
+Tick each line in the close report. "Ask" means the practitioner's yes is needed for that exact action.
 
 | # | Step | Tool (QuickBooks unless named) | Who acts |
 | --- | --- | --- | --- |
