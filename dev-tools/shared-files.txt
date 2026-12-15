@@ -12,3 +12,10 @@ temenara-starter/skills/client-lifecycle/references/customer-taxonomy-and-runboo
 temenara-starter/config/contact-standard.json  temenara-practice/config/contact-standard.json
 temenara-starter/skills/practice-setup/references/country-matrix.md  temenara-practice/skills/ethics-and-compliance/references/country-matrix.md
 temenara-starter/config/settings.json  temenara-practice/config/settings.json
+temenara-starter/skills/legal-sources/references/index.md  temenara-practice/skills/legal-fetch/references/index.md
+temenara-starter/skills/legal-sources/references/registry-uk.md  temenara-practice/skills/legal-fetch/references/registry-uk.md
+temenara-starter/skills/legal-sources/references/registry-ie.md  temenara-practice/skills/legal-fetch/references/registry-ie.md
+temenara-starter/skills/legal-sources/references/registry-us.md  temenara-practice/skills/legal-fetch/references/registry-us.md
+temenara-starter/skills/legal-sources/references/registry-ca.md  temenara-practice/skills/legal-fetch/references/registry-ca.md
+temenara-starter/skills/legal-sources/references/registry-au.md  temenara-practice/skills/legal-fetch/references/registry-au.md
+temenara-starter/skills/legal-sources/references/registry-nz.md  temenara-practice/skills/legal-fetch/references/registry-nz.md

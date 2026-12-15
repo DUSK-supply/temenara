@@ -57,3 +57,5 @@ Supported at launch: **United Kingdom** (full). **United States, Canada and Aust
 - `country` in the settings file picks the row. `tax_module` is `uk-mtd-sa` only when `country` is UK; everywhere else it is `flag`, and tax skills show: "FLAG: there is no tax module for [country] yet. Your tax professional and [official source] are the place to check. I have not prepared anything."
 - `ethics_bodies` decides which framework the compliance, renewals, CPD and email skills refer to. Never quote a framework the practitioner has not named.
 - When a row says [CONFIRM], say so in the output.
+
+- Official addresses of each body's ethical framework, codes and complaints procedures: the legal-sources skill (temenara-starter) or legal-fetch (Temenara Practice). Never quote a rule from memory.
