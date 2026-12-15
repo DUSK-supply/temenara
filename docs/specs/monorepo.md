@@ -65,7 +65,7 @@ Notes
 | Concern | Choice | Reason |
 |---|---|---|
 | Package manager | pnpm (pinned via `packageManager`) | Dan's standard |
-| Task runner | Turborepo | Cached `build`, `typecheck`, `lint`, `test`; remote cache optional later |
+| Task runner | Turborepo | Cached `build`, `type-check`, `lint`, `test`; remote cache optional later |
 | Language | TypeScript strict, ESM | Dan's standard |
 | Lint and format | Biome | Matches `ultrapowers-dev:typescript-best-practices` |
 | Tests | Vitest; Workers pool for runtime tests (confirm in spike S1); Playwright for site and app smoke | `docs/specs/api-and-data.md` section 6 |
@@ -75,7 +75,7 @@ Notes
 | Generated docs | `dev-tools/` generator writes the plan tables into plugin READMEs and site pricing from `packages/entitlements` | One source of truth |
 | Local scaffolding skills | `/add` and `/turborepo` (Dan may need to invoke in a local thread so they are visible) | From Dan's brief |
 
-Turbo graph (sketch): `typecheck` and `test` depend on `^build` of packages; `deploy` is manual and never in the default pipeline; `plugins:check` runs `dev-tools` for both plugin folders and is a required CI job.
+Turbo graph (sketch): `type-check` and `test` depend on `^build` of packages; `deploy` is manual and never in the default pipeline; `plugins:check` runs `dev-tools` for both plugin folders and is a required CI job.
 
 ## 3. What stays out of plugin folders
 
@@ -84,7 +84,7 @@ Never inside `temenara-starter/` or `temenara-practice/`: `package.json`, lockfi
 ## 4. CI
 
 - `checks.yml` (existing, updated in R2): validate each plugin folder, size budget per folder, forbidden names, frontmatter quoting, private terms scan (`scripts/private-terms.txt` stays out of both folders and out of the public repo history rules).
-- `ci.yml` (M1): `pnpm install --frozen-lockfile`, `turbo run typecheck lint test`.
+- `ci.yml` (M1): `pnpm install --frozen-lockfile`, `turbo run type-check lint test`.
 - `deploy.yml`: manual dispatch only, environment selected by hand, writes nothing without Dan's approval step (production deploys are externally visible).
 
 ## 5. Branching and releases

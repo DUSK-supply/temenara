@@ -6,10 +6,20 @@
     "enabled": true,
     "rules": {
       "recommended": true,
-      "a11y": { "useButtonType": "warn", "useSemanticElements": "warn", "noNoninteractiveTabindex": "warn", "useAriaPropsSupportedByRole": "warn" },
-      "complexity": { "noImportantStyles": "warn" },
-      "correctness": { "useExhaustiveDependencies": "warn", "noUnusedImports": "warn", "noUnusedVariables": "warn" }
+      "a11y": { "useButtonType": "error", "useSemanticElements": "error", "noNoninteractiveTabindex": "error", "useAriaPropsSupportedByRole": "error" },
+      "complexity": { "noImportantStyles": "error" },
+      "correctness": { "useExhaustiveDependencies": "error", "noUnusedImports": "error", "noUnusedVariables": "error" }
     }
   },
+  "overrides": [
+    {
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": { "noUnusedImports": "off", "noUnusedVariables": "off" }
+        }
+      }
+    }
+  ],
   "formatter": { "enabled": false }
 }

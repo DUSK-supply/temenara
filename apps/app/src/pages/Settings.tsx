@@ -19,10 +19,11 @@ export function Settings() {
         </Card>
       </div>
       <Card title="Demo plan switch" note="Development only. In production your plan comes from your account.">
-        <div role="group" aria-label="Demo plan" className="row">
-          <button className={plan === "starter" ? "button" : "button ghost"} aria-pressed={plan === "starter"} onClick={() => setPlan("starter")}>Starter</button>
-          <button className={plan === "practice" ? "button" : "button ghost"} aria-pressed={plan === "practice"} onClick={() => setPlan("practice")}>Practice</button>
-        </div>
+        <fieldset className="row plain-fieldset">
+          <legend className="sr-only">Demo plan</legend>
+          <button type="button" className={plan === "starter" ? "button" : "button ghost"} aria-pressed={plan === "starter"} onClick={() => setPlan("starter")}>Starter</button>
+          <button type="button" className={plan === "practice" ? "button" : "button ghost"} aria-pressed={plan === "practice"} onClick={() => setPlan("practice")}>Practice</button>
+        </fieldset>
       </Card>
     </>
   );

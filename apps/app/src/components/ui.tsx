@@ -48,7 +48,8 @@ export interface Column<T> {
 
 export function Table<T extends { id: string }>({ rows, columns, caption }: { rows: T[]; columns: Column<T>[]; caption: string }) {
   return (
-    <div className="table-wrap" tabIndex={0} role="region" aria-label={caption}>
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: scrollable region must be keyboard focusable (WCAG 2.1.1)
+    <section className="table-wrap" tabIndex={0} aria-label={caption}>
       <table>
         <caption className="sr-only">{caption}</caption>
         <thead>
@@ -68,12 +69,12 @@ export function Table<T extends { id: string }>({ rows, columns, caption }: { ro
           ))}
         </tbody>
       </table>
-    </div>
+    </section>
   );
 }
 
 export function Async<T>({ state, empty, children }: { state: DataState<T>; empty?: (d: T) => boolean; children: (d: T) => ReactNode }) {
-  if (state.status === "loading") return <div className="skeleton" aria-busy="true" aria-label="Loading" />;
+  if (state.status === "loading") return <div className="skeleton" aria-busy="true"><span className="sr-only">Loading</span></div>;
   if (state.status === "error") return <p role="alert" className="notice">{state.message}</p>;
   if (empty?.(state.data)) return <p className="muted">Nothing here yet.</p>;
   return <>{children(state.data)}</>;
@@ -91,10 +92,10 @@ export function PlanGate({ feature, children }: { feature: Feature; children: Re
   const { can } = useEntitlement();
   if (can(feature)) return <>{children}</>;
   return (
-    <div className="gate" role="region" aria-label="Practice plan feature">
+    <section className="gate" aria-label="Practice plan feature">
       <h2>{FEATURE_COPY[feature]} is part of the Practice plan</h2>
       <p className="muted">The Starter plan covers the everyday basics. Practice adds tax preparation, compliance watching and your professional bodies' documents.</p>
       <Link className="button" to="/settings">See plans</Link>
-    </div>
+    </section>
   );
 }

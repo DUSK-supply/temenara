@@ -16,7 +16,6 @@ export function useData<T>(load: () => Promise<T>): DataState<T> {
     return () => {
       live = false;
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [load]);
   return state;
 }
