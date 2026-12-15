@@ -1,6 +1,6 @@
 ---
 name: month-end-preparer
-description: "Use this agent when a month needs closing off in the practitioner's books and the reading of QuickBooks reports, invoices and the bank feed would fill the main conversation. Typical triggers include the /month-summary command, the first days of a new month, and preparing the Notion Monthly figures rows for the practitioner's approval. It returns an aggregate summary and draft rows; it never posts, edits or creates anything. See \"When to invoke\" in the agent body."
+description: "Use this agent when a month needs closing off in the practitioner's books and the reading of QuickBooks reports, invoices and the bank feed would fill the main conversation. Typical triggers include the /month-summary command, the first days of a new month, and preparing the Notion Monthly figures rows for the practitioner's approval. It returns an aggregate summary and draft rows; it never posts, edits or creates anything."
 model: inherit
 color: blue
 tools:

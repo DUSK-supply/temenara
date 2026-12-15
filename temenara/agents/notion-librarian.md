@@ -1,6 +1,6 @@
 ---
 name: notion-librarian
-description: "Use this agent when the practitioner's the Notion teamspace (named in the settings) needs a read-only check of its documents and records - controlled documents without a version or review date, reviews past due, Active policies without an effective date, changes missing from the Change Log, runbooks missing from the Practice handbook, and anything marked Client-only or Public. Typical triggers include the proposed monthly Notion library check, \"is Notion up to date\", and before a policy or website change. It changes nothing. See \"When to invoke\" in the agent body."
+description: "Use this agent when the practitioner's the Notion teamspace (named in the settings) needs a read-only check of its documents and records - controlled documents without a version or review date, reviews past due, Active policies without an effective date, changes missing from the Change Log, runbooks missing from the Practice handbook, and anything marked Client-only or Public. Typical triggers include the proposed monthly Notion library check, \"is Notion up to date\", and before a policy or website change. It changes nothing."
 model: inherit
 color: blue
 tools:

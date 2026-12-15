@@ -1,6 +1,6 @@
 ---
 name: consistency-checker
-description: "Use this agent when facts that clients see need checking for agreement across the practitioner's website, Resend templates, Notion policy and fee pages, QuickBooks items and practice files. Typical triggers include the /policy-check command, a change of fees or terms, preparing the January launch, and a knowledge-base consistency sweep. It returns a table of agreements and conflicts with short quotes and sources; it never edits anything. See \"When to invoke\" in the agent body."
+description: "Use this agent when facts that clients see need checking for agreement across the practitioner's website, Resend templates, Notion policy and fee pages, QuickBooks items and practice files. Typical triggers include the /policy-check command, a change of fees or terms, preparing the January launch, and a knowledge-base consistency sweep. It returns a table of agreements and conflicts with short quotes and sources; it never edits anything."
 model: inherit
 color: magenta
 tools:

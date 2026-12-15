@@ -1,6 +1,6 @@
 ---
 name: waitlist-matcher
-description: "Use this agent when an open slot needs matching against the practitioner's Notion waiting list, or when the whole waiting list needs a ranked review, and the reading would fill the main conversation. Typical triggers include the /match-slot and /waitlist-review commands, a new Available sessions row, and a client ending that frees a regular slot. It returns a ranked shortlist by code and changes nothing. See \"When to invoke\" in the agent body."
+description: "Use this agent when an open slot needs matching against the practitioner's Notion waiting list, or when the whole waiting list needs a ranked review, and the reading would fill the main conversation. Typical triggers include the /match-slot and /waitlist-review commands, a new Available sessions row, and a client ending that frees a regular slot. It returns a ranked shortlist by code and changes nothing."
 model: inherit
 color: green
 tools:

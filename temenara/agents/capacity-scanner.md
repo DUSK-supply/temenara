@@ -1,6 +1,6 @@
 ---
 name: capacity-scanner
-description: "Use this agent when free time in the practitioner's the session calendar needs counting over a long window, or open slots need listing by day, time and room type without loading every calendar event into the main conversation. Typical triggers include the /open-slots command for a month or more, planning consultation times, and checking the effect of a client ending on capacity. It reads the calendar and returns a slot table; it never changes events. See \"When to invoke\" in the agent body."
+description: "Use this agent when free time in the practitioner's the session calendar needs counting over a long window, or open slots need listing by day, time and room type without loading every calendar event into the main conversation. Typical triggers include the /open-slots command for a month or more, planning consultation times, and checking the effect of a client ending on capacity. It reads the calendar and returns a slot table; it never changes events."
 model: inherit
 color: cyan
 tools:

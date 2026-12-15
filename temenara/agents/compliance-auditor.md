@@ -1,6 +1,6 @@
 ---
 name: compliance-auditor
-description: "Use this agent when the practice's compliance position needs a full read-only sweep in one pass - policies and their review dates, the professional body's ethical framework and COSRT checks, ICO registration and fee, processor agreements, insurance, data-rights clocks and regulatory changes since the last check. Typical triggers include the quarterly compliance review routine, /policy-check for the whole register, \"am I compliant\" and preparing for a professional body renewal. It changes nothing. See \"When to invoke\" in the agent body."
+description: "Use this agent when the practice's compliance position needs a full read-only sweep in one pass - policies and their review dates, the professional body's ethical framework and COSRT checks, ICO registration and fee, processor agreements, insurance, data-rights clocks and regulatory changes since the last check. Typical triggers include the quarterly compliance review routine, /policy-check for the whole register, \"am I compliant\" and preparing for a professional body renewal. It changes nothing."
 model: inherit
 color: purple
 tools:

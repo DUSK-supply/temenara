@@ -1,6 +1,6 @@
 ---
 name: send-gate-reviewer
-description: "Use this agent when an email to a client, enquirer or the client list has been fully prepared in the practitioner's practice and needs an independent check before the practitioner is asked to approve the send. Typical triggers include the client-comms send gate, a prepared Resend send-email or broadcast payload, and a draft reply to a client message. It returns GO or HOLD and never sends. See \"When to invoke\" in the agent body."
+description: "Use this agent when an email to a client, enquirer or the client list has been fully prepared in the practitioner's practice and needs an independent check before the practitioner is asked to approve the send. Typical triggers include the client-comms send gate, a prepared Resend send-email or broadcast payload, and a draft reply to a client message. It returns GO or HOLD and never sends."
 model: inherit
 color: yellow
 tools:

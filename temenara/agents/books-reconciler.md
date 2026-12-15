@@ -1,6 +1,6 @@
 ---
 name: books-reconciler
-description: "Use this agent when the practice's bank feed, card and Direct Debit payouts and open invoices need comparing in QuickBooks to prepare month-end matches and a reconciliation, without filling the main conversation. Typical triggers include the month-end-close checklist, the proposed month-end prep routine on the 3rd, \"what's unmatched\" and \"does the bank agree with QuickBooks\". It proposes matches in totals and codes and never matches, categorises, posts or reconciles. See \"When to invoke\" in the agent body."
+description: "Use this agent when the practice's bank feed, card and Direct Debit payouts and open invoices need comparing in QuickBooks to prepare month-end matches and a reconciliation, without filling the main conversation. Typical triggers include the month-end-close checklist, the proposed month-end prep routine on the 3rd, \"what's unmatched\" and \"does the bank agree with QuickBooks\". It proposes matches in totals and codes and never matches, categorises, posts or reconciles."
 model: inherit
 color: green
 tools:

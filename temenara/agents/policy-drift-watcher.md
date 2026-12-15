@@ -1,6 +1,6 @@
 ---
 name: policy-drift-watcher
-description: "Use this agent when the practice's Active policies and legal documents need comparing with how the practice works now and with current legal and professional requirements, to find drift and contradictions. Typical triggers include the monthly Policy drift check scheduled task, a new supplier, platform, payment provider, fee, service, form or procedure, a change at a professional body, the data regulator or an official source, and \"are my policies still right\". It returns the drift found and proposed edits per policy, with sources, and changes nothing. See \"When to invoke\" in the agent body."
+description: "Use this agent when the practice's Active policies and legal documents need comparing with how the practice works now and with current legal and professional requirements, to find drift and contradictions. Typical triggers include the monthly Policy drift check scheduled task, a new supplier, platform, payment provider, fee, service, form or procedure, a change at a professional body, the data regulator or an official source, and \"are my policies still right\". It returns the drift found and proposed edits per policy, with sources, and changes nothing."
 model: inherit
 color: red
 tools:

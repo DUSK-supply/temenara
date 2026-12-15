@@ -1,6 +1,6 @@
 ---
 name: privacy-reviewer
-description: "Use this agent when a file, folder, draft or summary from the practitioner's practice needs checking for client names, contact details, clinical content, risk wording or misplaced client codes before it is saved, shared, published or sent. Typical triggers include the /privacy-check command, finishing a report, handoff or project file that mentions clients, and preparing text for Notion pages outside Clients and Enquiries. Do not use it to review an outgoing client email against the send checklist (use send-gate-reviewer). See \"When to invoke\" in the agent body."
+description: "Use this agent when a file, folder, draft or summary from the practitioner's practice needs checking for client names, contact details, clinical content, risk wording or misplaced client codes before it is saved, shared, published or sent. Typical triggers include the /privacy-check command, finishing a report, handoff or project file that mentions clients, and preparing text for Notion pages outside Clients and Enquiries. Do not use it to review an outgoing client email against the send checklist (use send-gate-reviewer)."
 model: inherit
 color: red
 tools:

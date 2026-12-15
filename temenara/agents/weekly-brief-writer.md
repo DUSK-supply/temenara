@@ -1,6 +1,6 @@
 ---
 name: weekly-brief-writer
-description: "Use this agent when the practitioner's Monday admin-day brief or Friday wrap-up needs the week's counts gathered from the session calendar, the Notion teamspace (named in the settings), QuickBooks and Resend in one pass, including inside a scheduled task. Typical triggers include /monday-brief, /friday-wrapup, the proposed Monday 07:30 and Friday 16:30 routines, and \"how did the week go\". It returns counts and codes only and changes nothing. See \"When to invoke\" in the agent body."
+description: "Use this agent when the practitioner's Monday admin-day brief or Friday wrap-up needs the week's counts gathered from the session calendar, the Notion teamspace (named in the settings), QuickBooks and Resend in one pass, including inside a scheduled task. Typical triggers include /monday-brief, /friday-wrapup, the proposed Monday 07:30 and Friday 16:30 routines, and \"how did the week go\". It returns counts and codes only and changes nothing."
 model: inherit
 color: cyan
 tools:

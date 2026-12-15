@@ -1,6 +1,6 @@
 ---
 name: contacts-auditor
-description: "Use this agent when the practitioner's Notion Clients rows, QuickBooks customers and suppliers, and the session calendar labels need comparing in one pass without filling the main conversation. Typical triggers include the /contacts-audit command, after a contact clean-up or a new or ending client, and before a month-end or invoicing run. It reads and reports; it never changes a record. See \"When to invoke\" in the agent body."
+description: "Use this agent when the practitioner's Notion Clients rows, QuickBooks customers and suppliers, and the session calendar labels need comparing in one pass without filling the main conversation. Typical triggers include the /contacts-audit command, after a contact clean-up or a new or ending client, and before a month-end or invoicing run. It reads and reports; it never changes a record."
 model: inherit
 color: cyan
 tools:

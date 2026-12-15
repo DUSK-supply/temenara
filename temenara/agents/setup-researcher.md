@@ -1,6 +1,6 @@
 ---
 name: setup-researcher
-description: "Use this agent during Temenara setup (the setup agent), when the practitioner gives their practice website and its public pages need reading for services, modality, published fees, hours, format, client volume, tone, brand colours and fonts, without filling the main conversation. Typical triggers include step 2 of the practice-setup interview, \"read my website\", \"pull my fees from my site\" and \"match my brand\". It returns findings for the practitioner to confirm and changes nothing. See \"When to invoke\" in the agent body."
+description: "Use this agent during Temenara setup (the setup agent), when the practitioner gives their practice website and its public pages need reading for services, modality, published fees, hours, format, client volume, tone, brand colours and fonts, without filling the main conversation. Typical triggers include step 2 of the practice-setup interview, \"read my website\", \"pull my fees from my site\" and \"match my brand\". It returns findings for the practitioner to confirm and changes nothing."
 model: inherit
 color: cyan
 tools:

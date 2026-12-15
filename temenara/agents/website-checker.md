@@ -1,6 +1,6 @@
 ---
 name: website-checker
-description: "Use this agent when the practice's website, domain, DNS, email authentication and deliverability, or the accessibility of its pages, forms and emails need a read-only sweep in one pass. Typical triggers include the proposed quarterly website and email check, \"are emails going to spam\", \"is the website up\", and before a website or template change. It reports issues for the practitioner's administrator and the practitioner and changes nothing. See \"When to invoke\" in the agent body."
+description: "Use this agent when the practice's website, domain, DNS, email authentication and deliverability, or the accessibility of its pages, forms and emails need a read-only sweep in one pass. Typical triggers include the proposed quarterly website and email check, \"are emails going to spam\", \"is the website up\", and before a website or template change. It reports issues for the practitioner's administrator and the practitioner and changes nothing."
 model: inherit
 color: orange
 tools:

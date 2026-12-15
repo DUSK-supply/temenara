@@ -1,6 +1,6 @@
 ---
 name: renewals-watcher
-description: "Use this agent when the practitioner's renewals, credentials, CPD and supervision hours, policy reviews or data-rights clocks need a full sweep in one pass. Typical triggers include the /renewals and /cpd-check commands, the Monday brief's renewals section, and a check before a professional body renewal. It reads Notion and the professional bodies' published requirements and changes nothing. See \"When to invoke\" in the agent body."
+description: "Use this agent when the practitioner's renewals, credentials, CPD and supervision hours, policy reviews or data-rights clocks need a full sweep in one pass. Typical triggers include the /renewals and /cpd-check commands, the Monday brief's renewals section, and a check before a professional body renewal. It reads Notion and the professional bodies' published requirements and changes nothing."
 model: inherit
 color: yellow
 tools:
