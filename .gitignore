@@ -1,0 +1,9 @@
+.DS_Store
+.remember/
+__pycache__/
+*.pyc
+*.local.md
+*.plugin
+skills/email-client/scripts/out/
+docs/handoffs/
+scripts/private-terms.txt

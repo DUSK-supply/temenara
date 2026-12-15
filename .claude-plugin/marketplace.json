@@ -1,0 +1,15 @@
+{
+  "name": "dusk-supply",
+  "description": "Claude plugins from DUSK Solutions.",
+  "owner": {
+    "name": "DUSK Solutions",
+    "email": "support@dusk.solutions"
+  },
+  "plugins": [
+    {
+      "name": "temenara",
+      "source": "./",
+      "description": "Practice admin for therapists in private practice: waiting list, diary, invoices, tax prep and renewals."
+    }
+  ]
+}

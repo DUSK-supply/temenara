@@ -1,0 +1,40 @@
+{
+  "_about": "Plugin defaults for Temenara hooks. The practitioner's own settings file (.claude/temenara.local.md, written by /temenara:setup) overrides the switches and practice_domains. Each switch is 'ask' (the practitioner confirms each call in the app; the default) or 'remind' (no prompt; Claude gets a note that their yes to the exact action is still needed). Denials for deleting, paying, tax submission and clinical sources are fixed and cannot be switched off. Standing approvals below are disabled examples of the shape; a practitioner enables one only with their explicit yes.",
+  "outward_actions": "ask",
+  "notion_writes": "ask",
+  "accounting_writes": "ask",
+  "private_files": "ask",
+  "practice_domains": [],
+  "standing_approvals": [
+    {
+      "id": "zoom-session-reminders",
+      "about": "Example: an evening run that emails next-day online clients their registration link (session-reminder or online-session-link template).",
+      "enabled": false,
+      "tool": "^mcp__resend__send-email$",
+      "input": "\\b(session-reminder|online-session-link)\\b"
+    },
+    {
+      "id": "payment-reminders",
+      "about": "Example: runs on set days for unpaid invoices (payment-reminder, payment-past-due and payment-final-reminder templates, standard wording only), held when a matching payment is waiting.",
+      "enabled": false,
+      "tool": "^mcp__resend__send-email$",
+      "input": "\\b(payment-reminder|payment-past-due|payment-final-reminder)\\b"
+    },
+    {
+      "id": "monthly-invoice-drafts",
+      "about": "Example: a run on invoice day that drafts (never sends) one invoice per client with the monthly-invoicing skill.",
+      "enabled": false,
+      "tool": "^mcp__intuit_quickbooks_labs__transactions_create$",
+      "fields": {
+        "type": "^Invoice$"
+      }
+    },
+    {
+      "id": "daily-session-sync",
+      "about": "Example: a morning run that keeps the Notion Sessions database in step with the session calendar, ticking Needs check for anything that needs the practitioner's eye.",
+      "enabled": false,
+      "tool": "^mcp__notion__notion-(create-pages|update-page)$",
+      "input": "Calendar event ID|Needs check|Check note|Removed from calendar \\(check\\)|\\bStatus\\s+(Attended|Scheduled)\\b"
+    }
+  ]
+}

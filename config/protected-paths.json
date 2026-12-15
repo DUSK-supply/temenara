@@ -1,0 +1,65 @@
+{
+  "_about": "Folders and files that hold clinical or restricted material (deny) or private and privacy-flagged exports (ask). Matched against file paths, glob patterns and shell commands only, never against the text Claude writes into a document.",
+  "deny_reason": "This location holds clinical or restricted client material (clinical notes, health forms, supervision records or client records). Claude never opens it; the practitioner works with it themselves. If the command only writes text that names this folder, use the Write tool instead of the shell.",
+  "deny": [
+    {
+      "pattern": "client[_ -]?records[_ -]?restricted",
+      "why": "restricted client records folder"
+    },
+    {
+      "pattern": "supervision[_ -]?records",
+      "why": "supervision case material"
+    },
+    {
+      "pattern": "notability",
+      "why": "clinical notes app (never connected)"
+    },
+    {
+      "pattern": "(clinical|session|process)[_ -]?notes",
+      "why": "clinical notes"
+    },
+    {
+      "pattern": "form[_ -]?b\\b|health[_ -]?(and|&)[_ -]?emergency",
+      "why": "health and emergency form answers"
+    },
+    {
+      "pattern": "completed[_ -]?forms",
+      "why": "completed client forms"
+    },
+    {
+      "pattern": "invoice[_ -]?records",
+      "why": "client invoice records folder"
+    }
+  ],
+  "ask_reason": "This file is private or may hold client names or personal figures (a bank export, payout report, client agreement or the personal tracker). It is opened only when the practitioner has asked for this file by name for a finance task, and names are never copied out of it.",
+  "ask": [
+    {
+      "pattern": "private[_ -]?personal[_ -]?tracker",
+      "why": "personal figures"
+    },
+    {
+      "pattern": "01[_ -]?inbox[_ -]?to[_ -]?sort",
+      "why": "unsorted inbox with personal data"
+    },
+    {
+      "pattern": "consultation[_ -]?agreement",
+      "why": "client agreement"
+    },
+    {
+      "pattern": "clients[_ -]?to[_ -]?confirm|name[_ -]?normali[sz]ation",
+      "why": "client names"
+    },
+    {
+      "pattern": "open[_ -]?invoice[_ -]?check|payout[_ -]?reconciliation",
+      "why": "payment exports with names"
+    },
+    {
+      "pattern": "_statement\\.pdf$|statements?[_ -].*\\.pdf|transactions\\.csv$|\\b\\d{8}_\\d{8}_\\d{4}\\.csv",
+      "why": "bank statements and exports"
+    },
+    {
+      "pattern": "invoice-\\d{7}",
+      "why": "client invoice"
+    }
+  ]
+}

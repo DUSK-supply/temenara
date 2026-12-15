@@ -1,0 +1,41 @@
+{
+  "_about": "Words and phrases that start the risk-language stop. Regular expressions, case-insensitive. A match never blocks the practitioner's own message: it adds a note for Claude that the stop rule applies. Add terms here and keep them short.",
+  "terms": [
+    "\\bsuicid\\w*",
+    "\\bkill(?:ing|ed)?\\s+(?:my|him|her|them|your)sel(?:f|ves)\\b",
+    "\\bend(?:ing|ed)?\\s+(?:my|his|her|their|your)\\s+(?:own\\s+)?life\\b",
+    "\\btak(?:e|ing|en)\\s+(?:my|his|her|their|your)\\s+own\\s+life\\b",
+    "\\bself[\\s-]?harm\\w*",
+    "\\b(?:hurt|harm|cut)\\w*\\s+(?:my|him|her|them|your)sel(?:f|ves)\\b",
+    "\\boverdos\\w*",
+    "\\bwant(?:s|ed)?\\s+to\\s+die\\b",
+    "\\bbetter\\s+off\\s+dead\\b",
+    "\\bno\\s+reason\\s+to\\s+live\\b",
+    "\\bdon'?t\\s+want\\s+to\\s+(?:be\\s+here|live)\\b",
+    "\\babus(?:e|ed|er|ers|ive|ing)\\b",
+    "\\bdomestic\\s+(?:violence|abuse)\\b",
+    "\\bcoercive\\s+control\\b",
+    "\\bassault\\w*",
+    "\\brap(?:e|ed|ist)\\b",
+    "\\b(?:immediate|in)\\s+danger\\b",
+    "\\bnot\\s+safe\\s+at\\s+home\\b",
+    "\\bthreat\\w*\\s+to\\s+(?:kill|hurt|harm)\\b",
+    "\\bsafeguarding\\s+(?:concern|issue|referral|alert)\\b"
+  ],
+  "scan_result_tools": [
+    "^mcp__notion__notion-(fetch|query-data-sources|search|query-meeting-notes|get-comments)$",
+    "^mcp__notion__notion-calendar-list-events$",
+    "^mcp__google_calendar__(list_events|get_event|search_events)$",
+    "^mcp__gmail__(get_thread|get_message|search_threads|get_draft|list_drafts)$",
+    "^mcp__resend__(get-received-email|list-received-emails|get-inbox-thread|list-inbox-threads|get-inbox-thread-email|list-inbox-thread-emails|search-inbox-threads)$",
+    "^mcp__zoho_mail__zohomcp_executetool$",
+    "^mcp__intuit_quickbooks_labs__(transactions_search|transactions_get|contacts_search|contacts_get)$",
+    "^read$"
+  ],
+  "skip_read_paths": [
+    "/plugins/temenara/",
+    "temenara/(skills|commands|agents|config|hooks|docs)/",
+    "/\\.claude/plugins/",
+    "/\\.claude/skills/"
+  ]
+}

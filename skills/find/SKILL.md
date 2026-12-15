@@ -1,0 +1,11 @@
+---
+name: find
+description: Search across the practice systems with privacy filters
+argument-hint: "<what to find>"
+---
+
+Use the practice-search skill to find: $ARGUMENTS
+
+- Search the likely sources in parallel (the Notion teamspace (named in the settings), project files, memory, calendar, QuickBooks, Resend, Claude Docs, the web for rules).
+- Never search clinical notes, restricted client records, supervision records, completed forms, invoice record folders, health form or form answers, Zoom recordings or transcripts, or the private tracker. Search a mailbox only if the practitioner asks.
+- Answer first, then the sources with dates. Codes only.
