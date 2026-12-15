@@ -1,6 +1,6 @@
 ---
 # Temenara settings. Written by /temenara-starter:setup; safe to edit by hand.
-# Keep this file out of git and shared folders (it is .local). Restart Claude Code after editing.
+# Keep this file out of git and shared folders (it is .local). Skills read it at the start of a session.
 # Values in [PLACEHOLDER] or [CONFIRM] are not yet known: skills ask rather than guess.
 setup_complete: false
 settings_version: 2
@@ -22,6 +22,10 @@ client_code_regex: '\b(?:CPL|IND)-\d{3}\b'
 records_system: "[PLACEHOLDER]"   # where real names live, for example Notion, a practice management system, a local folder
 storage: "[PLACEHOLDER]"          # local, cloud-drive, notion or mixed
 storage_root: "[PLACEHOLDER]"     # folder path or Notion teamspace name
+working_mode: "[CONFIRM]"         # project, folder or chat: where the practitioner is working (set in setup, module M0)
+project_plan: "undecided"         # master, suite or undecided: one Claude Project or a suite of seven
+legal_store: "[CONFIRM]"          # project, local_folder, notion or custom_folder: where saved legal documents go
+legal_store_path: ""              # folder path, only when legal_store is custom_folder
 accounting: "[PLACEHOLDER]"       # quickbooks, xero, freeagent, sage, freshbooks, wave, myob, none
 scheduling: "[PLACEHOLDER]"       # google-calendar, outlook, calendly, cal-com, acuity, practice-system
 email_sending: "[PLACEHOLDER]"    # resend, gmail, outlook, practice-system
