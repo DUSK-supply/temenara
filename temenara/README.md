@@ -1,17 +1,6 @@
 # Temenara for Claude
 
-[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FDUSK-supply%2Ftemenara%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=1E2528)](.claude-plugin/plugin.json)
-[![Licence: Apache-2.0](https://img.shields.io/github/license/DUSK-supply/temenara?label=licence&color=1E2528)](LICENSE)
-[![Claude Code plugin](https://img.shields.io/badge/Claude%20Code-plugin-A4472E)](https://docs.claude.com/en/docs/claude-code/plugins)
-[![Security policy](https://img.shields.io/badge/security-policy-4F5B60)](SECURITY.md)
-[![Last commit](https://img.shields.io/github/last-commit/DUSK-supply/temenara?color=4F5B60)](https://github.com/DUSK-supply/temenara/commits/main)
-
 Practice admin for therapists in private practice, kept firmly outside the therapy room.
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/cover-dark.png">
-  <img src="assets/cover.png" alt="Temenara cover: the enclosure mark above the name Temenara and the line 'A quiet boundary around your practice'." width="1280">
-</picture>
 
 - Keeps your waiting list, diary and invoices in order
 - Prepares month-end, Making Tax Digital and Self Assessment figures
@@ -30,14 +19,13 @@ Version 1.0.0. Made by DUSK Solutions. Licence: Apache-2.0.
 - [Connectors](#connectors)
 - [Your settings](#your-settings)
 - [What's inside](#whats-inside)
-- [Testing](#testing)
 - [Privacy](#privacy)
 - [Support](#support)
 - [Change history](#change-history)
 
 ## Start here: setup
 
-Install the plugin from the Claude plugin directory, or in Claude Code:
+Install the plugin from the Claude plugin directory, or in Claude Code (see the [official plugin docs](https://docs.claude.com/en/docs/claude-code/plugins)):
 
 ```text
 /plugin install temenara --marketplace DUSK-supply/temenara
@@ -60,8 +48,6 @@ Setup is a conversation of about 15 minutes. Claude asks about:
 7. What Claude may do without asking each time. The default is to ask every time.
 
 Your answers are saved in one file: `.claude/temenara.local.md` in your project. **Until setup is finished, the plugin pauses all practice actions.** You can still read files and answer setup questions. Run setup again at any time to change your answers.
-
-<img src="assets/screenshot-setup.png" alt="Mock of Temenara's setup conversation using example data: Example Therapy Practice, client code IND-001." width="800">
 
 ## What it does
 
@@ -90,7 +76,7 @@ Claude always prepares and shows first. It sends, books, changes a status or cre
 
 ## The safeguards
 
-These rules are built into hooks that check every action. They cannot be switched off from a conversation.
+These rules are written into the plugin's skills, and Claude follows them in every session. They are instructions, not technical locks, so read what Claude proposes before you say yes.
 
 - **Client codes only.** Names and contact details stay in your client records, your accounting system and the email you said yes to. Chat, notes, files and summaries use codes.
 - **The risk-language stop.** If a message mentions suicide, self-harm, abuse or danger about a real person, Claude stops, drafts nothing, and asks you to deal with it yourself today.
@@ -138,24 +124,14 @@ Setup writes `.claude/temenara.local.md`. The top of the file holds settings suc
 
 - Keep this file out of version control. It may hold your practice details.
 - Settings that control the safeguards accept only `ask` or `remind`. Nothing turns a refusal into an allow.
-- Restart Claude after editing the file by hand, so the hooks read the new values.
+- Start a new conversation after editing the file by hand, so Claude reads the new values.
 
 ## What's inside
 
 - **51 skills.** Hubs for the practice, the waiting list, capacity, client email, invoicing, month-end, tax, renewals, ethics and compliance, Notion, SOPs and routines, plus user commands such as `/temenara:open-slots`.
 - **15 read-only agents.** Each one reads and reports; none can write, send or run commands. One of them, `setup-researcher`, reads your public website during setup.
-- **Hooks.** A session-start check (setup, rules), a prompt check (risk language, contact details), a guard on every action, two review prompts for outgoing email and accounting contacts, and a result scan.
-- **Configuration.** `config/tool-policy.json` (what is refused, asked or allowed), `config/connector-routing.json`, `config/settings.json` (defaults), risk terms and protected paths.
-
-## Testing
-
-```bash
-python3 hooks/tests/test_hooks.py
-python3 scripts/check_plugin.py
-claude plugin validate .
-```
-
-The hook tests cover the guard, setup gate, risk stop, contact-detail checks and connector rules across the four launch countries.
+- **Guardrails.** Plain instructions in the `practice-guardrails` skill: a setup check at the start of each session, a risk-language check, a confirm-before-send rule for email and broadcasts, a confirm-and-standardise rule for accounting contacts, and a check of tool results before acting.
+- **Configuration.** `config/tool-policy.json` (what is refused, asked or allowed, as guidance for Claude), `config/connector-routing.json`, `config/settings.json` (defaults), risk terms and protected paths.
 
 ## Privacy
 
@@ -164,8 +140,6 @@ The plugin stores no client data. It holds no names, contact details, bank detai
 ## Support
 
 Email [support@dusk.solutions](mailto:support@dusk.solutions). Please do not include client details in support emails. To report a way round a safeguard, see [SECURITY.md](SECURITY.md).
-
-Roadmap and open questions: [docs/decisions-and-open-questions.md](docs/decisions-and-open-questions.md).
 
 ## Change history
 
