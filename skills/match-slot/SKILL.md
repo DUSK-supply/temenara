@@ -4,6 +4,8 @@ description: Match an open slot to the best-fitting people on the waiting list
 argument-hint: "<slot, e.g. 'Wed 10:00 room A weekly' or an Available sessions row>"
 ---
 
+# Match slot
+
 Use the waiting-list skill's matching steps for this slot: $ARGUMENTS
 
 If no slot is given, list the Available sessions rows with Status Available and ask which one.

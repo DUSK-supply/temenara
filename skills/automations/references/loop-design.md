@@ -3,7 +3,7 @@
 Fill in every line before a routine is proposed.
 
 | Part | Question | Practice rule |
-|---|---|---|
+| --- | --- | --- |
 | Trigger | What starts it: a time (UK) or an event? | Times avoid 00:00 to 00:10 clashes with other routines |
 | Scope | One job only | One routine, one output |
 | Reads | Which connectors and views | Saved views, not broad searches; never clinical sources |

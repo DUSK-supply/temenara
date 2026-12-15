@@ -4,6 +4,8 @@ description: Walk through ending work with a client, step by step with approval
 argument-hint: "<client code, final session date>"
 ---
 
+# Ending a client
+
 Use the client-lifecycle skill's ending checklist for: $ARGUMENTS
 
 1. Confirm the final session date with the practitioner.

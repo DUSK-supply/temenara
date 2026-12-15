@@ -11,5 +11,5 @@
 - [ ] README change history updated; CONNECTORS.md and integration map current
 - [ ] Packaged; previous package kept with its version in the name
 - [ ] Manifest rebuilt and Temenara Tools republished
-- [ ] Change history in the README updated; repository tagged v<version>
+- [ ] Change history in the README updated; repository tagged `v<version>`
 - [ ] After install: in a new session, ask Claude whether it sees Temenara session rules (proves the hooks run)

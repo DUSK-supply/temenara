@@ -37,7 +37,7 @@ Sources:
 
 Format (one screen):
 
-```
+```text
 Monday brief: week of [DATE]
 Sessions: [n] booked Tue to Fri ([n] online, [n] in person); [n] consultations.
 Needs your eye: [n] sessions to check; [n] removed from the calendar.
@@ -55,7 +55,7 @@ Suggest at most three admin items, most time-sensitive first.
 
 Window: Monday to today.
 
-```
+```text
 Friday wrap-up: week ending [DATE]
 Sessions: [n] attended; [n] cancelled in time; [n] late cancellations or missed ([n] to confirm whether to charge).
 Enquiries: [n] new; [n] added to the wait list; [n] consultations held; [n] became clients.

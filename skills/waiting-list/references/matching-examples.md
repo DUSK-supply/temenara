@@ -7,7 +7,7 @@ These use made-up codes. Real matches always come from the live Notion rows.
 Slot: Wednesday 10:00, room A (individuals), Suits Individual, weekly.
 
 | Code | Type | Format | Days | Times | Waiting |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | IND-031 | Individual | In person | Wed, Thu | Morning | 41 days |
 | IND-034 | Individual | Either | Wed | Morning, Afternoon | 19 days |
 | CPL-022 | Couple | In person | Wed | Morning | 50 days |

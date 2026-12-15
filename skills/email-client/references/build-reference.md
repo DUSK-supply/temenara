@@ -44,6 +44,7 @@ v["CLIENT_NAME"] = greeting_name
 ```
 
 Notes:
+
 - **Calendar invite:** attach `ics_b64` as `session-invite.ics` with `contentType: text/calendar`. For session-resources use `invite(...)`.
 - **Errors:** the script stops with a clear message if any section passes Resend's 2,000-character limit. The limits are 6 resources and about 5,500 characters of message. It also stops if a bundle doesn't match the resources.
 - **Every variable:** fill them all for a real send. Fallbacks are a safety net, not a plan. Keep the template's sender and subject, which already include the date where it helps.

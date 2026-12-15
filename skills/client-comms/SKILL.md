@@ -26,7 +26,7 @@ When an email carries a printable worksheet from the Client Resources catalogue,
 ## Which route
 
 | Need | Route |
-|---|---|
+| --- | --- |
 | Any one-to-one email to a client or enquirer: session reminder, change or cancellation, Zoom link, resources, consultation confirmation, waiting-list emails, a one-off note, a one-off payment chase | email-client skill |
 | Monthly invoices | monthly-invoicing skill drafts them; each is sent only after the practitioner approves it |
 | Payment reminders on the 16th, 21st and 28th | The scheduled routine (a one-off chase goes through email-client, payment-reminder) |

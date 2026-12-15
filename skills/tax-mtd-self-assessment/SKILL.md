@@ -37,7 +37,7 @@ Self Assessment: an online return by 31 January after the tax year (6 April to 5
 Making Tax Digital for Income Tax applies to sole traders and landlords above the qualifying-income threshold, phased in from 6 April 2026 (check the current thresholds on gov.uk). On standard quarters, each update is cumulative from 6 April:
 
 | Update | Period ends | Due |
-|---|---|---|
+| --- | --- | --- |
 | Q1 | 5 July | 7 August |
 | Q2 | 5 October | 7 November |
 | Q3 | 5 January | 7 February |

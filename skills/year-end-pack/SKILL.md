@@ -4,6 +4,8 @@ description: Build the year-end pack for a tax year from QuickBooks, per trade
 argument-hint: "[tax year, e.g. 2025/26]"
 ---
 
+# Year-end pack
+
 Use the finance-summaries skill and its year-end-pack reference for tax year $ARGUMENTS (if empty, ask which year).
 
 1. Start from the latest filing pack and decision sheet in the project's filing folder, if they exist for that year.

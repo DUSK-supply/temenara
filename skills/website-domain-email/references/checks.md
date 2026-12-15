@@ -1,7 +1,7 @@
 # Website, domain and email checks
 
 | Area | Check | Good looks like | Tool |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Website | Home, About, fees, contact, privacy notice load over HTTPS | 200, valid certificate, no mixed content | WebFetch |
 | Website | Facts agree with Notion (fees, hours, rooms, cancellation terms) | No conflicts | consistency-checker agent |
 | Website | professional body logos used as the bodies allow | Current membership, correct wording | bodies' logo guidance |

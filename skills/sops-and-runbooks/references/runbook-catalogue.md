@@ -3,7 +3,7 @@
 The plugin skill is the current method. Each Notion runbook mirrors it in the practitioner's own handbook so it can be followed without Claude. Pages marked "to write" are created only when the practitioner asks.
 
 | Area | Runbook or SOP | Plugin skill | Schedule | Notion page |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Daily | Session sync from the session calendar | weekly-rhythm, automations | 06:33 daily | Support & knowledge (sync prompt saved in project files) |
 | Daily | Bank payment check | month-end-close | 05:35 daily | to write |
 | Daily | Zoom session reminders | email-client, automations | 17:31 daily | to write |

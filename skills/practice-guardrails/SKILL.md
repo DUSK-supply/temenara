@@ -49,7 +49,7 @@ Approval comes from the practitioner (or the practitioner's administrator, actin
 ## Data tiers
 
 | Tier | What | Where it may appear |
-|---|---|---|
+| --- | --- | --- |
 | Open | Fees, hours, policies, templates, counts and totals | Anywhere |
 | Coded | Client codes (CPL-004-A, IND-001), calendar labels (J&Z, T.K), QuickBooks customer ids, invoice numbers | Chat, notes, files, summaries, Notion operational pages |
 | Identified | Names, emails, phone numbers | Only inside Notion Clients and Enquiries, QuickBooks records, and the approved email itself (email-client and monthly-invoicing flows) |

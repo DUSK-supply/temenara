@@ -5,7 +5,7 @@ For version 1.0.0.
 ## Design decisions
 
 | Decision | Why | Where |
-|---|---|---|
+| --- | --- | --- |
 | Practice facts live in the practitioner's settings file, not in the plugin | One plugin serves many practices; nothing personal ships | `skills/practice-setup`, `hooks/scripts/common.py` |
 | Until setup is finished, the guard pauses practice actions | A half-configured plugin could act on wrong facts | `hooks/scripts/guard.py` (setup gate) |
 | Every connector is read-only by default; writes ask | Least privilege; the practitioner stays in control | `config/tool-policy.json`, `config/connector-routing.json` |

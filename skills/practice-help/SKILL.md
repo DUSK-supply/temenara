@@ -4,6 +4,8 @@ description: Show what Temenara can do and which skill or command fits
 argument-hint: "[topic, optional: e.g. waiting list, money, renewals]"
 ---
 
+# Practice help
+
 Explain Temenara to the practitioner in plain, warm language. If a topic is given ("$ARGUMENTS"), answer for that topic only.
 
 1. One sentence on what the plugin is: practice admin help for the practice, business side only, with approval before anything leaves the conversation.

@@ -14,7 +14,7 @@ A scheduled run has nobody watching. A permission prompt cannot be answered ther
 
 ## Report shape
 
-```
+```text
 <Routine name>, <date>
 Done: <counts>
 Held for the practitioner: <code or invoice number: reason>
@@ -25,7 +25,7 @@ Next: <one line, if anything is waiting on their>
 ## Suggested routines (none run until the practitioner sets them up)
 
 | Routine | When (UK) | Standing approval | Never does |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Daily session sync | 06:33 daily | Notion Sessions rows | Change the calendar; touch other databases |
 | Daily bank payment check | 05:35 daily | Internal email to the practice inbox | Match, categorise or post anything |
 | Zoom session reminders | 17:31 daily | session-reminder emails; internal summary | Send host links; send in a practice break |

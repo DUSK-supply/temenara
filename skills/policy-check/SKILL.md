@@ -4,6 +4,8 @@ description: Check the Policy register for reviews due, gaps and inconsistencies
 argument-hint: "[policy name or category, optional]"
 ---
 
+# Policy check
+
 Use the renewals-compliance skill's policy steps, the ethics-and-compliance skill for substance, and the knowledge-base skill for consistency, for: $ARGUMENTS (default: the whole register).
 
 - Review dates due or past, Draft or Review status, missing effective dates, files or links, [CONFIRM] rows.

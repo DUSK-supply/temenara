@@ -4,6 +4,8 @@ description: Check that Notion Clients, QuickBooks contacts and the calendar agr
 argument-hint: "[customers | suppliers | a client code, optional]"
 ---
 
+# Contacts audit
+
 Use the contact-standards skill to audit: $ARGUMENTS (default: customers and suppliers).
 
 1. Hand the reading to the contacts-auditor agent (it changes nothing), or do it yourself for one code.

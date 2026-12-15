@@ -3,7 +3,7 @@
 A summary for tracking dates. Not legal advice. Check the current guidance at ico.org.uk (WebFetch) whenever a timing matters, and cite the page and the date checked.
 
 | Event | Clock | Notes |
-|---|---|---|
+| --- | --- | --- |
 | Subject access request | One month from receipt | Can be extended by up to two further months if the request is complex or there are several, provided the person is told why within the first month. The clock can pause while waiting for proof of identity, where that is genuinely needed. |
 | Erasure, rectification and other data-rights requests | One month from receipt | Same extension rule. Clinical record retention duties may limit erasure; that judgement is the practitioner's. |
 | Personal data breach | Report to the ICO within 72 hours of becoming aware, where the breach is likely to result in a risk to people's rights and freedoms | If the risk is high, tell the affected people without undue delay. Keep a record of every breach, reported or not. |

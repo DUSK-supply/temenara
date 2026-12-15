@@ -38,7 +38,7 @@ QuickBooks Online, through the QuickBooks connector, is the books. Summaries are
 5. Cross-check: sessions attended in Notion Sessions for the month against invoice lines (counts only). Flag any difference.
 6. Read the latest books health-check report, if the practitioner keeps one (its location is in the settings), and carry its flags.
 
-```
+```text
 [Month YYYY] (cash basis)
 Therapy: income £x; expenses £y; profit £z.
 Second trade (if any): income x; expenses y; profit z.

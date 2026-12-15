@@ -11,7 +11,7 @@
 Each controlled document (policy, client-facing template, SOP, runbook, FAQ answer) carries these properties or, for plain pages, a header block:
 
 | Field | Meaning |
-|---|---|
+| --- | --- |
 | Version | 1.0 for the first approved version; 1.1 for wording fixes; 2.0 for a change of substance |
 | Status | Draft, Review, Active, Superseded |
 | Effective date | When the version took effect |

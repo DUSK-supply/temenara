@@ -30,7 +30,7 @@ Temenara is the single home for running the practice's business side. Every prac
 4. If nothing fits, say so, suggest the nearest skill, and offer to add a runbook for it (sops-and-runbooks skill).
 
 | Goal | Plugin skill (command) | Agent for big reads |
-|---|---|---|
+| --- | --- | --- |
 | Enquiries, waiting list, matching, consultations | waiting-list (/waitlist-review, /match-slot, /consultation-options) | waitlist-matcher |
 | Free time and capacity | capacity-planner (/open-slots) | capacity-scanner |
 | New client, break, return, ending | client-lifecycle (/new-client, /ending-client) | contacts-auditor |

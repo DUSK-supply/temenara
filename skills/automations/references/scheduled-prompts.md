@@ -4,7 +4,7 @@
 
 Every scheduled-task prompt for the practice has these parts, in this order:
 
-```
+```text
 You are running the "<routine name>" routine for the practice, unattended, at <time> UK time.
 Use Temenara: follow its practice-guardrails skill (unattended rules) and the <skill> skill.
 Job: <one sentence>.
@@ -21,7 +21,7 @@ If the plugin does not load in the scheduled task, the prompt still carries the 
 
 ### Monday brief (Monday 07:30)
 
-```
+```text
 You are running the "Monday brief" routine for the practice, unattended, at 07:30 UK time.
 Use Temenara: follow its practice-guardrails skill (unattended rules) and the weekly-rhythm skill.
 Job: prepare the Monday admin-day brief for this week.

@@ -3,6 +3,7 @@ name: consultation-options
 description: Suggest 2-3 initial consultation times from the session calendar
 argument-hint: "[individual|couple] [in person|online] [window, e.g. 'next 2 weeks']"
 ---
+# Consultation options
 
 Use the capacity-planner skill's consultation-options steps for: $ARGUMENTS
 

@@ -53,7 +53,7 @@ Starting points, not scripts. Adapt them to the situation and keep the practitio
 ## Words to avoid
 
 | Avoid | Use instead |
-|---|---|
+| --- | --- |
 | "Don't miss out", "limited availability", "only X spaces left" | "A space has come up" |
 | "Book now!", "Act fast" | "If it suits you, just let me know" |
 | "Unfortunately you failed to…" | "It looks like…" |

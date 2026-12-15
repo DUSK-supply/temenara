@@ -14,4 +14,3 @@ Show the practitioner one summary and check every line:
 10. **The practitioner's explicit "send"** for this exact version.
 
 For a second pair of eyes, run the send-gate-reviewer agent on the prepared payload. The guard then checks again (placeholders, host links, number of recipients, client codes, risk words) before the send runs.
-

@@ -17,7 +17,7 @@
 Warm, plain and unhurried, in British English. No sales language, urgency or hype. Describe what Temenara does; never claim it is safe, certified, approved, compliant, verified or secure.
 
 | Do | Don't |
-|---|---|
+| --- | --- |
 | "Uses client codes, never names." | "Fully GDPR-compliant." |
 | "Three invoices are ready for you to check." | "Boom! Invoices done!" |
 | "This can wait until Monday." | "Act now before it's too late." |
@@ -27,7 +27,7 @@ Warm, plain and unhurried, in British English. No sales language, urgency or hyp
 ## Colour
 
 | Token | Hex |
-|---|---|
+| --- | --- |
 | `paper` | `#F5F4F2` |
 | `ink` | `#1E2528` |
 | `slate` | `#4F5B60` |
@@ -39,7 +39,7 @@ Warm, plain and unhurried, in British English. No sales language, urgency or hyp
 Contrast (WCAG 2.2):
 
 | Pair | Use | Ratio | Needed | Result |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | ink on paper | Body text, light | 14.15:1 | 4.5:1 | Pass |
 | slate on paper | Secondary text, light | 6.37:1 | 4.5:1 | Pass |
 | clay on paper | Accent / icon, light | 5.43:1 | 4.5:1 | Pass |

@@ -25,7 +25,7 @@ The Client Resources connector holds the practitioner's catalogue of printable w
 2. **Quote only returned URLs.** Use get_resource for one item by exact id. Never write a resource URL from memory.
 3. **Single resource:** use its download URL. **Two or more:** show the practitioner the exact list and call create_bundle only after they confirm it; call again if the list changes. The link lasts 24 hours, so say so in the email.
 4. **Sending** goes through the client-comms skill and the practitioner's email-client skill: prepare the email, run the send gate, and wait for their yes. The email carries the resource and a warm line from the phrase bank, nothing about why the person is in therapy.
-5. **Record.** If a resource is sent to a client, add a one-line admin note to the Notion Sessions or Client Records page by code ("Resource sent: <resource id>"). No clinical content.
+5. **Record.** If a resource is sent to a client, add a one-line admin note to the Notion Sessions or Client Records page by code ("Resource sent: `<resource id>`"). No clinical content.
 
 ## Do not
 

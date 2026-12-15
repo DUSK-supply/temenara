@@ -1,6 +1,6 @@
 # SOP template
 
-```
+```text
 SOP: <title, verb first>
 Version <x.y> · Status <Draft|Review|Active> · Effective <date> · Review by <date> · Owner the practitioner
 

@@ -4,6 +4,8 @@ description: Friday wrap-up - the week in counts, and what carries to Monday
 argument-hint: "[week ending date, optional; default this week]"
 ---
 
+# Friday wrap-up
+
 Use the weekly-rhythm skill to prepare the Friday wrap-up for the week ending $ARGUMENTS (if empty, this week, UK time).
 
 - Read only. Counts and aggregates only.

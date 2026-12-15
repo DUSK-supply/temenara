@@ -4,11 +4,11 @@
 
 Pages to check (UK only; last reviewed for this plugin on 15 December 2026, so check each before relying on it):
 
-- Who must use MTD for Income Tax, and from when: https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax
-- Quarterly update periods and deadlines (cumulative from 6 April; due 7 August, 7 November, 7 February and 7 May): https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates
-- Payments on account: https://www.gov.uk/understand-self-assessment-bill/payments-on-account
-- Self Assessment returns, including the deadlines part: https://www.gov.uk/self-assessment-tax-returns
-- Self-employment pages of the return: https://www.gov.uk/guidance/help-with-self-employment-on-your-self-assessment-tax-return
+- Who must use MTD for Income Tax, and from when: <https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax>
+- Quarterly update periods and deadlines (cumulative from 6 April; due 7 August, 7 November, 7 February and 7 May): <https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates>
+- Payments on account: <https://www.gov.uk/understand-self-assessment-bill/payments-on-account>
+- Self Assessment returns, including the deadlines part: <https://www.gov.uk/self-assessment-tax-returns>
+- Self-employment pages of the return: <https://www.gov.uk/guidance/help-with-self-employment-on-your-self-assessment-tax-return>
 - Cash basis, and the SA103S notes for the right tax year: search gov.uk for "cash basis" and "SA103S notes".
 
 If a page has moved, search gov.uk for its title rather than relying on memory.

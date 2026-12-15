@@ -12,7 +12,7 @@ The plugin ships with no routines and no standing approvals. A practitioner can 
 ## Catalogue
 
 | Routine | Suggested time | Reads | May write or send | Needs a standing approval |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Daily session sync | Early morning | Session calendar; client records | Creates and updates Sessions rows (Scheduled, Attended, Removed from calendar (check)), ticking Needs check | Yes (record writes) |
 | Daily payment check | Early morning | Open invoices and bank feed | One internal email to the practice's own address suggesting matches. Never matches or posts | No (internal notice) |
 | Online session reminders | Evening before | Tomorrow's online sessions, client emails, registration links | A reminder email with the client's registration link (never the host link) | Yes (sends) |

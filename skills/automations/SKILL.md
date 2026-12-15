@@ -52,7 +52,7 @@ Use the loop design from ai-native-os:design-a-loop, adapted in `references/loop
 None of these run until the practitioner chooses them (during setup or later) and they are created as scheduled tasks. Prompts are in `references/scheduled-prompts.md`; the routines actually set up are listed in the settings file's Scheduled routines section. Each starts a new thread in the project and is read-only unless the table says otherwise.
 
 | Routine | When (UK) | Agent | Output |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Monday brief | Monday 07:27 | weekly-brief-writer | Brief in counts, to the project thread |
 | Friday wrap-up | Friday 16:23 | weekly-brief-writer | Wrap-up in counts |
 | Waiting-list 4-week check | Monday 07:41 | waitlist-matcher | Codes waiting 4+ weeks, next actions |

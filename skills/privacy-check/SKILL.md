@@ -4,6 +4,8 @@ description: Check a file, folder, draft or practice habit (calendar titles, fil
 argument-hint: "<file path, folder, or 'this draft'>"
 ---
 
+# Privacy check
+
 Run the privacy-reviewer agent on: $ARGUMENTS (if "this draft" or empty, the most recent draft in this conversation).
 
 - Report by line or section and category only (name, email, phone, address, clinical, risk wording, client code in client-facing text). Never repeat the sensitive content itself.

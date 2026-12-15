@@ -4,6 +4,8 @@ description: Review the waiting list - who has waited 4+ weeks and what's due ne
 argument-hint: "[optional focus: e.g. couples, online, consultations]"
 ---
 
+# Waiting list review
+
 Use the waiting-list skill's review steps. Focus: $ARGUMENTS (if empty, the whole list).
 
 1. Read the Notion "Wait list", "Consultation stage" and counters views in view mode.

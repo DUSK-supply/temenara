@@ -1,7 +1,7 @@
 # Systems checks
 
 | Id | Check | Call | PASS when | Owner if FLAG |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | R1 | Session sync | list_triggers (with all_in_account if it isn't listed): "the Notion teamspace daily session sync" | last_run SUCCEEDED within the last 26 hours | Claude with approval, or the practitioner's administrator |
 | R2 | Bank payment check | "Daily bank payment check" | SUCCEEDED within 26 hours | The practitioner's administrator |
 | R3 | Zoom reminders | "Zoom session reminders (evening before)" | SUCCEEDED within 26 hours (none expected in a break) | The practitioner's administrator |

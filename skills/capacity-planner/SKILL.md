@@ -32,7 +32,7 @@ The slot grid (the usual start times) is not written down yet. Derive it from th
 ## Rooms and fit
 
 | A free time can be offered as | Room |
-|---|---|
+| --- | --- |
 | An individual session in person | The individual room in the settings |
 | A couple session in person | The couples room in the settings |
 | An online session, individual or couple | Zoom |
@@ -48,7 +48,7 @@ The practitioner works alone, one session at a time, so a free time can be offer
 
 ## Output (/open-slots)
 
-```
+```text
 Next 4 weeks: [n] weekly slots open, [n] alternate-week slots, [n] one-off gaps.
 Average [n] sessions a week (full is about 18).
 

@@ -4,6 +4,8 @@ description: Prepare and check the next UK MTD quarterly update (cumulative) fro
 argument-hint: "[quarter, e.g. 'Q3'; default the next one due]"
 ---
 
+# MTD check
+
 Use the tax-mtd-self-assessment skill's quarterly update steps for $ARGUMENTS (default: the next update due). If the settings' `tax_module` is not `uk-mtd-sa`, show that skill's FLAG and stop.
 
 1. Confirm the period, the due date and which product sent the earlier quarters; the same product sends this one.

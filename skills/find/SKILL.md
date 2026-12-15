@@ -4,6 +4,8 @@ description: Search across the practice systems with privacy filters
 argument-hint: "<what to find>"
 ---
 
+# Find
+
 Use the practice-search skill to find: $ARGUMENTS
 
 - Search the likely sources in parallel (the Notion teamspace (named in the settings), project files, memory, calendar, QuickBooks, Resend, Claude Docs, the web for rules).

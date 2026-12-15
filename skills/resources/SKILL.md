@@ -4,6 +4,8 @@ description: Find or share a printable worksheet from the Client Resources catal
 argument-hint: "<topic, e.g. grief or body sensation>"
 ---
 
+# Client resources
+
 Use the client-resources skill for: $ARGUMENTS
 
 1. Search the catalogue by topic only (never by client) and show the matches with title and what each is for.

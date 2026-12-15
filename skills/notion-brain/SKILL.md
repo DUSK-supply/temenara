@@ -27,7 +27,7 @@ The Notion teamspace (named in the settings) is the master source of truth for t
 The full map of pages, databases, data sources, fields and views is in `${CLAUDE_PLUGIN_ROOT}/skills/practice-profile/references/notion-map.md`. Fetch a data source before relying on a field.
 
 | Kind of record | Notion home |
-|---|---|
+| --- | --- |
 | Clients, sessions (mirror), payments (mirror), enquiries and wait list, available sessions | Practice Manager |
 | Credentials, renewals, CPD log, goals | Professional |
 | Policy register, requests and incidents, clinical will, data register, processor agreements | Legal & compliance |

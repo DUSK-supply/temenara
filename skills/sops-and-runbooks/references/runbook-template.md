@@ -1,6 +1,6 @@
 # Runbook template
 
-```
+```text
 Runbook: <task>
 Version <x.y> · Effective <date> · Review by <date> · Owner the practitioner
 When: <trigger or schedule, UK time>   Time it takes: <minutes>

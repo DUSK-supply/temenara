@@ -28,7 +28,7 @@ The waiting list lives in Notion: the Notion teamspace > Practice Manager > Enqu
 ## The flow
 
 | Status | Meaning | Fields that change |
-|---|---|---|
+| --- | --- | --- |
 | New | Just arrived | Date received, Source, Enquiry type, Preferred contact |
 | Replied | Acknowledged (enquiry-received email) | Last contacted |
 | On wait list | Waiting for a space (waitlist-added email) | Date added to wait list; Enquiry type, Format, Fee band, Preferred days, Preferred times |
@@ -46,7 +46,7 @@ Supervision and training enquiries use the same rows, but their fees are not pub
 Send through the email-client skill (all from contact@). Check live aliases with list-templates first.
 
 | Step | Template alias |
-|---|---|
+| --- | --- |
 | Acknowledge an enquiry | enquiry-received |
 | Added to the list | waitlist-added |
 | Still interested? | waitlist-checkin |

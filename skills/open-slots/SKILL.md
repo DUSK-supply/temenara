@@ -4,6 +4,8 @@ description: Show open slots by day, time and room type from the session calenda
 argument-hint: "[window, e.g. 'next 4 weeks' or 'January']"
 ---
 
+# Open slots
+
 Use the capacity-planner skill to show free time for: $ARGUMENTS (default: the next four weeks).
 
 - Count fortnightly-held slots as alternate-week availability and monthly ones as three weeks in four.

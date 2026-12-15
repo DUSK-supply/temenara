@@ -84,7 +84,7 @@ No one is there to answer questions, so:
 
 ## Report format
 
-```
+```text
 Monthly invoicing — <period>
 Drafted: <n> invoices, <first no.>–<last no.>, total <currency><x> (not sent)
 Needs you: <list by code: what and why>

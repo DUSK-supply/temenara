@@ -4,6 +4,8 @@ description: Month-end money summary from QuickBooks (cash basis), by trade
 argument-hint: "[month, e.g. 'November 2026'; default last month]"
 ---
 
+# Month summary
+
 Use the finance-summaries skill to prepare the month summary for $ARGUMENTS (default: the last full month).
 
 - Read only from QuickBooks (cash basis): each trade separately, tax year to date, open and past-due invoices in total, bank items waiting (count).

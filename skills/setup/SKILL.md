@@ -4,6 +4,8 @@ description: Set up or update Temenara for your practice (about 15 minutes)
 argument-hint: "[optional: the part to change, e.g. 'fees' or 'accounting']"
 ---
 
+# Practice setup
+
 Run the practice-setup skill's interview for: $ARGUMENTS
 
 - With no argument and no settings file, run the whole interview from the start.

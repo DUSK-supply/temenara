@@ -13,7 +13,7 @@ Whenever a companion skill would send, post, publish, delete, pay or file, Temen
 ## Email and client communication
 
 | Companion | Use | Where | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | resend:resend | Called on | email-client, website-domain-email | API details: send-email, batch, templates, broadcasts, webhooks, idempotency. |
 | resend:email-best-practices | Folded in | website-domain-email | SPF, DKIM and DMARC, bounces, suppressions, list hygiene. |
 | resend:react-email | Called on | email-client (template rebuilds only) | Only when the practitioner asks for a template change; the Python generator is the current source. |
@@ -26,7 +26,7 @@ Whenever a companion skill would send, post, publish, delete, pay or file, Temen
 ## Notion, tasks and planning
 
 | Companion | Use | Where | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Notion create-page, create-database-row, database-query, find, search | Folded in | notion-brain | The Notion teamspace ids, fields and tool lessons apply. |
 | Notion create-task, tasks:setup, tasks:plan, tasks:build | Folded in | notion-brain (Tasks & planning) | Tasks are named by code or topic, never by a client's name. |
 | Notion notion-planner | Called on | notion-brain | For multi-step practice projects (launches, policy rewrites, the January launch). |
@@ -39,7 +39,7 @@ Whenever a companion skill would send, post, publish, delete, pay or file, Temen
 ## Books, tax and money
 
 | Companion | Use | Where | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | finance:close-management, uk-accounting:close-management | Folded in | month-end-close | UK sole-trader, cash-basis version. |
 | finance:reconciliation, uk-accounting:reconciliation | Folded in | month-end-close | Bank, Stripe and GoCardless payouts against QuickBooks. Reconciliations are finished only on the practitioner's yes. |
 | aligned-tax:aligned-tax-mtd | Called on | tax-mtd-self-assessment | Reading obligations and readiness. Never two products filing one quarter; never submit. |
@@ -52,7 +52,7 @@ Whenever a companion skill would send, post, publish, delete, pay or file, Temen
 ## Compliance, legal and privacy
 
 | Companion | Use | Where | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | legal:compliance-check, operations:compliance-tracking | Folded in | ethics-and-compliance | The professional bodies, ICO, UK GDPR, insurance. |
 | legal:legal-risk-assessment, operations:risk-assessment | Folded in | sops-and-runbooks (risk register), ethics-and-compliance | Severity by likelihood; business risks only, never client risk. |
 | legal:review-contract | Called on | ethics-and-compliance | Supplier terms and processor agreements; questions for the practitioner, not legal advice. |
@@ -67,7 +67,7 @@ Whenever a companion skill would send, post, publish, delete, pay or file, Temen
 ## Operations, research and knowledge
 
 | Companion | Use | Where | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | operations:runbook, process-doc, process-optimization | Folded in | sops-and-runbooks | |
 | ai-native-os:design-a-loop | Folded in | automations | Loop design: trigger, inputs, checks, output, human gate. |
 | ai-native-os:ship-with-confidence-flow | Folded in | plugin-upkeep | Test, review and safety pass before a new version. |
@@ -79,7 +79,7 @@ Whenever a companion skill would send, post, publish, delete, pay or file, Temen
 ## Building and maintaining the plugin
 
 | Companion | Use |
-|---|---|
+| --- | --- |
 | plugin-dev:create-plugin, plugin-structure, plugin-settings, hook-development, agent-development, skill-development, command-development, mcp-integration | Called on by plugin-upkeep |
 | cowork-plugin-management:cowork-plugin-customizer | Called on by plugin-upkeep |
 | skill-creator | Called on by plugin-upkeep for description testing |

@@ -44,7 +44,7 @@ Plain-English facts the skills read. Replace each [PLACEHOLDER]. No client names
 ## Fees
 
 | Fee code | Use | Fee | Length |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | IND-STD | Individual session | [PLACEHOLDER] | [PLACEHOLDER] minutes |
 | CPL-STD | Couples session | [PLACEHOLDER] | [PLACEHOLDER] minutes |
 | IC | Initial consultation | [PLACEHOLDER] | [PLACEHOLDER] minutes |
@@ -54,7 +54,7 @@ Billing: [PLACEHOLDER: per session or monthly; invoice day; payment terms; accep
 ## Where and when
 
 | Room or format | Used for |
-|---|---|
+| --- | --- |
 | [PLACEHOLDER] | [PLACEHOLDER] |
 | Online | [PLACEHOLDER] |
 
@@ -65,7 +65,7 @@ Billing: [PLACEHOLDER: per session or monthly; invoice day; payment terms; accep
 ## Systems
 
 | Purpose | System | Connected? |
-|---|---|---|
+| --- | --- | --- |
 | Client records (real names) | [PLACEHOLDER] | [PLACEHOLDER] |
 | Calendar | [PLACEHOLDER] | [PLACEHOLDER] |
 | Accounting | [PLACEHOLDER] | [PLACEHOLDER] |
@@ -87,7 +87,7 @@ Calendar name for sessions: [PLACEHOLDER]. Notion teamspace (if used): [PLACEHOL
 ## Qualifications and memberships
 
 | Body | Membership or registration | Renewal month | Ethical framework |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [PLACEHOLDER] | [PLACEHOLDER] | [PLACEHOLDER] | [PLACEHOLDER] |
 
 ## Decisions already made

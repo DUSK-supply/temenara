@@ -38,7 +38,7 @@ Run what's available, in parallel. The exact calls and pass conditions are in `r
 
 ## Output
 
-```
+```text
 Systems check: [DATE TIME]
 Area        Check                    Result  Note (owner)
 Routines    Session sync             PASS    ran 06:33 today

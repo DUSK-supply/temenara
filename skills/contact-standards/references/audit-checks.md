@@ -3,7 +3,7 @@
 Run each check per Active client in Notion Clients; report differences by code and QuickBooks id only.
 
 | # | Check | Source of truth |
-|---|---|---|
+| --- | --- | --- |
 | 1 | Active Notion client has exactly one active QuickBooks customer (A, plus a sub-customer for B), except individuals billed on a couple's invoice | Notion Clients, with Notes holding the QuickBooks id |
 | 2 | No active QuickBooks customer without an Active Notion row (test customers excepted, listed separately) | Notion |
 | 3 | Company equals the code without A/B | Taxonomy |

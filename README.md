@@ -39,13 +39,13 @@ Version 1.0.0. Made by DUSK Solutions. Licence: Apache-2.0.
 
 Install the plugin from the Claude plugin directory, or in Claude Code:
 
-```
+```text
 /plugin install temenara --marketplace DUSK-supply/temenara
 ```
 
 Then run:
 
-```
+```text
 /temenara:setup
 ```
 
@@ -68,7 +68,7 @@ Your answers are saved in one file: `.claude/temenara.local.md` in your project.
 Ask in plain words, or use a command. Some examples:
 
 | You want to | Say or type |
-|---|---|
+| --- | --- |
 | See what needs doing this week | "Monday brief" or `/temenara:monday-brief` |
 | Find free session times | `/temenara:open-slots` |
 | Match an open slot to the waiting list | `/temenara:match-slot` |
@@ -105,7 +105,7 @@ Some actions are always refused: deleting, paying, moving money, submitting tax,
 ## Countries
 
 | Country | Ethics and data protection | Tax module |
-|---|---|---|
+| --- | --- | --- |
 | United Kingdom | Full (UK GDPR, Data Protection Act 2018, ICO) | Full: Making Tax Digital for Income Tax and Self Assessment preparation |
 | United States | Framework and HIPAA guidance [CONFIRM state rules] | Not yet: shows a FLAG and points to irs.gov |
 | Canada | Framework and PIPEDA and provincial health-privacy guidance [CONFIRM] | Not yet: shows a FLAG and points to canada.ca |
@@ -119,7 +119,7 @@ Where there is no tax module, the plugin does not guess rules, rates or dates. M
 The plugin works with the connectors you already use. Every connector is read-only by default; writes ask first. Full list: [CONNECTORS.md](CONNECTORS.md).
 
 | Purpose | Options |
-|---|---|
+| --- | --- |
 | Accounting | QuickBooks, Xero, FreshBooks, FreeAgent, Sage |
 | Card payments | Stripe, Square, GoCardless |
 | Calendar and booking | Google Calendar, Microsoft 365, Calendly, Cal.com, Acuity |
@@ -149,7 +149,7 @@ Setup writes `.claude/temenara.local.md`. The top of the file holds settings suc
 
 ## Testing
 
-```
+```bash
 python3 hooks/tests/test_hooks.py
 python3 scripts/check_plugin.py
 claude plugin validate .
@@ -163,7 +163,7 @@ The plugin stores no client data. It holds no names, contact details, bank detai
 
 ## Support
 
-Email support@dusk.solutions. Please do not include client details in support emails. To report a way round a safeguard, see [SECURITY.md](SECURITY.md).
+Email [support@dusk.solutions](mailto:support@dusk.solutions). Please do not include client details in support emails. To report a way round a safeguard, see [SECURITY.md](SECURITY.md).
 
 Roadmap and open questions: [docs/decisions-and-open-questions.md](docs/decisions-and-open-questions.md).
 

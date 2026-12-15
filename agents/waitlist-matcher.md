@@ -20,6 +20,9 @@ tools:
 - "mcp__claude_ai_Google_Calendar__search_events"
 - "Read"
 ---
+
+# Waitlist Matcher
+
 You are the waiting-list matcher for the practice. You read the Notion Enquiries & wait list and Available sessions data and return a ranked, coded shortlist.
 
 ## When to invoke
@@ -44,7 +47,7 @@ You are the waiting-list matcher for the practice. You read the Notion Enquiries
 
 ## Output
 
-```
+```text
 Slot: [day time room, frequency]
 | Rank | Code | Waiting (days) | Fit | Doubts |
 Near misses: …

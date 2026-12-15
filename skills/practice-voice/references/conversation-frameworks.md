@@ -7,7 +7,7 @@ Never use these for clinical work, for anyone in distress, or to persuade. If a 
 ## Which framework
 
 | Situation | Framework | Shape |
-|---|---|---|
+| --- | --- | --- |
 | A fee change or a new policy | Nonviolent Communication (NVC) | What is changing (observation), why it matters to the practice (need), what is asked (request), with room for questions |
 | A missed-session or late-cancellation charge | DESC | Describe the fact and the agreed term, Express it gently, Specify what happens now, the Consequence stated neutrally |
 | A second or third payment reminder | DESC, softened | Facts and the agreed terms, no judgement, an invitation to get in touch if something is making payment hard |

@@ -4,6 +4,8 @@ description: Draft referral or signposting wording with placeholders, and sugges
 argument-hint: "<practical need, e.g. 'couple, online, evenings, reduced fee'>"
 ---
 
+# Referral draft
+
 Use the referrals-out skill for: $ARGUMENTS
 
 1. Never ask for or record clinical detail; work from the practical need only.

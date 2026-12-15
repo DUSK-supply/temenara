@@ -22,7 +22,7 @@ Find, compare and flag. The practitioner owns the wording of their policies and 
 ## Sources
 
 | Kind | Where |
-|---|---|
+| --- | --- |
 | Policies and terms | Notion Policy register (Legal & compliance), pointing to the master documents (Folder location, Current file) |
 | Handbook, documentation, FAQ, support | Notion Practice handbook, Documentation, Support & knowledge (being built) |
 | Email templates | Resend (list-templates, get-template) |

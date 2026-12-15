@@ -24,7 +24,7 @@ Work out the intent (a decision, a document, a date, a status, a figure), the en
 ## 2. Choose sources
 
 | Source | Good for | How |
-|---|---|---|
+| --- | --- | --- |
 | The Notion teamspace (named in the settings) | Enquiries, sessions, renewals, policies, finance pages, the change log | notion-search with the practice's Notion teamspace id, then fetch the hit |
 | Project files | Decisions, handoffs, filing files, change logs | INDEX.md first, then Grep or Glob under the storage_root in the settings |
 | Project memory | Settled decisions and working notes | The memory tools, where present |

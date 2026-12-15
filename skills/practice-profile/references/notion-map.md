@@ -5,7 +5,7 @@ The practice-setup skill can build this layout in a teamspace the practitioner n
 ## Sidebar pages
 
 | Page | Holds |
-|---|---|
+| --- | --- |
 | Practice Manager | Clients, Sessions, Payments, and the Enquiries & wait list page |
 | Professional | Credentials, Renewals & deadlines ("Coming up" view), CPD & supervision log, Professional goals, Development actions |
 | Legal & compliance | Policy register, Requests & incidents, Clinical will (a pointer only; its wording stays in the practitioner's own documents) |
@@ -54,7 +54,6 @@ On plans below Business, SQL queries and rows-mode reads share a small quota tha
 - Archive, never delete. Describe template promo blocks on an archive page under Archive > Template extras before removing them, and move whole template databases with `move-pages` so their samples stay intact.
 - Log every change in the Change Log, with what changed and how to undo it.
 - Real names only in Clients and Enquiries; code and initials everywhere else. Never write clinical detail anywhere in Notion.
-
 
 ## Clients: payment fields
 

@@ -33,7 +33,7 @@ Work as an interview. Ask only what the chosen email needs, in small groups of 1
 Ask "What kind of email is this?" and give choices in two groups if needed. Map the answer to a template:
 
 | Their answer | Template alias | Sender |
-|---|---|---|
+| --- | --- | --- |
 | Resources or worksheets before a session | `session-resources` | contact@ |
 | Reminder of an upcoming session | `session-reminder` | contact@ |
 | The Zoom link for an ongoing (already onboarded) client's online session, individual or couple | `online-session-link` | contact@ |
@@ -74,6 +74,7 @@ Ask whether it goes to **one client or couple**, **several named clients**, or *
 Read `references/template-details.md` for the shared template standard, the per-template questions, fixed wording, session defaults, client codes, online clients and Zoom-link rules, practice breaks and timing. For session-resources, also read `references/resources-and-bundles.md` (Client Resources search, confirmation, `get_resource` mapping and the 24-hour Download all bundle). To preview a worksheet PDF before choosing, use the **client-resources** skill (it can open the file with the pdf-viewer or pdf skills).
 
 Key rules that always apply:
+
 - Session dates in house style: "4:15pm · Friday 4 December"; future at send time; outside practice breaks (breaks are listed in the settings).
 - Zoom: only the client's **registration** link (`/meeting/register/`), never the host link from the calendar (`zoom.us/j/...`). If missing, ask the practitioner.
 - Consultation emails: always ask for the booking payment link; never invent one.
@@ -84,6 +85,7 @@ Key rules that always apply:
 Every template now has a message area. Ask: "Would you like to write a personal message, give me a few points to write it from, or use the standard wording?" Show them the template's standard wording (its `BODY_TEXT` fallback) so they know what they'd be replacing.
 
 **Improve the message**, whether they wrote it or gave points:
+
 - **Correctness:** fix grammar, spelling (UK English), punctuation, spacing and typos.
 - **Flow:** make it read warmly and naturally. Use contractions, cut repetition, and use short paragraphs, one per topic.
 - **Their voice:** keep every practical detail they gave and their personal tone. Don't add facts, promises, dates or anything clinical.
@@ -112,6 +114,7 @@ Run the 10-point gate in `references/send-gate.md` and show it as part of the St
 ## Stage 6. Final review and approval
 
 Show one summary:
+
 - template;
 - from and reply-to;
 - to (name and email, or segment and contact count);
@@ -123,11 +126,13 @@ Show one summary:
 - attachments.
 
 Then ask "Ready to send?" with these choices:
+
 1. **Send now**
 2. **Send a test first:** send it to the two test recipients (contact@ and the practitioner's administrator, as in Ground rules), check the rendered HTML with `get-email`, then return to this question.
 3. **Change something:** return to the relevant stage, then show the summary again.
 
 Send only after **Send now**. If there's a bundle and more than an hour has passed since it was created, create a new one and show the new expiry before sending.
+
 - **Individual:** `send-email` with the template, variables and attachments. Use idempotencyKey `<alias>/<QuickBooks id or email>/<YYYY-MM-DD-HHMM>` and the tag `type=<alias>`. For several clients, send one at a time and stop if any send fails.
 - **Broadcast:** create it, show the broadcast summary, then send it.
 

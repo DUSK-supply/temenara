@@ -7,7 +7,7 @@ Supported at launch: **United Kingdom** (full). **United States, Canada and Aust
 ## United Kingdom (UK)
 
 | Area | What applies | Official source |
-|---|---|---|
+| --- | --- | --- |
 | Data law | UK GDPR and the Data Protection Act 2018. Health and sex-life information about clients is special category data: a lawful basis plus an Article 9 condition, data minimisation, security, retention limits and a privacy notice. Most practices pay the ICO data protection fee | ico.org.uk (guide to the UK GDPR; data protection fee) |
 | Breaches | Report a notifiable breach to the ICO within 72 hours of becoming aware | ico.org.uk (personal data breaches) |
 | Subject access | Respond within one month (extendable in limited cases) | ico.org.uk (right of access) |
@@ -19,7 +19,7 @@ Supported at launch: **United Kingdom** (full). **United States, Canada and Aust
 ## United States (US)
 
 | Area | What applies | Official source |
-|---|---|---|
+| --- | --- | --- |
 | Data law | HIPAA Privacy and Security Rules if the practice is a covered entity (for example it bills insurance electronically); psychotherapy notes have extra protection. State privacy and mental-health confidentiality laws also apply. 42 CFR Part 2 for some substance-use records | hhs.gov/hipaa; the state licensing board |
 | Breaches | HIPAA breach notification rules; state breach laws | hhs.gov/hipaa (breach notification) |
 | Tax module | FLAG: no tax module yet. Point to the official source and the practitioner's tax professional. Do not prepare estimates or forms | irs.gov (self-employed individuals); the state revenue department |
@@ -29,7 +29,7 @@ Supported at launch: **United Kingdom** (full). **United States, Canada and Aust
 ## Canada (CA)
 
 | Area | What applies | Official source |
-|---|---|---|
+| --- | --- | --- |
 | Data law | PIPEDA for private-sector personal information, and provincial health privacy laws where they apply (for example PHIPA in Ontario, HIA in Alberta, PIPA in British Columbia, Law 25 in Quebec) | priv.gc.ca; the provincial privacy commissioner |
 | Breaches | Report breaches that create a real risk of significant harm (PIPEDA), plus provincial rules | priv.gc.ca (breaches) |
 | Tax module | FLAG: no tax module yet. Point to the official source and the practitioner's accountant | canada.ca/revenue-agency; the provincial revenue agency |
@@ -39,7 +39,7 @@ Supported at launch: **United Kingdom** (full). **United States, Canada and Aust
 ## Australia (AU)
 
 | Area | What applies | Official source |
-|---|---|---|
+| --- | --- | --- |
 | Data law | Privacy Act 1988 and the Australian Privacy Principles; health information is sensitive information. State health records laws may also apply (for example the Health Records Act 2001 in Victoria, HRIPA in New South Wales) | oaic.gov.au; the state health complaints or privacy body |
 | Breaches | Notifiable Data Breaches scheme | oaic.gov.au (notifiable data breaches) |
 | Tax module | FLAG: no tax module yet. Point to the official source and the practitioner's tax agent | ato.gov.au |

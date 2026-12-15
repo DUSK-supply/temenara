@@ -5,7 +5,7 @@ One standard for every client, so Notion Clients, QuickBooks customers and calen
 ## 1. Client codes
 
 | Case | Code | QuickBooks shape |
-|---|---|---|
+| --- | --- | --- |
 | Individual | IND-xxx | One customer |
 | Couple | CPL-xxx-A (lead, billing contact) and CPL-xxx-B (partner) | A is the main customer, B is a sub-customer of A |
 | Individual billed on a couple's invoice | IND-xxx | No customer of their own; the note on the couple's A and B customers names the IND code |
@@ -16,11 +16,11 @@ Next code: the highest in Notion Clients, Enquiries and QuickBooks plus one. Nev
 ## 2. QuickBooks customer standard (every current client)
 
 | Field | Rule |
-|---|---|
+| --- | --- |
 | Display name | The person's own first name and surname |
 | Company | The code without A or B (CPL-004, IND-007) |
 | Print on cheque name | The person's own name (never a code) |
-| Notes | `<code> | Couple or Individual | Active | <slot>, <frequency> | held in <room> / held online | <rate> | RR` (RR only when reduced rate; add "(some sessions online)" or "billed on <code> invoice" where true) |
+| Notes | `<code> \| Couple or Individual \| Active \| <slot>, <frequency> \| held in <room> / held online \| <rate> \| RR` (RR only when reduced rate; add "(some sessions online)" or "billed on `<code>` invoice" where true) |
 | Mobile | Mobile numbers go in Mobile |
 | Payment method | The method in the client record (looked up by name in the accounting system) |
 | Terms | The payment terms in the settings |

@@ -4,6 +4,8 @@ description: Walk through setting up a new client or couple, step by step with a
 argument-hint: "<code or enquiry reference, e.g. 'CPL-019' or 'enquiry received 3 Dec'>"
 ---
 
+# New client
+
 Use the client-lifecycle skill's new-client checklist and the contact taxonomy (`skills/client-lifecycle/references/customer-taxonomy-and-runbook.md`) for: $ARGUMENTS
 
 1. Read the Enquiries row and confirm the details with the practitioner (type, fee code, frequency, regular slot, room or online, payment method and terms).

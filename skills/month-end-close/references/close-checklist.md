@@ -3,7 +3,7 @@
 Tick each line in the close report. "Ask" means the guard asks, or the practitioner's yes is needed.
 
 | # | Step | Tool (QuickBooks unless named) | Who acts |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Sync and read the bank feed for the month | bank_feed_sync (ask), bank_feed_list_transactions | Claude reads |
 | 2 | Count unreviewed lines; total in and out | bank_feed_list_transactions | Claude |
 | 3 | Client receipts: find the invoice each pays | bank_feed_get_match_candidates, transactions_search (status open) | Claude proposes |
