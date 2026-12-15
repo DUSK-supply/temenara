@@ -1,65 +1,47 @@
 # Building the variables (Stage 5)
 
-## Stage 5. Build the email
+No script builds the email. Claude builds each variable value by hand from the blocks in `blocks.md`, using the template file in `templates/` for the variable names, fallbacks and wording. Check the live template with `get-template` first: live variables win.
 
-Use `scripts/email_builder.py`, adding `sys.path.insert(0, os.path.expandvars("${CLAUDE_PLUGIN_ROOT}/skills/email-client/scripts"))` first.
+## Steps
 
-```python
-from email_builder import (build_vars, from_catalogue, session_vars, message_vars,
-                           fee_vars, short_date, invite, couple_vars, DEFAULT_LOCATION)
+1. Open the template file for the chosen alias (index in `templates/README.md`) and list its variables.
+2. Take practice details from the settings (`practice-details.md`).
+3. Build the message variables (`BODY_1` to `BODY_3`, `BODY_TEXT`) from the approved message. Leave them out to use the standard wording.
+4. Build the session box, session text and short date if the template has them. Work out the calendar links and the invite.
+5. Add the template's own variables (see the table below).
+6. Check every variable: filled, under 2,000 characters, no `%%` token, no `[PLACEHOLDER` marker, no client code, no Zoom host link.
+7. Show the filled values in the Stage 6 summary, then run the send gate (`send-gate.md`).
 
-# Any template: their approved message (leave out to use the standard wording)
-v = message_vars(approved_message)            # BODY_1..3 + BODY_TEXT
-v["CLIENT_NAME"] = greeting_name
+## Per-template variables
 
-# Session box + calendar (reminder, change, cancellation, consultation)
-sv, ics_b64 = session_vars("YYYY-MM-DD 16:15", minutes=60,
-                           location=DEFAULT_LOCATION,                 # for the calendar entry
-                           where="<room line from the settings>",  # line shown in the box
-                           join_url=None,                             # online link instead of 'where'
-                           label=None,                                # "New session time" / "Our next session"
-                           uid="<initials>-YYYYMMDD-HHMM")
-v.update(sv)                                  # SESSION_BOX, SESSION_TEXT, SESSION_DATE (subject)
-# session-change: v["ORIGINAL_DATE"] = short_date("YYYY-MM-DD")      # "Friday 4 December"
-# session-cancellation: SESSION_DATE is the cancelled date, from short_date(...); the box is the next session
-# consultation-confirmation (left-aligned layout): FEE (the fee, with the currency symbol), PAY_LINK (their booking link, exactly as given), ROOM_TEXT;
-#   session_vars(..., label="Couples therapy · Initial consultation", where="<room line>", align="left")
-# online-session-link: ZOOM_LINK (the client's registration link, exactly as given) + couple_vars(is_couple);
-#   session_vars(start, 60, "Online via Zoom", label="Online session", join_url=ZOOM_LINK, align="left")
-#   message_vars(approved_message, align="left"); CLIENT_NAME greets both partners for a couple
-# consultation-online: FEE, PAY_LINK, ZOOM_LINK (their Zoom link, exactly as given); no ROOM_TEXT;
-#   session_vars(start, 60, "Online via Zoom", label="Couples therapy · Online initial consultation", join_url=ZOOM_LINK, align="left")
-#   invite(start, 60, "Online via Zoom: " + ZOOM_LINK, uid=...)
-#   message_vars(approved_message, align="left")
-# waitlist-offer: OFFER_DETAILS, RESPOND_BY as plain text
-# payment-reminder: INVOICE_NUMBER, DUE_DATE ("17 December"), AMOUNT (with the currency symbol), PAY_LINK
-# holiday-closure: CLOSURE_DATES (a phrase), RETURN_DATE
-# client-message / practice-update / announcement: HEADLINE (+ BUTTON_TEXT, BUTTON_LINK)
+| Template | Variables to fill |
+| --- | --- |
+| Any | `CLIENT_NAME` (the greeting name), `BODY_1..3`, `BODY_TEXT` |
+| session-reminder | `SESSION_BOX`, `SESSION_TEXT`, `SESSION_DATE` |
+| session-change | Session box for the new time (label "New session time"); `ORIGINAL_DATE` as a short date, for example "Friday 4 December" |
+| session-cancellation | `SESSION_DATE` is the cancelled date, as a short date; the box is the next session (label "Our next session"), if any |
+| consultation-confirmation | Session box (label such as "Couples therapy · Initial consultation", left-aligned), `SESSION_DATE`, `FEE` (with the currency symbol), `PAY_LINK` (their booking link, exactly as given), `ROOM_TEXT`; message left-aligned |
+| consultation-online | Session box (label such as "Couples therapy · Online initial consultation", join link `ZOOM_LINK`, left-aligned), `SESSION_DATE`, `FEE`, `PAY_LINK`, `ZOOM_LINK` (their Zoom link, exactly as given); no `ROOM_TEXT`; invite location is "Online via Zoom: " plus the link; message left-aligned |
+| online-session-link | Session box (label "Online session", join link `ZOOM_LINK`, left-aligned), `SESSION_DATE`, `ZOOM_LINK` (the client's registration link, exactly as given), `COUPLE_TIP` and `COUPLE_TIP_TEXT` (empty for an individual); `CLIENT_NAME` greets both partners for a couple; message left-aligned |
+| session-resources | `RESOURCE_WORD`, `RESOURCE_1..6`, `DOWNLOAD_ALL` (two or more files), `RESOURCES_TEXT`, optional session box; resources from the connector exactly as returned (`resources-and-bundles.md`) |
+| waitlist-offer | `OFFER_DETAILS`, `RESPOND_BY` as plain text |
+| payment-reminder | `INVOICE_NUMBER`, `DUE_DATE` (for example "17 December"), `AMOUNT` (with the currency symbol), `PAY_LINK` |
+| holiday-closure | `CLOSURE_DATES` (a phrase), `RETURN_DATE` |
+| client-message, practice-update, announcement | `HEADLINE`; announcement also `BUTTON_TEXT` and `BUTTON_LINK` |
 
-# session-resources
-files = [from_catalogue(r) for r in confirmed_get_resource_results]
-bundle = create_bundle_result if len(files) >= 2 else None
-v = build_vars(files=files, session_start="YYYY-MM-DD 16:15", body=approved_message, bundle=bundle)
-v["CLIENT_NAME"] = greeting_name
-```
+## Notes
 
-Notes:
-
-- **Calendar invite:** attach `ics_b64` as `session-invite.ics` with `contentType: text/calendar`. For session-resources use `invite(...)`.
-- **Errors:** the script stops with a clear message if any section passes Resend's 2,000-character limit. The limits are 6 resources and about 5,500 characters of message. It also stops if a bundle doesn't match the resources.
+- **Calendar invite:** attach the `.ics` file as `session-invite.ics` with content type `text/calendar` (invite text in `blocks.md`). For session-resources, only when a session date is given.
+- **Limits:** each variable is at most 2,000 characters. Up to 6 resources and about 5,500 characters of message. If the message is longer, ask the practitioner to shorten it.
 - **Every variable:** fill them all for a real send. Fallbacks are a safety net, not a plan. Keep the template's sender and subject, which already include the date where it helps.
+- **A bundle must match.** If a Download all bundle's file count or resource ids differ from the email's resources, create a new one.
+
+## Changing a template
+
+Change a template only on the practitioner's request. Edit the template's file in `templates/` (and `templates/_shared.md` for shared parts), rebuild the HTML from the components there, show the practitioner the result, and update and publish the template in Resend only after their yes. The Resend connector handles the publish; nothing else runs.
 
 ## Files
 
-- `${CLAUDE_PLUGIN_ROOT}/skills/email-client/scripts/email_builder.py`:
-  - `message_vars`: the BODY slots for any template;
-  - `session_vars`: the session box, calendar links, invite and subject date;
-  - `short_date` and `fee_vars`;
-  - `couple_vars`: the joining-together tip for a couple's `online-session-link`;
-  - for session-resources: `build_vars`, `from_catalogue` and the Download all `bundle`;
-  - a check of every section against Resend's 2,000-character limit.
-- `${CLAUDE_PLUGIN_ROOT}/skills/email-client/scripts/templates_generator.py` regenerates all 15 templates (HTML, text, subject and variables with fallbacks) from the shared standard. Use it if a template needs changing: edit, run it, then update and publish that template in Resend after the practitioner approves.
-
-## Practice details
-
-Both scripts read the practice details from environment variables, set from the settings file before running: `PRACTICE_NAME`, `PRACTITIONER_NAME`, `PRACTICE_SITE`, `PRACTICE_ASSETS_URL`, `PRACTICE_LOGO_URL`, `PRACTICE_CONTACT_EMAIL`, `PRACTICE_INVOICE_EMAIL`, `PRACTICE_UPDATES_EMAIL`, `PRACTICE_ADDRESS`, `PRACTICE_MEMBERSHIP`, `PRACTICE_CRISIS_LINE`, `PRACTICE_TIMEZONE`, `PRACTICE_MAP_LINK`, `PRACTICE_DIRECTIONS`, `PRACTICE_PARKING`, `PRACTICE_WAY_IN` and `PRACTICE_CANCELLATION_POLICY`. Anything unset stays a visible `[PLACEHOLDER: ...]`: the generator reports which templates are not ready, and `build_vars` refuses to build an email that still contains one.
+- `blocks.md`: HTML blocks for the variables, date rules, calendar links and invite text.
+- `practice-details.md`: where each practice detail comes from.
+- `templates/`: one file per template, plus `_shared.md` (shell, components, footer, shared wording).

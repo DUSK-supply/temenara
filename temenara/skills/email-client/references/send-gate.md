@@ -13,4 +13,4 @@ Show the practitioner one summary and check every line:
 9. **Idempotency key and tag** set, following the client-email conventions.
 10. **The practitioner's explicit "send"** for this exact version.
 
-For a second pair of eyes, run the send-gate-reviewer agent on the prepared payload. The guard then checks again (placeholders, host links, number of recipients, client codes, risk words) before the send runs.
+For a second pair of eyes, run the send-gate-reviewer agent on the prepared payload. Then follow the send guard in `../../practice-guardrails/references/guardrails.md` (section 2) once more on the exact text and recipients: placeholders, host links, number of recipients, client codes, risk words. Nothing runs these checks automatically; they work only because Claude follows them and the practitioner approves the send.

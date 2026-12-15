@@ -8,7 +8,7 @@ argument-hint: "<what the email is for, e.g. 'session moved for J&Z to Thursday 
 
 Request: $ARGUMENTS
 
-This is the plugin's single route for one-to-one and broadcast client email. It combines the interview, the template standard, client resources, the builder scripts, the plugin's routing and the send gate. Monthly invoices belong to the **monthly-invoicing** skill; scheduled reminders belong to their routines (see `practice-profile/references/routines.md`).
+This is the plugin's single route for one-to-one and broadcast client email. It combines the interview, the template library, client resources, the plugin's routing and the send gate. Monthly invoices belong to the **monthly-invoicing** skill; scheduled reminders belong to their routines (see `practice-profile/references/routines.md`).
 
 Work as an interview. Ask only what the chosen email needs, in small groups of 1 to 3 questions, in plain English. Give a one-line recap after each stage. Use AskUserQuestion for choices with the recommended option first; plain questions for free text. Don't re-ask anything already given in the request: confirm it in the recap.
 
@@ -25,7 +25,7 @@ Work as an interview. Ask only what the chosen email needs, in small groups of 1
 - **No client data kept.** Don't put client names or details in memory, file names, task names or skills. Use initials in any working notes.
 - **Urgent or crisis matters.** If the request suggests risk or crisis, stop and tell them to handle it directly rather than by templated email.
 - **Monthly invoices** belong to the monthly-invoicing skill. Point them there.
-- **Plugin guard.** The PreToolUse guard and the email review hook check every send (placeholders, host links, recipient count, client codes, risk words). If either blocks, fix the cause; never route round it with another tool, the shell or an API call.
+- **Send guard.** Before showing any email for approval, and again before sending, follow the send guard in `../practice-guardrails/references/guardrails.md` (section 2): placeholders, host links, recipient count, client codes, risk words. Nothing checks this automatically. If an item fails, fix the cause; never route round it with another tool, the shell or an API call.
 - **Codes in, names out.** Use calendar codes and client codes only to find records. Never put a code, calendar label or anything clinical in client-facing text.
 
 ## Stage 1. What kind of email?
@@ -105,7 +105,7 @@ Then ask "Approve the message, or would you like changes?", with the choices **A
 
 ## Stage 5. Build the email
 
-Use the builder in `${CLAUDE_PLUGIN_ROOT}/skills/email-client/scripts/email_builder.py`. The call patterns for every template (message slots, session box and `.ics` invite, fee, couple tip, resources and bundle) are in `references/build-reference.md`. Fill every variable for a real send; fallbacks are a safety net, not a plan. The script stops if any section passes Resend's 2,000-character limit.
+Build each variable by hand from the template's file in `references/templates/` and the blocks in `references/blocks.md` (message slots, session box and `.ics` invite, fee, couple tip, resources and bundle). The steps and per-template variable list are in `references/build-reference.md`; practice details come from the settings (`references/practice-details.md`). Fill every variable for a real send; fallbacks are a safety net, not a plan. Check that no value passes Resend's 2,000-character limit and none still holds a `%%` token or a `[PLACEHOLDER` marker.
 
 ## Send gate (before every send)
 
@@ -145,6 +145,11 @@ Finish with a short recap: what was sent, to whom (by first name) and when. Ment
 
 ## Files
 
-- `scripts/email_builder.py`: message slots, session box and invite, fee, couple tip, resources and bundle, 2,000-character check.
-- `scripts/templates_generator.py`: regenerates all templates from the shared standard. Change a template only on the practitioner's request: edit, run, show them, then update and publish in Resend after their yes.
+- `references/templates/`: one Markdown file per template (subject, sender, variables and fallbacks, wording, layout, plain text), with `_shared.md` for the shell, components, footer and shared wording, and `README.md` as the index. Change a template only on the practitioner's request: edit the file, rebuild the HTML from its components, show them, then update and publish in Resend after their yes.
+- `references/blocks.md`: HTML blocks for message slots, session box, calendar links, invite, resource cards, Download all, fee line and couple tip.
+- `references/practice-details.md`: where each practice detail in a template comes from.
 - `references/template-details.md`, `references/resources-and-bundles.md`, `references/build-reference.md`, `references/send-gate.md`.
+
+## Practice boundaries
+
+- Does not send monthly invoices (monthly-invoicing) or reply inside a mailbox thread (draft for the practitioner). Does not handle risk or crisis wording (risk-language-stop). Does not write clinical content or give clinical, legal or tax advice.

@@ -24,7 +24,7 @@ Every client resource (wheel, worksheet, e-book, course or similar) comes from t
 
 ## Download all bundle (two or more resources)
 
-The template already has a `DOWNLOAD_ALL` slot. It's the final item, after all the individual resources. The builder fills it with the button and the expiry note.
+The template already has a `DOWNLOAD_ALL` slot. It's the final item, after all the individual resources. Fill it with the Download all block and the expiry note from `blocks.md`.
 
 1. **When to create it:** only after the practitioner has confirmed the final list, and only if it has 2 or more resources. Call `create_bundle` with exactly those ids. Never call it before the list is confirmed.
 2. **One resource:** don't create a bundle and don't show a Download all button.
