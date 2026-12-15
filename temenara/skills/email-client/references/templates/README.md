@@ -22,3 +22,7 @@ One Markdown file per client email template. Each holds the subject, sender, hea
 | announcement | announcement.md | updates |
 
 Live templates in Resend win. Use these files to check variables, to fill a broadcast, or to rebuild a template when the practitioner asks.
+
+## Default fallbacks
+
+A key a template does not list falls back to: `BODY_2`, `BODY_3`, `SESSION_BOX`, `SESSION_TEXT` empty; `BODY_TEXT` the template's standard wording in plain text. `CLIENT_NAME` is "there".

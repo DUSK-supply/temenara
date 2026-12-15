@@ -12,14 +12,13 @@
 
 ## Variables and fallbacks
 
+Unlisted keys use the defaults in `README.md`.
+
 | Key | Fallback |
 | --- | --- |
 | CLIENT_NAME | there |
 | RESOURCE_WORD | resources |
-| SESSION_BOX, SESSION_TEXT | empty |
 | BODY_1 | Standard wording below, as one paragraph |
-| BODY_2, BODY_3 | empty |
-| BODY_TEXT | Standard wording, plain text |
 | RESOURCE_1 to RESOURCE_6, DOWNLOAD_ALL | empty |
 | RESOURCES_TEXT | Please reply to this email if you need the download links. |
 

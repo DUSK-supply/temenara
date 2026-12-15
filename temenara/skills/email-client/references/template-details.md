@@ -4,15 +4,9 @@ Read when collecting the details for a chosen template. Live templates win: call
 
 The in-person consultation template's live Resend alias is `in-person-initial-consultation`; the library file and older notes call it `consultation-confirmation`. Use the live alias when sending.
 
-## How every template is built (shared standard)
+## How every template is built
 
-All client templates follow one standard, written down in `templates/_shared.md` with one file per template in `templates/`. Practice details come from the settings (`practice-details.md`). Each one has:
-
-- an `<h1>` heading;
-- a greeting, "Hello {{{CLIENT_NAME}}}," (fallback "there");
-- a **personal message area**: `BODY_1`, `BODY_2` and `BODY_3`, plus `BODY_TEXT` for the plain-text version. When they don't give a message, the template's own standard wording shows (that's the BODY_1 fallback). When they do, their approved message **replaces** that standard wording, so it has to cover anything the standard wording said that still matters;
-- a short reply line, the aligned footer (confidentiality or "You're receiving this…" line, practice details, a bold notice, copyright and links), and no sign-off;
-- a fallback value for every variable.
+All client templates follow `templates/_shared.md`, one file per template in `templates/`; practice details come from the settings (`practice-details.md`). The personal message (`BODY_1` to `BODY_3`, `BODY_TEXT`) shows the template's standard wording when none is given; an approved message **replaces** that wording, so it has to cover anything the standard wording said that still matters.
 
 **Session emails** (`session-reminder`, `session-change`, `session-cancellation`, `consultation-confirmation`, `consultation-online`, `online-session-link`, `session-resources`) also have `SESSION_BOX` and `SESSION_TEXT`. The box shows **time · date** on one row (for example "4:15pm · Friday 4 December"), an optional label, the room or an online Join link, and **Add to calendar** links (Google Calendar and Outlook). An `.ics` invite is attached for Apple and other calendars. The box disappears if it isn't filled.
 

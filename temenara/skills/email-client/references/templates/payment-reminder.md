@@ -12,6 +12,8 @@
 
 ## Variables and fallbacks
 
+Unlisted keys use the defaults in `README.md`.
+
 | Key | Fallback |
 | --- | --- |
 | CLIENT_NAME | there |
@@ -20,8 +22,6 @@
 | AMOUNT | See your invoice (with the currency symbol) |
 | PAY_LINK | `mailto:%%CONTACT%%` (the "View and pay" link from the accounting system) |
 | BODY_1 | "If anything is making payment difficult at the moment, please reply and let me know, and we can talk about it." |
-| BODY_2, BODY_3 | empty |
-| BODY_TEXT | Standard wording, plain text |
 
 Amount, due date and pay link come from the accounting system (read the invoice, then the "View and pay" link from its PDF). Tone is gentle by default; a firmer message must stay non-judgemental. Never mention the client's circumstances.
 

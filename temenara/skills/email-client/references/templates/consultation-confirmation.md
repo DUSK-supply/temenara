@@ -14,13 +14,13 @@ Live Resend alias: `in-person-initial-consultation`. Use the live alias when sen
 
 ## Variables and fallbacks
 
+Unlisted keys use the defaults in `README.md`.
+
 | Key | Fallback |
 | --- | --- |
 | CLIENT_NAME | there |
 | SESSION_DATE | the date we arranged |
-| SESSION_BOX, SESSION_TEXT | empty |
 | BODY_1 | Default consultation message (see `_shared.md`), left-aligned paragraphs |
-| BODY_2, BODY_3 | empty |
 | BODY_TEXT | Default message, plain text |
 | FEE | the session fee |
 | PAY_LINK | `mailto:%%CONTACT%%` |

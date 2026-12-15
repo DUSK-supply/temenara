@@ -12,6 +12,8 @@
 
 ## Variables and fallbacks
 
+Unlisted keys use the defaults in `README.md`.
+
 | Key | Fallback |
 | --- | --- |
 | CLIENT_NAME | there |
@@ -19,8 +21,6 @@
 | BUTTON_TEXT | Visit my website |
 | BUTTON_LINK | `%%SITE%%` |
 | BODY_1 | "I wanted to share some news about the practice. You can find out more using the button below." |
-| BODY_2, BODY_3 | empty |
-| BODY_TEXT | Standard wording, plain text |
 
 Ask the practitioner to confirm the button link opens correctly. Broadcast rules: see `holiday-closure.md`.
 

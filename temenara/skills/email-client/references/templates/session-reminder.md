@@ -12,14 +12,13 @@
 
 ## Variables and fallbacks
 
+Unlisted keys use the defaults in `README.md`.
+
 | Key | Fallback |
 | --- | --- |
 | CLIENT_NAME | there |
 | SESSION_DATE | the date we arranged |
-| SESSION_BOX, SESSION_TEXT | empty |
 | BODY_1 | Standard wording below, two paragraphs |
-| BODY_2, BODY_3 | empty |
-| BODY_TEXT | Standard wording, plain text |
 
 Standard wording (replaced entirely by an approved custom message; it mentions the cancellation terms, so keep that idea in a custom message):
 

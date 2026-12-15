@@ -12,14 +12,14 @@
 
 ## Variables and fallbacks
 
+Unlisted keys use the defaults in `README.md`.
+
 | Key | Fallback |
 | --- | --- |
 | CLIENT_NAME | there |
 | OFFER_DETAILS | To be confirmed (the offered day, time and frequency, as plain text) |
 | RESPOND_BY | Within the next week (a short date from `../blocks.md`) |
 | BODY_1 | "I'm pleased to let you know that I can now offer you an initial consultation." |
-| BODY_2, BODY_3 | empty |
-| BODY_TEXT | Standard wording, plain text |
 
 Keep any custom wording free of pressure.
 

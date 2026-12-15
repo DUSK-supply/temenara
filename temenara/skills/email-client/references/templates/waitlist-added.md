@@ -12,12 +12,12 @@
 
 ## Variables and fallbacks
 
+Unlisted keys use the defaults in `README.md`.
+
 | Key | Fallback |
 | --- | --- |
 | CLIENT_NAME | there |
 | BODY_1 | Standard wording below, two paragraphs |
-| BODY_2, BODY_3 | empty |
-| BODY_TEXT | Standard wording, plain text |
 
 Standard wording (replaced entirely by an approved custom message):
 

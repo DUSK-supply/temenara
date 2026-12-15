@@ -12,14 +12,14 @@
 
 ## Variables and fallbacks
 
+Unlisted keys use the defaults in `README.md`.
+
 | Key | Fallback |
 | --- | --- |
 | CLIENT_NAME | there |
 | CLOSURE_DATES | over the holiday period (a phrase, for example "from Monday 21 December to Friday 1 January") |
 | RETURN_DATE | my return |
 | BODY_1 | "I won't be checking emails while I'm away, but I'll reply to any messages when I'm back." |
-| BODY_2, BODY_3 | empty |
-| BODY_TEXT | Standard wording, plain text |
 
 Sent as a Resend broadcast to the "Current clients" segment. Broadcasts do not take variables: fetch the template HTML and text and fill every variable yourself, using `{{{contact.first_name|there}}}` for the name and leaving `{{{RESEND_UNSUBSCRIBE_URL}}}` untouched.
 

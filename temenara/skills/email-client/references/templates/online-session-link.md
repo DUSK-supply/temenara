@@ -14,14 +14,13 @@ For ongoing individual or couple clients whose sessions are on Zoom. No fee, pay
 
 ## Variables and fallbacks
 
+Unlisted keys use the defaults in `README.md`.
+
 | Key | Fallback |
 | --- | --- |
 | CLIENT_NAME | there (for a couple, greet both: "Kate and James") |
 | SESSION_DATE | the date we arranged |
-| SESSION_BOX, SESSION_TEXT | empty |
 | BODY_1 | Standard wording below, left-aligned, two paragraphs |
-| BODY_2, BODY_3 | empty |
-| BODY_TEXT | Standard wording, plain text |
 | ZOOM_LINK | `mailto:%%CONTACT%%` |
 | COUPLE_TIP, COUPLE_TIP_TEXT | empty (see the couple tip in `../blocks.md`) |
 

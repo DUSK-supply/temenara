@@ -12,13 +12,13 @@
 
 ## Variables and fallbacks
 
+Unlisted keys use the defaults in `README.md`.
+
 | Key | Fallback |
 | --- | --- |
 | CLIENT_NAME | there |
 | HEADLINE | An update from the practice |
 | BODY_1 | "I wanted to share a short update about the practice. If you have any questions, just reply to this email." |
-| BODY_2, BODY_3 | empty |
-| BODY_TEXT | Standard wording, plain text |
 
 The Unsubscribe link only works in a group mailing. For an individual send, use `client-message` instead. Broadcast rules: see `holiday-closure.md`.
 
