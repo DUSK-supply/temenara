@@ -1,6 +1,6 @@
 ---
 name: practice-setup
-description: This skill should be used when Temenara has not been set up yet, when the settings file is missing or setup is not finished, or when the practitioner wants to change their practice details - country, modality, website, systems, qualifications and ethical framework, client codes, where the practice runs from, the accounting platform, fees, rooms or hours. Trigger phrases include "set up the plugin", "run setup", "setup isn't finished", "change my practice details", "I've moved to Xero", "update my fees", "add my new accreditation" and "rebuild my settings".
+description: "Use when Temenara has not been set up, the settings file is missing or unfinished, or the practitioner wants to change practice details: country, modality, website, systems, qualifications, ethical framework, client codes, accounting platform, fees, rooms, hours or logo. Triggers: 'run setup', 'change my practice details', 'update my fees'. Asks one question at a time and saves as it goes."
 ---
 
 # Practice setup
@@ -41,8 +41,8 @@ Use the AskUserQuestion tool where a short list of options fits, with a sensible
 7. **Where the practice runs from.** Local folder, cloud drive, Notion, or a mix. Record `storage` and `storage_root`. Offer to build the layout in `references/workspace-layouts.md` after the settings are saved.
 8. **Accounting platform.** Confirm the platform (QuickBooks, Xero, FreeAgent, Sage, FreshBooks, Wave, MYOB or none). If its connector is not connected, ask the practitioner to connect and sign in now, wait for them to say it is done, then check with one read-only call (for example listing the organisation or company). If it still is not available, record `[CONFIRM]` and carry on; offer the alternatives.
 9. **Fees, rooms and the week.** Fee codes and amounts, billing rhythm and terms, payment methods, the missed and late-cancellation policy (or "ask each time"), rooms or online, working days and times, admin day, typical sessions a week, planned breaks.
-10. **Email domains.** The practice's own email domain(s), for `practice_domains`. Emails addressed only to these count as internal notices.
-11. **Safeguard switches.** Explain `ask` (the app confirms each action; the default) and `remind` (no app prompt, but Claude still needs a yes in chat) for outward actions, Notion writes, accounting writes and private files. Default all to `ask`.
+10. **Email domains.** The practice's own email domain(s), for `practice_domains`. Emails addressed only to these count as internal notices. Also ask, once and optionally, for the web address of the practice's own hosted logo image (`logo_url`), used in client email headers. If there is none, leave it empty and the email header uses the practice name as text. Never upload or host a logo for them.
+11. **Safeguard switches.** Explain `ask` (Claude shows the exact action and asks for a yes each time; the default) and `remind` (Claude still waits for a yes in chat, with a shorter prompt). These apply to outward actions, Notion writes, accounting writes and private files. Default all to `ask`. Say plainly that they are instructions Claude follows, not technical enforcement.
 12. **Decisions already made.** Offer the questions in `${CLAUDE_PLUGIN_ROOT}/skills/practice-profile/references/settled-decisions.md`. Skip any the practitioner wants to leave for later.
 
 ## Saving

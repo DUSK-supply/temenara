@@ -13,7 +13,7 @@ modality: "[PLACEHOLDER]"       # for example integrative, psychodynamic, CBT, p
 services: [PLACEHOLDER]         # for example individual, couples, psychosexual, supervision
 ethics_bodies: [CONFIRM]        # for example BACP, UKCP, COSRT, NCPS, HCPC, ACA, APA, AAMFT, NASW, CCPA, PACFA, ACA-AU
 data_law: [CONFIRM]             # set from country: UK GDPR and DPA 2018; HIPAA and state law; PIPEDA and provincial law; Privacy Act 1988
-tax_module: flag                # uk-mtd-sa for the UK; flag everywhere else until a module exists
+tax_module: "flag"             # uk-mtd-sa for the UK; flag everywhere else until a module exists
 currency: "[CONFIRM]"
 vat_or_sales_tax_registered: "[CONFIRM]"
 client_code_individual: IND-001
@@ -26,11 +26,13 @@ accounting: "[PLACEHOLDER]"       # quickbooks, xero, freeagent, sage, freshbook
 scheduling: "[PLACEHOLDER]"       # google-calendar, outlook, calendly, cal-com, acuity, practice-system
 email_sending: "[PLACEHOLDER]"    # resend, gmail, outlook, practice-system
 mailbox: "[PLACEHOLDER]"
+logo_url: ""                      # optional: web address of your own hosted logo image, used in client email headers; leave empty to use your practice name as text
 video: "[PLACEHOLDER]"            # zoom, google-meet, teams, doxy, practice-system, none
 forms: "[PLACEHOLDER]"            # tally, typeform, google-forms, jotform, practice-system, none
 card_payments: "[PLACEHOLDER]"    # stripe, square, gocardless, practice-system, none
 practice_domains: []              # your own email domain(s); emails only to these count as internal notices
-# Safeguard switches: 'ask' (the app asks each time) or 'remind' (no prompt, but Claude still needs your yes in chat).
+# Safeguard switches: 'ask' (Claude shows the exact action and asks for your yes each time; the default) or 'remind' (Claude still waits for your yes in chat, with a shorter prompt).
+# These are instructions Claude follows, not technical enforcement. See the practice-guardrails skill.
 outward_actions: ask
 notion_writes: ask
 accounting_writes: ask
