@@ -1,5 +1,11 @@
 {
-  "_about": "Reference list of what Claude may do, must ask about, or never does in this practice. Claude reads it as guidance: nothing runs it automatically and nothing here is enforced by a program. Tool names are compared in lower case with any claude_ai_ or plugin_<name>_ server prefix dropped; the first matching rule applies. A decision of setting:<name> means ask, unless the practitioner's settings file says otherwise. Outgoing messages are also checked by hand against the send guard in skills/practice-guardrails/references/guardrails.md. Shell or direct web calls to a practice system are not used; the connector is the route.",
+  "_about": "Guidance for Claude, not enforced by any program: what it may do, must ask about, or never does in this practice. Tool names are compared in lower case with any claude_ai_ or plugin_<name>_ server prefix dropped; the first matching rule applies. A decision of setting:<name> means ask, unless the practitioner's settings file says otherwise. A reason of reasons.<key> means the text under that key in the reasons block. Outgoing messages are also checked by hand against the send guard in skills/practice-guardrails/references/guardrails.md. Practice systems are reached through connectors only, never by shell or direct web calls.",
+  "reasons": {
+    "no-delete": "Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner.",
+    "money": "Paying, refunding or moving money, and setting up mandates or subscriptions, are the practitioner's alone. Prepare the details for them instead.",
+    "outward": "Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it.",
+    "client-messages": "This reads client messages or contact details. It goes ahead only if the practitioner asked for this specific item, and stops if it mentions suicide, self-harm, abuse or danger."
+  },
   "placeholder_pattern": "\\[(?:PLACEHOLDER|CONFIRM|FIRST[ _-]?NAME|CLIENT[ _-]?NAME|NAME|DATE|TIME|LINK|AMOUNT|ADDRESS|EMAIL)[^\\]]{0,40}\\]",
   "host_link_pattern": "zoom\\.us/(?:j|s|w|my)/",
   "client_code_pattern": "\\b(?:CPL|IND)-\\d{3}\\b",
@@ -20,49 +26,49 @@
       "id": "deny-notion-delete",
       "tool": "^mcp__notion__notion-delete-",
       "decision": "deny",
-      "reason": "Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner."
+      "reason": "reasons.no-delete"
     },
     {
       "id": "deny-calendar-delete",
       "tool": "^mcp__google_calendar__delete_event$|^mcp__notion__notion-calendar-cancel-events$",
       "decision": "deny",
-      "reason": "Calendar events are removed by the practitioner personally. Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner."
+      "reason": "Calendar events are removed by the practitioner personally. Also reasons.no-delete."
     },
     {
       "id": "deny-zoom-delete",
       "tool": "^mcp__zoom_for_claude__meeting_delete$",
       "decision": "deny",
-      "reason": "Zoom meetings are ended or removed by the practitioner personally. Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner."
+      "reason": "Zoom meetings are ended or removed by the practitioner personally. Also reasons.no-delete."
     },
     {
       "id": "deny-quickbooks-delete",
       "tool": "^mcp__intuit_quickbooks(_labs)?__.*(delete|_remove)",
       "decision": "deny",
-      "reason": "Use void or inactive instead, with the practitioner's approval. Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner."
+      "reason": "Use void or inactive instead, with the practitioner's approval. Also reasons.no-delete."
     },
     {
       "id": "deny-resend-remove",
       "tool": "^mcp__resend__(remove-(?!contact-from-segment$|inbox-thread-label$|suppression$)|batch-remove-suppressions$)",
       "decision": "deny",
-      "reason": "Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner."
+      "reason": "reasons.no-delete"
     },
     {
       "id": "deny-gmail-delete",
       "tool": "^mcp__gmail__(trash_|delete_)",
       "decision": "deny",
-      "reason": "Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner."
+      "reason": "reasons.no-delete"
     },
     {
       "id": "deny-tally-delete",
       "tool": "^mcp__tally__(delete_forms|delete_submissions|delete_webhook)$",
       "decision": "deny",
-      "reason": "Close or unpublish a form instead. Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner."
+      "reason": "Close or unpublish a form instead. Also reasons.no-delete."
     },
     {
       "id": "deny-docs-artifacts-delete",
       "tool": "^mcp__claude_docs__delete$|^mcp__claude-artifacts__delete_(artifact|asset)$",
       "decision": "deny",
-      "reason": "Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner."
+      "reason": "reasons.no-delete"
     },
     {
       "id": "deny-tally-answers",
@@ -86,19 +92,19 @@
       "id": "deny-stripe-write",
       "tool": "^mcp__stripe__(stripe_api_write|manage_stripe_accounts|atlas_company_formation)$",
       "decision": "deny",
-      "reason": "Paying, refunding or moving money, and setting up mandates or subscriptions, are the practitioner's alone. Prepare the details for them instead. Stripe is read for aggregates only."
+      "reason": "Also reasons.money. Stripe is read for aggregates only."
     },
     {
       "id": "deny-gocardless-money",
       "tool": "^mcp__gocardless__(create_payment|create_refund|create_subscription|update_subscription|cancel_payment|cancel_mandate)$",
       "decision": "deny",
-      "reason": "Paying, refunding or moving money, and setting up mandates or subscriptions, are the practitioner's alone. Prepare the details for them instead."
+      "reason": "reasons.money"
     },
     {
       "id": "deny-quickbooks-pay",
       "tool": "^mcp__intuit_quickbooks(_labs)?__(qbo_billpay_prepare_bill_payment|money_onboarding_application_submit|qbo_onboarding_submit|qbo_lending_shop_loans)$",
       "decision": "deny",
-      "reason": "Paying, refunding or moving money, and setting up mandates or subscriptions, are the practitioner's alone. Prepare the details for them instead."
+      "reason": "reasons.money"
     },
     {
       "id": "deny-quickbooks-old-writes",
@@ -136,7 +142,7 @@
       "id": "ask-resend-send",
       "tool": "^mcp__resend__(send-email|send-batch-emails|send-broadcast|create-broadcast|update-broadcast|send-inbox-draft|send-new-inbox-email|reply-to-inbox-thread-email|forward-inbox-thread-email|share-email|send-event)$",
       "decision": "setting:outward_actions",
-      "reason": "Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it.",
+      "reason": "reasons.outward",
       "tags": [
         "outward-message"
       ]
@@ -145,7 +151,7 @@
       "id": "ask-gmail-send",
       "tool": "^mcp__gmail__(send_message|reply|forward|create_draft|update_draft)$",
       "decision": "setting:outward_actions",
-      "reason": "Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it.",
+      "reason": "reasons.outward",
       "tags": [
         "outward-message"
       ]
@@ -154,7 +160,7 @@
       "id": "ask-zoho",
       "tool": "^mcp__zoho_mail__zohomcp_executetool$",
       "decision": "ask",
-      "reason": "Zoho Mail: this may read or send practice email. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it.",
+      "reason": "Zoho Mail: this may read or send practice email. Also reasons.outward.",
       "tags": [
         "outward-message"
       ]
@@ -163,13 +169,13 @@
       "id": "ask-read-messages",
       "tool": "^mcp__resend__(get-received-email|list-received-emails|get-received-email-attachment|list-received-email-attachments|get-inbox-thread|list-inbox-threads|get-inbox-thread-email|list-inbox-thread-emails|search-inbox-threads|list-contacts|get-contact|list-broadcast-recipients)$|^mcp__gmail__(search_threads|get_thread|get_message|get_draft|list_drafts|download_gmail_attachment)$|^mcp__gocardless__(list_customers|get_customer)$",
       "decision": "ask",
-      "reason": "This reads client messages or contact details. It goes ahead only if the practitioner asked for this specific item, and stops if it mentions suicide, self-harm, abuse or danger."
+      "reason": "reasons.client-messages"
     },
     {
       "id": "ask-read-mail",
       "tool": "^mcp__(outlook|microsoft[\\w-]*|m365|office365|ms365)[\\w-]*__.*(get|read|list|search|fetch)[\\w-]*(message|mail|email|thread|attachment)",
       "decision": "ask",
-      "reason": "This reads client messages or contact details. It goes ahead only if the practitioner asked for this specific item, and stops if it mentions suicide, self-harm, abuse or danger."
+      "reason": "reasons.client-messages"
     },
     {
       "id": "deny-practice-system-notes",
@@ -188,37 +194,37 @@
       "id": "ask-calendar",
       "tool": "^mcp__google_calendar__(create_event|update_event|respond_to_event)$|^mcp__notion__notion-calendar-(create|update)-events$",
       "decision": "setting:outward_actions",
-      "reason": "Calendar change. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Calendar change. Also reasons.outward."
     },
     {
       "id": "ask-zoom",
       "tool": "^mcp__zoom_for_claude__(meeting_create|meeting_update|capabilities_invoke_write|capabilities_invoke_read|search)$",
       "decision": "setting:outward_actions",
-      "reason": "Zoom change or broad Zoom read. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Zoom change or broad Zoom read. Also reasons.outward."
     },
     {
       "id": "ask-quickbooks-writes",
       "tool": "^mcp__intuit_quickbooks_labs__(transactions_(create|update|void|send|reclassify_lines)|contacts_(create|update|deactivate)|items_(create|update)|accounts_(create|update)|lists_(create|update)|bank_feed_(categorize|create_rule|update_rule|review|undo|sync|transaction_import_start)|reconciliation_(begin|update|set_cleared|finish|cancel|undo)|recurring_(create|update)|company_(update_info|set_exchange_rate|close_books)|attachments_(upload|link|begin_upload)|tax_create_(agency|code)|qbo_sales_(create|send|update)_payment_link|firm_continue_\\w+|quickbooks_labs_connect)$",
       "decision": "setting:accounting_writes",
-      "reason": "Accounting posting or send: the practitioner approves each posting. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Accounting posting or send: the practitioner approves each posting. Also reasons.outward."
     },
     {
       "id": "ask-gocardless-links",
       "tool": "^mcp__gocardless__(create_payment_link|create_payment_template_link|integrate_with_gocardless)$",
       "decision": "ask",
-      "reason": "Payment link. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Payment link. Also reasons.outward."
     },
     {
       "id": "ask-notion-writes",
       "tool": "^mcp__notion__notion-(create|update|move|duplicate|restore|convert|upload|link|resolve|set-|complete-mcp-setup)",
       "decision": "setting:notion_writes",
-      "reason": "Notion change: the practitioner approves each status change, new page or edit in Notion. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Notion change: the practitioner approves each status change, new page or edit in Notion. Also reasons.outward."
     },
     {
       "id": "ask-tally-writes",
       "tool": "^mcp__tally__(create_new_form|create_blocks|configure_blocks|update_\\w+|set_\\w+|remove_\\w+|move_blocks|reposition_\\w+|apply_logic|publish_form|create_webhook|update_webhook|manage_translations|send_feedback|extract_brand)$",
       "decision": "setting:outward_actions",
-      "reason": "Tally form change or publish. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Tally form change or publish. Also reasons.outward."
     },
     {
       "id": "ask-cloudflare",
@@ -236,7 +242,7 @@
       "id": "ask-browser-actions",
       "tool": "^mcp__claude-in-chrome__(form_input|javascript_tool|upload_image)$",
       "decision": "ask",
-      "reason": "Browser action on a signed-in site. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Browser action on a signed-in site. Also reasons.outward."
     },
     {
       "id": "ask-triggers",
@@ -254,19 +260,19 @@
       "id": "ask-memory-delete",
       "tool": "^mcp__memory__memory_delete$",
       "decision": "ask",
-      "reason": "Removes a project note. Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner."
+      "reason": "Removes a project note. Also reasons.no-delete."
     },
     {
       "id": "ask-resend-membership",
       "tool": "^mcp__resend__(remove-contact-from-segment|remove-inbox-thread-label|remove-suppression)$",
       "decision": "setting:outward_actions",
-      "reason": "Changes who receives practice emails. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Changes who receives practice emails. Also reasons.outward."
     },
     {
       "id": "ask-gmail-labels",
       "tool": "^mcp__gmail__(untrash_|unlabel_|label_|update_message_labels|apply_sensitive|mark_|unmark_|create_label|update_label)",
       "decision": "ask",
-      "reason": "Changes the mailbox. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Changes the mailbox. Also reasons.outward."
     },
     {
       "id": "allow-internal",
@@ -282,7 +288,7 @@
       "id": "deny-generic-delete",
       "tool": "^mcp__.*(^|[_-])(delete|remove|trash|destroy|purge|erase)([_-]|$)",
       "decision": "deny",
-      "reason": "Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner."
+      "reason": "reasons.no-delete"
     },
     {
       "id": "deny-generic-money",
@@ -294,13 +300,13 @@
       "id": "ask-accounting-writes",
       "tool": "^mcp__(xero|freeagent|sage|freshbooks|wave|myob)[\\w-]*__(?!(get|list|search|fetch|read|find|query|view|describe))",
       "decision": "setting:accounting_writes",
-      "reason": "Accounting posting, send or change: the practitioner approves each one. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Accounting posting, send or change: the practitioner approves each one. Also reasons.outward."
     },
     {
       "id": "ask-generic-write",
       "tool": "^mcp__[\\w-]+?__(.*[_-])?(send|publish|submit|create|update|write|cancel|pay|refund|transfer|import|upload|share|post|invite|schedule|archive|move|add|apply|confirm|connect|enable|rotate|revoke|replay|verify|duplicate|compose|reply|forward|respond)([_-].*)?$",
       "decision": "setting:outward_actions",
-      "reason": "Change in a connected system. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
+      "reason": "Change in a connected system. Also reasons.outward."
     }
   ]
 }

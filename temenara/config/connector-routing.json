@@ -1,502 +1,186 @@
 {
-  "_about": "Which connector Temenara uses for each purpose, with several options per purpose. The practitioner's choice is recorded in their settings file (settings_key). The plugin ships no .mcp.json: it routes through connectors the practitioner has already signed in to, so there is one sign-in per system and tool-policy.json lists how Claude treats each tool name. All routes are read-only by default: anything that sends, posts or changes needs the practitioner's yes, and deleting, paying and tax submission are refused. Availability was checked in the Claude directory on 15 December 2026; vendor and community servers are marked [CONFIRM availability at setup]. The \"guard\" lines below describe how Claude treats each connector. They are guidance Claude follows, not checks that run automatically; \"refused\" means Claude does not do it, and \"ask\" means Claude waits for the practitioner's yes to the exact action.",
+  "_about": "Which connector Temenara uses for each purpose, with several options per purpose. The practitioner's choice is recorded in their settings file (settings_key). The plugin ships no .mcp.json: it routes through connectors the practitioner has already signed in to. All routes are read-only by default: anything that sends, posts or changes needs the practitioner's yes, and deleting, paying and tax submission are refused. How Claude treats each purpose (the guard lines) is in CONNECTORS.md, and per tool in tool-policy.json; both are guidance Claude follows, not checks that run automatically.",
   "policy": {
     "default_access": "read-only",
     "choice": "Use the option named in the settings file. If it is not connected, say so, explain how to connect it, and offer the other options for that purpose. Never ask for passwords, API keys or tokens.",
     "duplicates": "When a system is installed twice, use one; Claude treats both the same.",
-    "tool_name_prefixes": "Tools appear as mcp__<Connector>__<tool> or mcp__claude_ai_<Connector>__<tool> depending on the app."
+    "tool_name_prefixes": "Tools appear as mcp__<Connector>__<tool> or mcp__claude_ai_<Connector>__<tool> depending on the app.",
+    "status": {
+      "directory": "Listed in the Claude directory on 15 December 2026.",
+      "vendor": "Vendor or community server. CONFIRM availability at setup.",
+      "other": "Anything else is described in the status text."
+    }
   },
   "routes": [
     {
       "purpose": "finance",
       "job": "Books, invoices, customers, bank feed, reconciliation, reports, tax-period figures",
       "settings_key": "accounting",
+      "skills": ["monthly-invoicing", "month-end-close", "finance-summaries", "tax-mtd-self-assessment", "contact-standards"],
       "options": [
-        {
-          "name": "Intuit QuickBooks",
-          "prefix": "mcp__Intuit_QuickBooks__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "The current QuickBooks connector (earlier called QuickBooks Labs). The older connector is retiring in January 2027."
-        },
-        {
-          "name": "Xero",
-          "prefix": "mcp__Xero__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "Directory connector reads reports and figures; writes need a write-capable Xero server."
-        },
-        {
-          "name": "FreshBooks",
-          "prefix": "mcp__FreshBooks__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "Reports and records; read-mostly."
-        },
-        {
-          "name": "FreeAgent",
-          "prefix": "mcp__FreeAgent__",
-          "status": "vendor or community server [CONFIRM availability at setup]",
-          "note": "Popular with UK sole traders."
-        },
-        {
-          "name": "Sage Accounting",
-          "prefix": "mcp__Sage__",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        }
-      ],
-      "skills": [
-        "monthly-invoicing",
-        "month-end-close",
-        "finance-summaries",
-        "tax-mtd-self-assessment",
-        "contact-standards"
-      ],
-      "guard": "reads silent; postings, sends, voids and contact changes follow the accounting_writes switch (ask by default); deletes, bill payments, transfers, payroll and lending refused"
+        {"name": "Intuit QuickBooks", "prefix": "mcp__Intuit_QuickBooks__", "status": "directory", "note": "The current QuickBooks connector (earlier called QuickBooks Labs). The older connector is retiring in January 2027."},
+        {"name": "Xero", "prefix": "mcp__Xero__", "status": "directory", "note": "Directory connector reads reports and figures; writes need a write-capable Xero server."},
+        {"name": "FreshBooks", "prefix": "mcp__FreshBooks__", "status": "directory", "note": "Reports and records; read-mostly."},
+        {"name": "FreeAgent", "prefix": "mcp__FreeAgent__", "status": "vendor", "note": "Popular with UK sole traders."},
+        {"name": "Sage Accounting", "prefix": "mcp__Sage__", "status": "vendor"}
+      ]
     },
     {
       "purpose": "payments",
       "job": "Card payments, payouts and fees (for the books)",
       "settings_key": "card_payments",
+      "skills": ["month-end-close", "contact-standards"],
       "options": [
-        {
-          "name": "Stripe",
-          "prefix": "mcp__Stripe__",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        },
-        {
-          "name": "Square",
-          "prefix": "mcp__Square__",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        },
-        {
-          "name": "GoCardless",
-          "prefix": "mcp__GoCardless__",
-          "status": "vendor or community server [CONFIRM availability at setup]",
-          "note": "Direct Debit (UK and EU)."
-        },
-        {
-          "name": "The accounting system's own payments",
-          "prefix": "(accounting connector)",
-          "status": "via finance route"
-        }
-      ],
-      "skills": [
-        "month-end-close",
-        "contact-standards"
-      ],
-      "guard": "payout and balance reads silent; reads touching customers ask; payments, refunds, transfers, charges and subscriptions refused"
+        {"name": "Stripe", "prefix": "mcp__Stripe__", "status": "vendor"},
+        {"name": "Square", "prefix": "mcp__Square__", "status": "vendor"},
+        {"name": "GoCardless", "prefix": "mcp__GoCardless__", "status": "vendor", "note": "Direct Debit (UK and EU)."},
+        {"name": "The accounting system's own payments", "prefix": "(accounting connector)", "status": "via finance route"}
+      ]
     },
     {
       "purpose": "scheduling",
       "job": "Sessions, availability, consultation times",
       "settings_key": "scheduling",
+      "skills": ["capacity-planner", "weekly-rhythm", "consultation-options", "open-slots"],
       "options": [
-        {
-          "name": "Google Calendar",
-          "prefix": "mcp__Google_Calendar__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Microsoft 365 (Outlook calendar)",
-          "prefix": "mcp__Microsoft_365__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "Search and availability; read-only."
-        },
-        {
-          "name": "Calendly",
-          "prefix": "mcp__Calendly__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Cal.com",
-          "prefix": "mcp__Cal_com__",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        },
-        {
-          "name": "Acuity Scheduling",
-          "prefix": "mcp__Acuity__",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        }
-      ],
-      "skills": [
-        "capacity-planner",
-        "weekly-rhythm",
-        "consultation-options",
-        "open-slots"
-      ],
-      "guard": "reads silent; event and link changes ask (outward_actions); deletes refused"
+        {"name": "Google Calendar", "prefix": "mcp__Google_Calendar__", "status": "directory"},
+        {"name": "Microsoft 365 (Outlook calendar)", "prefix": "mcp__Microsoft_365__", "status": "directory", "note": "Search and availability; read-only."},
+        {"name": "Calendly", "prefix": "mcp__Calendly__", "status": "directory"},
+        {"name": "Cal.com", "prefix": "mcp__Cal_com__", "status": "vendor"},
+        {"name": "Acuity Scheduling", "prefix": "mcp__Acuity__", "status": "vendor"}
+      ]
     },
     {
       "purpose": "email",
       "job": "Client email: templates and sends",
       "settings_key": "email_sending",
+      "skills": ["email-client", "client-comms", "website-domain-email"],
       "options": [
-        {
-          "name": "Resend",
-          "prefix": "mcp__Resend__",
-          "status": "vendor or community server [CONFIRM availability at setup]",
-          "note": "Branded templates through the email-client skill."
-        },
-        {
-          "name": "Gmail",
-          "prefix": "mcp__Gmail__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "Drafts and sends from the practice mailbox."
-        },
-        {
-          "name": "Microsoft 365 (Outlook)",
-          "prefix": "mcp__Microsoft_365__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "Search only in the directory connector; sending needs another route."
-        },
-        {
-          "name": "Brevo",
-          "prefix": "mcp__Brevo__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "Practice notices to consenting current clients only; never marketing."
-        }
-      ],
-      "skills": [
-        "email-client",
-        "client-comms",
-        "website-domain-email"
-      ],
-      "guard": "template and log reads silent; reading client messages asks; every send asks (outward_actions) and gets the email review; removals refused"
+        {"name": "Resend", "prefix": "mcp__Resend__", "status": "vendor", "note": "Branded templates through the email-client skill."},
+        {"name": "Gmail", "prefix": "mcp__Gmail__", "status": "directory", "note": "Drafts and sends from the practice mailbox."},
+        {"name": "Microsoft 365 (Outlook)", "prefix": "mcp__Microsoft_365__", "status": "directory", "note": "Search only in the directory connector; sending needs another route."},
+        {"name": "Brevo", "prefix": "mcp__Brevo__", "status": "directory", "note": "Practice notices to consenting current clients only; never marketing."}
+      ]
     },
     {
       "purpose": "mailbox",
       "job": "The practice inbox",
       "settings_key": "mailbox",
+      "skills": ["email-client"],
       "options": [
-        {
-          "name": "Gmail",
-          "prefix": "mcp__Gmail__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Microsoft 365 (Outlook)",
-          "prefix": "mcp__Microsoft_365__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Titan Email",
-          "prefix": "mcp__Titan_Email__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Zoho Mail",
-          "prefix": "mcp__Zoho_Mail__",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        }
-      ],
-      "skills": [
-        "email-client"
-      ],
-      "guard": "reading messages asks; sending and drafting ask; deleting refused"
+        {"name": "Gmail", "prefix": "mcp__Gmail__", "status": "directory"},
+        {"name": "Microsoft 365 (Outlook)", "prefix": "mcp__Microsoft_365__", "status": "directory"},
+        {"name": "Titan Email", "prefix": "mcp__Titan_Email__", "status": "directory"},
+        {"name": "Zoho Mail", "prefix": "mcp__Zoho_Mail__", "status": "vendor"}
+      ]
     },
     {
       "purpose": "documents",
       "job": "Practice documents, policies, templates, exports",
       "settings_key": "storage",
+      "skills": ["sops-and-runbooks", "knowledge-base", "finance-summaries"],
       "options": [
-        {
-          "name": "Local folder",
-          "prefix": "(file tools)",
-          "status": "built in"
-        },
-        {
-          "name": "Google Drive",
-          "prefix": "mcp__Google_Drive__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Microsoft 365 (OneDrive, SharePoint)",
-          "prefix": "mcp__Microsoft_365__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Dropbox",
-          "prefix": "mcp__Dropbox__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Box",
-          "prefix": "mcp__Box__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Claude Docs and Artifacts",
-          "prefix": "mcp__Claude_Docs__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "Sharing write-ups."
-        }
-      ],
-      "skills": [
-        "sops-and-runbooks",
-        "knowledge-base",
-        "finance-summaries"
-      ],
-      "guard": "reads silent except protected folders; writes ask; deletes refused; clinical and restricted folders refused"
+        {"name": "Local folder", "prefix": "(file tools)", "status": "built in"},
+        {"name": "Google Drive", "prefix": "mcp__Google_Drive__", "status": "directory"},
+        {"name": "Microsoft 365 (OneDrive, SharePoint)", "prefix": "mcp__Microsoft_365__", "status": "directory"},
+        {"name": "Dropbox", "prefix": "mcp__Dropbox__", "status": "directory"},
+        {"name": "Box", "prefix": "mcp__Box__", "status": "directory"},
+        {"name": "Claude Docs and Artifacts", "prefix": "mcp__Claude_Docs__", "status": "directory", "note": "Sharing write-ups."}
+      ]
     },
     {
       "purpose": "records",
       "job": "Enquiries and wait list, clients, sessions mirror, renewals, policies, change log, knowledge base",
       "settings_key": "records_system",
+      "skills": ["notion-brain", "waiting-list", "renewals-compliance", "knowledge-base", "client-lifecycle"],
       "options": [
-        {
-          "name": "Notion",
-          "prefix": "mcp__Notion__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Local folder (markdown or spreadsheet)",
-          "prefix": "(file tools)",
-          "status": "built in"
-        },
-        {
-          "name": "Microsoft 365 or Google Drive spreadsheets",
-          "prefix": "(documents route)",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Practice management system (for example SimplePractice, Jane, WriteUpp, Cliniko, Halaxy)",
-          "prefix": "(vendor)",
-          "status": "vendor or community server [CONFIRM availability at setup]",
-          "note": "Appointments, invoices and codes only; clinical notes and intake answers refused."
-        }
-      ],
-      "skills": [
-        "notion-brain",
-        "waiting-list",
-        "renewals-compliance",
-        "knowledge-base",
-        "client-lifecycle"
-      ],
-      "guard": "reads silent; writes follow notion_writes or outward_actions (ask by default); deletes refused"
+        {"name": "Notion", "prefix": "mcp__Notion__", "status": "directory"},
+        {"name": "Local folder (markdown or spreadsheet)", "prefix": "(file tools)", "status": "built in"},
+        {"name": "Microsoft 365 or Google Drive spreadsheets", "prefix": "(documents route)", "status": "directory"},
+        {"name": "Practice management system (for example SimplePractice, Jane, WriteUpp, Cliniko, Halaxy)", "prefix": "(vendor)", "status": "vendor", "note": "Appointments, invoices and codes only; clinical notes and intake answers refused."}
+      ]
     },
     {
       "purpose": "video",
       "job": "Online sessions: meetings and registration links",
       "settings_key": "video",
+      "skills": ["email-client", "client-lifecycle"],
       "options": [
-        {
-          "name": "Zoom",
-          "prefix": "mcp__Zoom_for_Claude__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Microsoft Teams (Microsoft 365)",
-          "prefix": "mcp__Microsoft_365__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "Availability only."
-        },
-        {
-          "name": "Google Meet (via Google Calendar)",
-          "prefix": "mcp__Google_Calendar__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Doxy.me",
-          "prefix": "(none)",
-          "status": "not connected; links pasted by the practitioner"
-        }
-      ],
-      "skills": [
-        "email-client",
-        "client-lifecycle"
-      ],
-      "guard": "meeting reads silent; create and update ask; recordings, transcripts, notes, summaries and chat refused"
+        {"name": "Zoom", "prefix": "mcp__Zoom_for_Claude__", "status": "directory"},
+        {"name": "Microsoft Teams (Microsoft 365)", "prefix": "mcp__Microsoft_365__", "status": "directory", "note": "Availability only."},
+        {"name": "Google Meet (via Google Calendar)", "prefix": "mcp__Google_Calendar__", "status": "directory"},
+        {"name": "Doxy.me", "prefix": "(none)", "status": "not connected; links pasted by the practitioner"}
+      ]
     },
     {
       "purpose": "forms",
       "job": "Intake and contact forms (structure only)",
       "settings_key": "forms",
+      "skills": ["client-lifecycle", "website-domain-email"],
       "options": [
-        {
-          "name": "Tally",
-          "prefix": "mcp__Tally__",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        },
-        {
-          "name": "Jotform",
-          "prefix": "mcp__Jotform__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Typeform",
-          "prefix": "mcp__Typeform__",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        },
-        {
-          "name": "Google Forms",
-          "prefix": "mcp__Google_Forms__",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        }
-      ],
-      "skills": [
-        "client-lifecycle",
-        "website-domain-email"
-      ],
-      "guard": "form structure and counts silent; reading answers refused; building or publishing asks"
+        {"name": "Tally", "prefix": "mcp__Tally__", "status": "vendor"},
+        {"name": "Jotform", "prefix": "mcp__Jotform__", "status": "directory"},
+        {"name": "Typeform", "prefix": "mcp__Typeform__", "status": "vendor"},
+        {"name": "Google Forms", "prefix": "mcp__Google_Forms__", "status": "vendor"}
+      ]
     },
     {
       "purpose": "tax",
       "job": "Tax deadlines, obligations and readiness (UK module only; FLAG elsewhere)",
       "settings_key": "tax_module",
+      "skills": ["tax-mtd-self-assessment", "year-end-pack", "mtd-check"],
       "options": [
-        {
-          "name": "Accounting system's MTD feature (QuickBooks, Xero, FreeAgent, Sage)",
-          "prefix": "(finance route)",
-          "status": "via finance route",
-          "note": "UK: one product per tax period."
-        },
-        {
-          "name": "aligned-tax",
-          "prefix": "mcp__aligned-tax__",
-          "status": "vendor or community server [CONFIRM availability at setup]",
-          "note": "UK MTD obligations."
-        },
-        {
-          "name": "flonancial",
-          "prefix": "mcp__flonancial__",
-          "status": "vendor or community server [CONFIRM availability at setup]",
-          "note": "UK MTD deadlines and drafts."
-        },
-        {
-          "name": "Official pages (gov.uk, irs.gov, canada.ca, ato.gov.au)",
-          "prefix": "WebFetch",
-          "status": "built in"
-        }
-      ],
-      "skills": [
-        "tax-mtd-self-assessment",
-        "year-end-pack",
-        "mtd-check"
-      ],
-      "guard": "reads silent; drafts and preparation ask; submissions and declarations refused for every tax connector"
+        {"name": "Accounting system's MTD feature (QuickBooks, Xero, FreeAgent, Sage)", "prefix": "(finance route)", "status": "via finance route", "note": "UK: one product per tax period."},
+        {"name": "aligned-tax", "prefix": "mcp__aligned-tax__", "status": "vendor", "note": "UK MTD obligations."},
+        {"name": "flonancial", "prefix": "mcp__flonancial__", "status": "vendor", "note": "UK MTD deadlines and drafts."},
+        {"name": "Official pages (gov.uk, irs.gov, canada.ca, ato.gov.au)", "prefix": "WebFetch", "status": "built in"}
+      ]
     },
     {
       "purpose": "legal",
       "job": "Legislation and official guidance (no legal advice)",
       "settings_key": null,
+      "skills": ["ethics-and-compliance", "policy-check"],
       "options": [
-        {
-          "name": "uk-legal",
-          "prefix": "mcp__uk-legal__",
-          "status": "vendor or community server [CONFIRM availability at setup]",
-          "note": "UK legislation and HMRC manuals."
-        },
-        {
-          "name": "Official pages via WebFetch (legislation.gov.uk, ico.org.uk, hhs.gov, priv.gc.ca, oaic.gov.au)",
-          "prefix": "WebFetch",
-          "status": "built in"
-        },
-        {
-          "name": "LegalZoom",
-          "prefix": "mcp__LegalZoom__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "US: referral to an attorney only."
-        }
-      ],
-      "skills": [
-        "ethics-and-compliance",
-        "policy-check"
-      ],
-      "guard": "silent (read-only); anything that books, buys or sends asks"
+        {"name": "uk-legal", "prefix": "mcp__uk-legal__", "status": "vendor", "note": "UK legislation and HMRC manuals."},
+        {"name": "Official pages via WebFetch (legislation.gov.uk, ico.org.uk, hhs.gov, priv.gc.ca, oaic.gov.au)", "prefix": "WebFetch", "status": "built in"},
+        {"name": "LegalZoom", "prefix": "mcp__LegalZoom__", "status": "directory", "note": "US: referral to an attorney only."}
+      ]
     },
     {
       "purpose": "compliance",
       "job": "Data protection, renewals, policies, requests and incidents",
       "settings_key": null,
+      "skills": ["ethics-and-compliance", "renewals-compliance", "privacy-check", "policy-check"],
       "options": [
-        {
-          "name": "Records route (Notion or local)",
-          "prefix": "(records route)",
-          "status": "via records route"
-        },
-        {
-          "name": "Professional body and regulator pages via WebFetch",
-          "prefix": "WebFetch",
-          "status": "built in"
-        },
-        {
-          "name": "Jotform Sign",
-          "prefix": "mcp__Jotform_Sign__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)",
-          "note": "Agreements; sending for signature asks."
-        }
-      ],
-      "skills": [
-        "ethics-and-compliance",
-        "renewals-compliance",
-        "privacy-check",
-        "policy-check"
-      ],
-      "guard": "reads silent; changes ask; deletes refused"
+        {"name": "Records route (Notion or local)", "prefix": "(records route)", "status": "via records route"},
+        {"name": "Professional body and regulator pages via WebFetch", "prefix": "WebFetch", "status": "built in"},
+        {"name": "Jotform Sign", "prefix": "mcp__Jotform_Sign__", "status": "directory", "note": "Agreements; sending for signature asks."}
+      ]
     },
     {
       "purpose": "resources",
       "job": "Worksheets and handouts for clients",
       "settings_key": null,
+      "skills": ["client-resources", "resources", "email-client"],
       "options": [
-        {
-          "name": "Client Resources",
-          "prefix": "mcp__Client_Resources__",
-          "status": "vendor or community server [CONFIRM availability at setup]",
-          "note": "Worksheet catalogue and bundle links, if installed."
-        },
-        {
-          "name": "Documents route (Drive, OneDrive, Dropbox, Box, local)",
-          "prefix": "(documents route)",
-          "status": "via documents route"
-        },
-        {
-          "name": "Notion knowledge base",
-          "prefix": "mcp__Notion__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        }
-      ],
-      "skills": [
-        "client-resources",
-        "resources",
-        "email-client"
-      ],
-      "guard": "silent; sharing a bundle or link only after the practitioner confirms the list"
+        {"name": "Client Resources", "prefix": "mcp__Client_Resources__", "status": "vendor", "note": "Worksheet catalogue and bundle links, if installed."},
+        {"name": "Documents route (Drive, OneDrive, Dropbox, Box, local)", "prefix": "(documents route)", "status": "via documents route"},
+        {"name": "Notion knowledge base", "prefix": "mcp__Notion__", "status": "directory"}
+      ]
     },
     {
       "purpose": "domain",
       "job": "Website, DNS, email authentication",
       "settings_key": "website",
+      "skills": ["website-domain-email"],
       "options": [
-        {
-          "name": "Public pages via WebFetch",
-          "prefix": "WebFetch",
-          "status": "built in"
-        },
-        {
-          "name": "Cloudflare",
-          "prefix": "mcp__cloudflare__",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        },
-        {
-          "name": "Squarespace",
-          "prefix": "mcp__Squarespace__",
-          "status": "directory (seen in the Claude directory on 15 December 2026)"
-        },
-        {
-          "name": "Domain registrar's own server",
-          "prefix": "(vendor)",
-          "status": "vendor or community server [CONFIRM availability at setup]"
-        }
-      ],
-      "skills": [
-        "website-domain-email"
-      ],
-      "guard": "read-only; any write is refused or asks; the practitioner or their web person makes changes"
+        {"name": "Public pages via WebFetch", "prefix": "WebFetch", "status": "built in"},
+        {"name": "Cloudflare", "prefix": "mcp__cloudflare__", "status": "vendor"},
+        {"name": "Squarespace", "prefix": "mcp__Squarespace__", "status": "directory"},
+        {"name": "Domain registrar's own server", "prefix": "(vendor)", "status": "vendor"}
+      ]
     }
   ],
-  "not_connected_on_purpose": [
-    "Clinical notes apps",
-    "Client portals of practice management systems in the browser",
-    "Online banking",
-    "Tax authority accounts (HMRC, IRS, CRA, ATO)"
-  ]
+  "not_connected_on_purpose": ["Clinical notes apps", "Client portals of practice management systems in the browser", "Online banking", "Tax authority accounts (HMRC, IRS, CRA, ATO)"]
 }

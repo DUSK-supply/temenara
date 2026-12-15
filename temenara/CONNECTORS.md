@@ -1,6 +1,6 @@
 # Connectors
 
-The systems Temenara can work with, what each is for, and how the plugin's guard treats it. The rules themselves are in `config/tool-policy.json`; the choices per purpose are in `config/connector-routing.json`. Your own choices are saved in your settings file during setup.
+The systems Temenara can work with, what each is for, and how the plugin's guard treats it. The rules themselves are in `config/tool-policy.json`; the choices per purpose, with a note on each option, are in `config/connector-routing.json`. Your own choices are saved in your settings file during setup.
 
 ## How the plugin connects
 
@@ -22,13 +22,7 @@ If the connector you chose is not available, the plugin tells you and offers the
 
 Books, invoices, customers, bank feed, reconciliation, reports, tax-period figures.
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Intuit QuickBooks | Directory | The current QuickBooks connector (earlier called QuickBooks Labs). The older connector is retiring in January 2027. |
-| Xero | Directory | Directory connector reads reports and figures; writes need a write-capable Xero server. |
-| FreshBooks | Directory | Reports and records; read-mostly. |
-| FreeAgent | Check first | Popular with UK sole traders. |
-| Sage Accounting | Check first | |
+Options: Intuit QuickBooks (directory), Xero (directory), FreshBooks (directory), FreeAgent (check first), Sage Accounting (check first).
 
 Guard: reads silent; postings, sends, voids and contact changes follow the accounting_writes switch (ask by default); deletes, bill payments, transfers, payroll and lending refused.
 
@@ -36,12 +30,7 @@ Guard: reads silent; postings, sends, voids and contact changes follow the accou
 
 Card payments, payouts and fees (for the books).
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Stripe | Check first | |
-| Square | Check first | |
-| GoCardless | Check first | Direct Debit (UK and EU). |
-| The accounting system's own payments | Through another route | |
+Options: Stripe (check first), Square (check first), GoCardless (check first), The accounting system's own payments (through another route).
 
 Guard: payout and balance reads silent; reads touching customers ask; payments, refunds, transfers, charges and subscriptions refused.
 
@@ -49,13 +38,7 @@ Guard: payout and balance reads silent; reads touching customers ask; payments, 
 
 Sessions, availability, consultation times.
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Google Calendar | Directory | |
-| Microsoft 365 (Outlook calendar) | Directory | Search and availability; read-only. |
-| Calendly | Directory | |
-| Cal.com | Check first | |
-| Acuity Scheduling | Check first | |
+Options: Google Calendar (directory), Microsoft 365 (Outlook calendar) (directory), Calendly (directory), Cal.com (check first), Acuity Scheduling (check first).
 
 Guard: reads silent; event and link changes ask (outward_actions); deletes refused.
 
@@ -63,12 +46,7 @@ Guard: reads silent; event and link changes ask (outward_actions); deletes refus
 
 Client email: templates and sends.
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Resend | Check first | Branded templates through the email-client skill. |
-| Gmail | Directory | Drafts and sends from the practice mailbox. |
-| Microsoft 365 (Outlook) | Directory | Search only in the directory connector; sending needs another route. |
-| Brevo | Directory | Practice notices to consenting current clients only; never marketing. |
+Options: Resend (check first), Gmail (directory), Microsoft 365 (Outlook) (directory), Brevo (directory).
 
 Guard: template and log reads silent; reading client messages asks; every send asks (outward_actions) and gets the email review; removals refused.
 
@@ -76,12 +54,7 @@ Guard: template and log reads silent; reading client messages asks; every send a
 
 The practice inbox.
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Gmail | Directory | |
-| Microsoft 365 (Outlook) | Directory | |
-| Titan Email | Directory | |
-| Zoho Mail | Check first | |
+Options: Gmail (directory), Microsoft 365 (Outlook) (directory), Titan Email (directory), Zoho Mail (check first).
 
 Guard: reading messages asks; sending and drafting ask; deleting refused.
 
@@ -89,14 +62,7 @@ Guard: reading messages asks; sending and drafting ask; deleting refused.
 
 Practice documents, policies, templates, exports.
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Local folder | Built in | |
-| Google Drive | Directory | |
-| Microsoft 365 (OneDrive, SharePoint) | Directory | |
-| Dropbox | Directory | |
-| Box | Directory | |
-| Claude Docs and Artifacts | Directory | Sharing write-ups. |
+Options: Local folder (built in), Google Drive (directory), Microsoft 365 (OneDrive, SharePoint) (directory), Dropbox (directory), Box (directory), Claude Docs and Artifacts (directory).
 
 Guard: reads silent except protected folders; writes ask; deletes refused; clinical and restricted folders refused.
 
@@ -104,12 +70,7 @@ Guard: reads silent except protected folders; writes ask; deletes refused; clini
 
 Enquiries and wait list, clients, sessions mirror, renewals, policies, change log, knowledge base.
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Notion | Directory | |
-| Local folder (markdown or spreadsheet) | Built in | |
-| Microsoft 365 or Google Drive spreadsheets | Directory | |
-| Practice management system (for example SimplePractice, Jane, WriteUpp, Cliniko, Halaxy) | Check first | Appointments, invoices and codes only; clinical notes and intake answers refused. |
+Options: Notion (directory), Local folder (markdown or spreadsheet) (built in), Microsoft 365 or Google Drive spreadsheets (directory), Practice management system (for example SimplePractice, Jane, WriteUpp, Cliniko, Halaxy) (check first).
 
 Guard: reads silent; writes follow notion_writes or outward_actions (ask by default); deletes refused.
 
@@ -117,12 +78,7 @@ Guard: reads silent; writes follow notion_writes or outward_actions (ask by defa
 
 Online sessions: meetings and registration links.
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Zoom | Directory | |
-| Microsoft Teams (Microsoft 365) | Directory | Availability only. |
-| Google Meet (via Google Calendar) | Directory | |
-| Doxy.me | Not connected | |
+Options: Zoom (directory), Microsoft Teams (Microsoft 365) (directory), Google Meet (via Google Calendar) (directory), Doxy.me (not connected).
 
 Guard: meeting reads silent; create and update ask; recordings, transcripts, notes, summaries and chat refused.
 
@@ -130,12 +86,7 @@ Guard: meeting reads silent; create and update ask; recordings, transcripts, not
 
 Intake and contact forms (structure only).
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Tally | Check first | |
-| Jotform | Directory | |
-| Typeform | Check first | |
-| Google Forms | Check first | |
+Options: Tally (check first), Jotform (directory), Typeform (check first), Google Forms (check first).
 
 Guard: form structure and counts silent; reading answers refused; building or publishing asks.
 
@@ -143,12 +94,7 @@ Guard: form structure and counts silent; reading answers refused; building or pu
 
 Tax deadlines, obligations and readiness (UK module only; FLAG elsewhere).
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Accounting system's MTD feature (QuickBooks, Xero, FreeAgent, Sage) | Through another route | UK: one product per tax period. |
-| aligned-tax | Check first | UK MTD obligations. |
-| flonancial | Check first | UK MTD deadlines and drafts. |
-| Official pages (gov.uk, irs.gov, canada.ca, ato.gov.au) | Built in | |
+Options: Accounting system's MTD feature (QuickBooks, Xero, FreeAgent, Sage) (through another route), aligned-tax (check first), flonancial (check first), Official pages (gov.uk, irs.gov, canada.ca, ato.gov.au) (built in).
 
 Guard: reads silent; drafts and preparation ask; submissions and declarations refused for every tax connector.
 
@@ -156,11 +102,7 @@ Guard: reads silent; drafts and preparation ask; submissions and declarations re
 
 Legislation and official guidance (no legal advice).
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| uk-legal | Check first | UK legislation and HMRC manuals. |
-| Official pages via WebFetch (legislation.gov.uk, ico.org.uk, hhs.gov, priv.gc.ca, oaic.gov.au) | Built in | |
-| LegalZoom | Directory | US: referral to an attorney only. |
+Options: uk-legal (check first), Official pages via WebFetch (legislation.gov.uk, ico.org.uk, hhs.gov, priv.gc.ca, oaic.gov.au) (built in), LegalZoom (directory).
 
 Guard: silent (read-only); anything that books, buys or sends asks.
 
@@ -168,11 +110,7 @@ Guard: silent (read-only); anything that books, buys or sends asks.
 
 Data protection, renewals, policies, requests and incidents.
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Records route (Notion or local) | Through another route | |
-| Professional body and regulator pages via WebFetch | Built in | |
-| Jotform Sign | Directory | Agreements; sending for signature asks. |
+Options: Records route (Notion or local) (through another route), Professional body and regulator pages via WebFetch (built in), Jotform Sign (directory).
 
 Guard: reads silent; changes ask; deletes refused.
 
@@ -180,11 +118,7 @@ Guard: reads silent; changes ask; deletes refused.
 
 Worksheets and handouts for clients.
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Client Resources | Check first | Worksheet catalogue and bundle links, if installed. |
-| Documents route (Drive, OneDrive, Dropbox, Box, local) | Through another route | |
-| Notion knowledge base | Directory | |
+Options: Client Resources (check first), Documents route (Drive, OneDrive, Dropbox, Box, local) (through another route), Notion knowledge base (directory).
 
 Guard: silent; sharing a bundle or link only after the practitioner confirms the list.
 
@@ -192,12 +126,7 @@ Guard: silent; sharing a bundle or link only after the practitioner confirms the
 
 Website, DNS, email authentication.
 
-| Option | Availability | Notes |
-| --- | --- | --- |
-| Public pages via WebFetch | Built in | |
-| Cloudflare | Check first | |
-| Squarespace | Directory | |
-| Domain registrar's own server | Check first | |
+Options: Public pages via WebFetch (built in), Cloudflare (check first), Squarespace (directory), Domain registrar's own server (check first).
 
 Guard: read-only; any write is refused or asks; the practitioner or their web person makes changes.
 
