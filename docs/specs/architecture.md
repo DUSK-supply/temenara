@@ -1,14 +1,14 @@
 # Architecture: starter, practice and the Temenara MCP server
 
 Status: design for Dan's approval and Sonnet build tickets. Author: split-architecture thread (Opus). Date: 15 Dec 2026.
-Read with `product-ladder.md`, `api-and-data.md`, `monorepo.md`. Facts marked [V] were checked against official docs on 15 Dec 2026 (sources in section 11). Facts marked [U] are unverified and each has a spike ticket in `build-plan.md`.
+Read with `product-ladder.md`, `api-and-data.md`, `monorepo.md`, and `billing-architecture.md` (Paddle, WorkOS, Next.js app, data stance). **Where `billing-architecture.md` and this file differ on auth, billing, apps or stored data, `billing-architecture.md` wins** (updated 15 Dec 2026 after Dan's answers). Facts marked [V] were checked against official docs on 15 Dec 2026 (sources in section 11). Facts marked [U] are unverified and each has a spike ticket in `build-plan.md`.
 
 ## 0. Answer
 
 - **Recommend option C-thin: two thin plugins plus one remote MCP server (`temenara-mcp`) on Cloudflare Workers, with plan-based gating done server-side from one entitlement matrix.** Plugins hold instructions only. Bulk references, live data, compute and anything worth paying for sit behind the MCP server, authenticated by MCP OAuth.
 - Gating is data, not files. A plugin file cannot be switched off remotely, so no feature flag lives in a plugin. The server decides what each token may list and call, and every refusal is a structured "upgrade" result the skills know how to explain.
 - Both plugins work with no account (rung 01). The MCP is an optional connection that adds sync and paid tools. This is also the directory-risk mitigation.
-- Cloudflare topology: marketing and docs at `temenara.dusk.solutions/*`, app at `temenara.dusklabs.app/*`, MCP and OAuth under the app host. One account ("Dusk State"). D1 for control data, D1 per practice for later client data, R2 for documents, AI Search for the legal corpus, Queues and Cron Triggers for watchers, Stripe for billing, WorkOS for identity.
+- Cloudflare topology: marketing and docs at `temenara.dusk.solutions/*`, app at `temenara.dusklabs.app/*`, MCP and OAuth under the app host. One account ("Dusk State"). D1 for account, billing and entitlement data only (no client or practice data), R2 for public legal documents, AI Search for the public legal corpus, Queues and Cron Triggers for watchers, Paddle Billing for payments (merchant of record), WorkOS AuthKit for identity and as the MCP's OAuth server.
 - Two Dan-brief ideas need correcting. (1) MCP cannot push skills or agents into a plugin. What it can deliver is tools, prompts (slash-command-like workflows in Claude Code) and resources (reference text). (2) A stateless Worker cannot push `list_changed` to a connected client, so "refresh after upgrade" means reconnect or start a new session. Section 5.
 
 ## 1. What a plugin can and cannot do
@@ -49,19 +49,20 @@ Variant considered and rejected: "fat MCP" that serves skill text as resources s
    v
  Cloudflare account "Dusk State"
    temenara.dusk.solutions/*   apps/site   marketing, docs, pricing, legal pages, checkout links
-   temenara.dusklabs.app/*     apps/app    web app (later), billing portal, account
+   temenara.dusklabs.app/*     apps/web    Next.js on OpenNext: pricing, checkout, account, /api/webhook, /api/entitlements, later the app
    temenara.dusklabs.app/mcp   services/mcp     MCP resource server (stateless createMcpHandler)
-   temenara.dusklabs.app/oauth/*, /authorize    services/mcp-auth  OAuth authorization server
+   WorkOS AuthKit (hosted)     OAuth 2.1 authorization server for the MCP; no services/mcp-auth Worker
    Queues + Cron Triggers      watchers: legal fetch, drift diff, reminders, entitlement sweeps
-   D1 control DB               accounts, subscriptions, entitlements, registry, reminders, audit
-   D1 per practice (later)     client roster and logs, encrypted fields
+   D1 control DB               users, customers, subscriptions, transactions, entitlements, webhook events, trials, discount grants, registry, audit
    R2 (EU jurisdiction)        fetched legal documents, exports
-   AI Search                   public legal corpus instance; per-tenant instance for uploaded policies
-   Stripe                      subscriptions, Customer Portal, webhooks
-   WorkOS AuthKit              sign-in for site, app and OAuth /authorize
+   AI Search                   public legal corpus instance
+   Paddle Billing              subscriptions, customer portal, webhooks (merchant of record)
+   WorkOS AuthKit              sign-in for site and app, and OAuth for the MCP
 ```
 
-MCP auth. Cloudflare's `@cloudflare/workers-oauth-provider` implements both roles on Workers: an authorization server (`OAuthAuthorizationServer`) that signs users in and issues tokens, and a resource server (`OAuthResourceServer` around `createMcpHandler`) that validates each token over a Service Binding. Props passed in `completeAuthorization()` are encrypted and handed to the MCP server with every request. It supports client ID metadata documents and optional dynamic client registration. [V] This is where `plan`, `account_id` and `scopes` ride. Worker names and the exact storage binding are confirmed in spike S1.
+**Superseded (15 Dec 2026): WorkOS AuthKit is the authorization server and `services/mcp` only verifies its JWTs, see `billing-architecture.md` sections 0 and 3.** The paragraph below stays as the fallback if spike S2 shows Claude Chat or Cowork cannot complete AuthKit's MCP OAuth.
+
+MCP auth (fallback design). Cloudflare's `@cloudflare/workers-oauth-provider` implements both roles on Workers: an authorization server (`OAuthAuthorizationServer`) that signs users in and issues tokens, and a resource server (`OAuthResourceServer` around `createMcpHandler`) that validates each token over a Service Binding. Props passed in `completeAuthorization()` are encrypted and handed to the MCP server with every request. It supports client ID metadata documents and optional dynamic client registration. [V] This is where `plan`, `account_id` and `scopes` ride. Worker names and the exact storage binding are confirmed in spike S1.
 
 Why stateless: `createMcpHandler` needs no Durable Object, scales to zero, and each request carries its own token. The price is no server push (section 5).
 
@@ -78,7 +79,7 @@ Analytics. Cloudflare Basin (pipelines to an analytics store) may carry append-o
 
 ## 5. Gating design (the "simple and seamless" part)
 
-One source of truth: `packages/entitlements` exports the plan-to-capability matrix and `can(plan, capability)`. It generates (a) MCP tool visibility and call checks, (b) the pricing table on the site, (c) the "what you have" table in each plugin README, via a `dev-tools/` generator run before release. No flag exists in two places.
+One source of truth: `packages/billing` (subpath `@temenara/billing/entitlements`) exports the plan-to-capability matrix and `can(plan, capability)`. It generates (a) MCP tool visibility and call checks, (b) the pricing table on the site, (c) the "what you have" table in each plugin README, via a `dev-tools/` generator run before release. No flag exists in two places.
 
 Plans: `guest`, `starter`, `practice_trial`, `practice`, `practice_past_due` (7-day grace), `practice_cancelled` (read-only 30 days, then `starter`).
 
@@ -90,7 +91,7 @@ Listing rule (MCP spec permits variation by authorization [V]):
 - Why hide rather than show locked stubs: fewer tokens in every conversation, no clutter, and a list that does not depend on how well a client refreshes. The upgrade nudge lives in the skills, where it is written in practitioner language.
 
 Refresh after upgrade (this is the correction to the brief):
-1. Stripe webhook updates `entitlements` in D1 (idempotent on `event.id`).
+1. The Paddle webhook updates `entitlements` in D1 (idempotent on `event_id`). Plan is always resolved from D1 by `effectivePlan()`, never trusted from a token claim.
 2. The next `tools/list` for a **new session or a re-authenticated connection** shows the new set, because the token's plan prop is re-read from D1 with a 60-second cache.
 3. For an already-connected session the user runs `/temenara-starter:plan` (calls `plan_status`) which says "You are on Practice now. Start a new chat or reconnect the Temenara connector to see the new tools." If a client opens a `subscriptions/listen` stream the server also emits `notifications/tools/list_changed`. Not relied on [U].
 4. Downgrade or lapse works the same way in reverse, and every call re-checks entitlement, so a stale list can never run a paid tool.
@@ -127,28 +128,21 @@ S1 minimal Worker with OAuth and two gated tools. S2 declare it in a throwaway p
 
 ## 8. Data, encryption and residency (UK GDPR)
 
-What the MCP ever holds:
-- Account identity (email), plan, billing references (Stripe IDs, never card data).
-- Practice profile (fees, rooms, hours, bodies, settings). Business data, not client data.
-- Dates and counts for reminders and watchers.
-- Public legal documents and their diffs.
-- **No client names, contact details, session notes or health information.** Client records are identified by IND-000 or CPL-000-A/B and initials only, as in the project privacy rule. Reconciliation sends amounts, dates and IDs, with narratives stripped on the client side by the skill.
+**Rewritten 15 Dec 2026 after Dan's answer 3: Temenara stores no client data and no practice contents.** Full text and the "free UK storage" answer are in `billing-architecture.md` section 9. Summary:
 
-That keeps special-category exposure of the MCP small. When the app later stores a client roster, that data lives in a per-practice D1 database:
-
-- **One D1 database per practice**, created at registration through the Cloudflare API with the `eu` jurisdiction (set at creation, cannot be changed later [V, D1 data location docs via tamimiqbal.com summary; confirm on official page in S7]). Erasure and subject export become "export then drop one database".
-- **Field-level envelope encryption**: AES-256-GCM per-practice data key, wrapped by a key-encryption key held in Cloudflare Secrets Store; a blind index (HMAC) for lookup fields. Database encryption at rest by Cloudflare is additional, not the control relied on.
-- Honest limit: server-side envelope encryption protects against storage or database leaks, not against a compromised Worker. True end-to-end encryption with client-held keys would block server-side matching and reports. Default: server-side envelope; offer client-held keys only if users ask.
-- D1 databases cap at 10 GB each [V, Cloudflare D1 limits via summaries], far above a sole practice. Alternative considered: one Postgres through Hyperdrive in a London region. Rejected as default: adds a vendor, and per-tenant isolation and erasure are simpler with D1. Revisit if analytics across tenants is needed.
-- **Residency wording** (decision SP-06): "stored in the EU jurisdiction on Cloudflare and processed at the Cloudflare edge". D1 and R2 offer `eu` and `fedramp` jurisdictions, not a UK-only one, and Workers run globally. UK to EEA transfers are covered by UK adequacy regulations, but confirm with counsel.
-- Legal basis and roles: the practitioner is controller, DUSK is processor for stored practice data. Needs a DPA, sub-processor list (Cloudflare, Stripe, WorkOS), DPIA, ICO registration and fee, breach procedure, retention and deletion policy. Solicitor review is Dan's spend (SP-05). Until done, the MCP stays at "IDs only".
-- Logs: Workers logs must never contain request bodies for tools that carry profile or client fields. Audit log records who, what, when, never the content.
+- Held: account identity (email, WorkOS id), plan, billing references (Paddle ids, never card data), trials, discount eligibility, webhook events, public legal documents and diffs, reference tables, audit log (who, what, when, no content), usage counters.
+- Not held: client names, contact details, session notes, health information, the practice profile, reminders, CPD logs, invoices. Client references are IDs (IND-000, CPL-000-A/B) and initials inside the user's own tools. Optional connections to the user's own Notion, accounting, cloud storage or database run under their account through connectors they authorise; Temenara never holds those tokens.
+- Compute tools are stateless: the skill passes IDs, dates and amounts, the server returns a result and keeps nothing. Request bodies are never logged.
+- The per-practice D1 database, field-level envelope encryption, blind indexes and `packages/crypto` are **removed from the plan**. If paying users later justify storing data, add a region choice (EU, US, Canada, Australia) with one database per region, and do the ICO, UK GDPR, DPA, DPIA and per-country checks then. Residency wording stays honest: D1 and R2 offer an `eu` jurisdiction and location hints, not a UK-only guarantee (confirm in spike S7).
+- Roles: for account and billing data DUSK is a controller; Paddle is merchant of record for payments. Needs a privacy notice, the ICO fee check, a sub-processor list (Cloudflare, Paddle, WorkOS) and solicitor review before taking money. Not legal advice.
 
 ## 9. Billing and identity
 
-- Stripe Billing with two prices (monthly, annual) and a founding-rate coupon; Checkout and Customer Portal; Stripe Tax if VAT registered. Webhooks verified by signature, stored by `event.id` (unique) before processing, so retries are idempotent.
-- Entitlement writer is the only code that changes `entitlements`. Checkout success pages never grant anything; only the verified webhook does.
-- WorkOS AuthKit provides sign-in for the site, app and the OAuth `/authorize` page, so a person has one account everywhere (SP-10). The OAuth server's user id is the WorkOS user id.
+**Rewritten 15 Dec 2026: Paddle Billing and WorkOS, see `billing-architecture.md`.**
+
+- Paddle Billing: one product, monthly and annual prices, a founding discount and a trainee discount. Webhooks verified by signature on the raw body, stored by `event_id` (unique) in the same D1 batch as the handler's writes, so retries are idempotent. The entitlement writer is the only code that changes `entitlements`. Checkout success pages never grant anything; only the verified webhook does.
+- WorkOS AuthKit gives sign-in for the site and app and issues the tokens the MCP verifies, so a person has one account everywhere (SP-10). The canonical user id is the WorkOS user id.
+- The checkout transaction is created on the server with the user id in `custom_data`, so a browser cannot attach a payment to another account.
 
 ## 10. Cloudflare resource map
 
@@ -156,13 +150,12 @@ That keeps special-category exposure of the MCP small. When the app later stores
 |---|---|---|
 | Compute | Workers (Paid), one Worker per deployable, Service Bindings between them | Matches Dan's stack; auth server and MCP separated as in Cloudflare's pattern [V] |
 | Control data | D1 | Small relational data, Dan's production store elsewhere |
-| Practice data | D1 per practice | Isolation and erasure |
 | Documents and exports | R2, `eu` jurisdiction | Cheap, no egress fee [V via pricing summaries] |
-| Search | AI Search: one public legal-corpus instance, one instance per tenant for uploaded policies | Workers binding available; 5,000 instances default on Paid; billing began 1 Dec 2026 [V] |
+| Search | AI Search: one public legal-corpus instance | Workers binding available; 5,000 instances default on Paid; billing began 1 Dec 2026 [V] |
 | Jobs | Cron Triggers + Queues | Watchers and reminders without Durable Objects |
-| Secrets | Workers secrets and Secrets Store | KEK, Stripe, WorkOS |
+| Secrets | Workers secrets | Paddle, WorkOS |
 | Analytics | Decide in S6 (Basin vs Analytics Engine) | Basin not verified |
-| Frontends | Astro on Workers for site and app shell | Dan's preferred stack, SSR kept explicit |
+| Frontends | Astro static site (`apps/site`); Next.js on OpenNext for the app (`apps/web`) | Marketing stays static; the app needs AuthKit's Next.js SDK and Paddle's starter kit pattern |
 
 Skills to use in build tickets: `/cloudflare:workers-best-practices`, `/cloudflare:cloudflare`, `/cloudflare:agents-sdk` (only if a stateful agent appears), `/cloudflare:cloudflare-app-bootstrap`, `/cloudflare:basin`, `/mcp-server-dev:build-mcp-server`, `/anthropic-skills:mcp-builder`.
 

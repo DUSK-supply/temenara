@@ -8,7 +8,9 @@ Read with `product-ladder.md`, `architecture.md`, `api-and-data.md`, `monorepo.m
 1. **R: restructure first.** Split `temenara/` into `temenara-starter/` and `temenara-practice/` (R1). Nothing else touches plugin paths until R1 is committed.
 2. **S and M in parallel with R.** Spikes S1 to S7 prove the MCP, OAuth and surface behaviour before anything depends on them. M1 scaffolds the workspace and the entitlement package. Both are disjoint from R.
 3. **Then B (backend), W (web) and P (plugin text) in parallel**, each on its own files.
-4. **L: launch gates** need Dan: portal Validate for both plugins, legal documents reviewed, billing in test mode proven, then approval. Nobody submits, publishes, deploys to production or turns on live Stripe without Dan's approval.
+4. **L: launch gates** need Dan: portal Validate for both plugins, legal documents reviewed, billing in test mode proven, then approval. Nobody submits, publishes, deploys to production or turns on live Paddle without Dan's approval.
+
+**Superseded by `billing-build-plan.md` (15 Dec 2026):** M2 (entitlements, now M2c in `packages/billing`), B1 (auth server, now S2 and X2: WorkOS AuthKit is the OAuth server), B4 (billing, now M3 and M4 inside `apps/web` with Paddle), W4 (app shell, now `apps/web`), and the stored-data parts of B3, B7 and A1 to A6 (Temenara stores no client or practice data). Where this file and `billing-build-plan.md` differ, the billing plan wins.
 
 The pending core-plus-studio packaging decision is superseded by the split. Phase 3 text work (setup family, legal fetch, practice tools) continues but is re-homed (section 5).
 
@@ -20,7 +22,7 @@ The pending core-plus-studio packaging decision is superseded by the split. Phas
 | Next | Working server with free and paid tools in test mode, marketing site and docs live on preview, plugin Phase 3 text built | B1 to B7, W1 to W5, P1 to P5 |
 | Later | Private Practice app (clients, waitlist, invoices, MTD submissions, CPD, drift), live billing, directory submission of both plugins | A1 onwards (section 6), L1 to L5 |
 
-Dependencies that need Dan (collected in section 7): Cloudflare connector authorised in the build thread, Stripe and WorkOS accounts, solicitor, decisions SP-01 to SP-10.
+Dependencies that need Dan (collected in section 7): Cloudflare connector authorised in the build thread, Paddle and WorkOS accounts, solicitor, decisions SP-01 to SP-10.
 
 ## 2. Phase R: restructure plugins (Sonnet, serial then parallel)
 
@@ -47,7 +49,7 @@ Every spike lives in `services/_spikes/` or a scratch branch and ends with a sho
 | S4 List refresh | After changing a test account's plan, does a new session list new tools? Does an open session? Does `list_changed` arrive anywhere? | Table of surface x outcome. Decides the wording in `plan` skill |
 | S5 Prompts and resources | Do MCP prompts and resources show up in Cowork and Chat? | Table. Decides whether `temenara_*` prompts are worth shipping |
 | S6 Analytics store | Basin vs Workers Analytics Engine vs D1 counters for aggregate events | One-paragraph recommendation with doc links |
-| S7 Data location and keys | Confirm D1 and R2 jurisdiction options on official docs, per-tenant D1 creation via API, Secrets Store for the KEK, Cloudflare data location statements | Cited findings; updates `architecture.md` section 8 |
+| S7 Data location and keys | Confirm D1 and R2 jurisdiction options on official docs, Cloudflare data location statements | Cited findings; updates `architecture.md` section 8 |
 
 Needs Cloudflare access in the thread (connector authorised by Dan) and Wrangler on the device. Skills: `/mcp-server-dev:build-mcp-server`, `/anthropic-skills:mcp-builder`, `/cloudflare:workers-best-practices`, `/cloudflare:cloudflare-app-bootstrap`, `/ultrapowers-dev:tool-calling`, `/ultrapowers-dev:api-design`.
 
@@ -62,11 +64,11 @@ Branch rule: spike results change the design, not the other way round. If S2 or 
 | M3 Schemas and registry | Zod schemas for tools, profile, reference data; `registry` of bodies and official URLs from `legal-sources-registry.md` | `packages/schemas/**`, `packages/registry/**` | M1 | Typecheck; schema rejects client-like fields |
 | B1 Auth server | OAuth authorization server, `/authorize` with WorkOS AuthKit, consent, props with `account_id` and `plan` | `services/mcp-auth/**` | S1, M2 | Local OAuth flow with an MCP client; token validates over Service Binding |
 | B2 MCP skeleton and public tools | `temenara_plan_status`, `temenara_directory_*`; handler, annotations, structured errors, rate limit | `services/mcp/**` | S1, M2, M3 | Matrix integration test (TDD slice 2) green |
-| B3 Starter tools | profile get and put, reminders, reference get, one-body legal doc | `services/mcp/**`, `packages/db/**` | B2 | Tool tests; privacy contract test (slice 4) |
-| B4 Billing and entitlements | Stripe products and prices in test mode, Checkout, Customer Portal, webhook Worker, entitlement writer | `services/billing/**` | M2 | Webhook fixtures: duplicate, out of order, refund, past due (slice 3) |
+| B3 Starter tools | reference get, one-body legal doc (profile and reminder tools removed, `billing-architecture.md` section 9) | `services/mcp/**`, `packages/db/**` | B2 | Tool tests; privacy contract test (slice 4) |
+| B4 Billing and entitlements (superseded by M3 and M4 in `billing-build-plan.md`) | Paddle sandbox catalogue, checkout, customer portal, webhook route in `apps/web`, entitlement writer | `services/billing/**` | M2 | Webhook fixtures: duplicate, out of order, refund, past due (slice 3) |
 | B5 Legal registry, fetch, diffs, AI Search | Queue consumer fetches official pages, stores Markdown and hash, diffs versions, indexes in AI Search; failures stored as "not retrieved" | `services/jobs/**`, `services/mcp/**` (legal tools), `packages/db/**` | B3 | Fetch of 3 UK bodies in preview; each file has source URL, date, re-check date |
 | B6 Practice compute tools | `mtd_calendar`, `mtd_check`, `year_end_pack_build`, `reconcile_match`, `waitlist_score`, `capacity_scan`, `renewals_scan`, `cpd_ledger_*` | `services/mcp/**` | B3 | Pure-function tests with fixtures of aggregates only |
-| B7 Watchers and reminders | Cron Triggers, drift check, reminder emails (dates only) through Cloudflare Email Service or Resend | `services/jobs/**` | B5, B6 | Dry run in preview; no client data in logs |
+| B7 Watchers | Cron Triggers, drift check and legal fetch jobs (no reminder emails: reminders live in the user's own tools) | `services/jobs/**` | B5, B6 | Dry run in preview; no client data in logs |
 | G-B Gate | `/engineering:testing-strategy` review, `/superpowers:verification-before-completion`, security review of auth and webhook paths | none | B1 to B7 | Matrix, idempotency and privacy tests green; Dan reviews |
 
 Same-file rule: `services/mcp/**` is owned by one ticket at a time. B2, B3, B5 and B6 run in that order, or split tool files by area (`tools/public`, `tools/starter`, `tools/legal`, `tools/practice`) and give each ticket its own folder so B3, B5 and B6 can run in parallel after B2. Default: split by folder in B2.
@@ -94,7 +96,7 @@ Dan asked for these to run in simultaneous threads once the plugin sat in its ow
 
 | Ticket | Objective | Files owned | Skills |
 |---|---|---|---|
-| W1 Marketing site and pricing | Astro site on `temenara.dusk.solutions/*`: home, features by plan, pricing from `packages/entitlements`, how it works, safety and privacy page | `apps/site/**` (except legal and docs) | `/website-design:landing-page`, `/uxkin:no-ui-slop`, `/ultrapowers-dev:web-design-guidelines`, `/ultrapowers-dev:frontend-design`, `/frontend-design:frontend-design`, `/website-design:web-design-system` |
+| W1 Marketing site and pricing | Astro site on `temenara.dusk.solutions/*`: home, features by plan, pricing from `packages/billing`, how it works, safety and privacy page | `apps/site/**` (except legal and docs) | `/website-design:landing-page`, `/uxkin:no-ui-slop`, `/ultrapowers-dev:web-design-guidelines`, `/ultrapowers-dev:frontend-design`, `/frontend-design:frontend-design`, `/website-design:web-design-system` |
 | W2 Docs | Install, connect, plans, troubleshooting, per-skill reference generated from plugin frontmatter | `apps/site/src/docs/**` | `/engineering:documentation`, `/anthropic-skills:doc-coauthoring` |
 | W3 Legal pages | Privacy notice, terms of service, cookie notice, DPA draft, sub-processor list, security page. **Drafts only, for solicitor review**; no live publish | `apps/site/src/legal/**` | `/privacy-legal:pia-generation` for the DPIA, `/legal:compliance-check` |
 | W4 App shell | Astro on `temenara.dusklabs.app/*`: sign-in via WorkOS, account, billing portal link, plan page, profile view | `apps/app/**` | `/dashboard-design:build`, `/dashboard-design:dashboard-layout`, `/dashboard-design:data-display`, `/design-skills:journey-mapping` |
@@ -109,7 +111,7 @@ Each app slice is a vertical slice (schema, API, UI, test) in the order: clients
 |---|---|
 | L1 Plugins | Both folders: local validator 0 fail, 0 warn, plugin-validator clean, portal Validate pressed by Dan and clean |
 | L2 Server | G-B green, security review done, preview environment tested from Claude Code, Cowork and Chat |
-| L3 Billing | Stripe test mode end to end; then live mode only on Dan's go |
+| L3 Billing | Paddle sandbox end to end; then live mode only on Dan's go |
 | L4 Legal and privacy | Solicitor has reviewed privacy notice, terms, DPA; DPIA done; ICO registration and fee paid; sub-processor list published |
 | L5 Release checklist | Version, changelog, README accuracy, brand assets, marketplace copy, rollback plan; Dan approves; then submit both plugins |
 
@@ -117,7 +119,7 @@ Dan's actions, in order of when they block work:
 1. Answer SP-01 to SP-10 (`product-ladder.md` section 8), or accept the defaults.
 2. Authorise the Cloudflare connector for the build thread and confirm the "Dusk State" account has the two zones (`dusk.solutions`, `dusklabs.app`).
 3. Press portal Validate when a gate asks (S3, L1).
-4. Create or confirm the Stripe account and a WorkOS project (test mode first).
+4. Create or confirm the Paddle sandbox account and a WorkOS project (test mode first). Details in `billing-build-plan.md` section 5.
 5. Book solicitor and decide the DPA route.
 6. Run `/add` or `/turborepo` in a local thread if those skills are needed there.
 
@@ -133,7 +135,7 @@ R4+S2 -> P1..P5 -> G-P          (plugin text, after R1)
 G-R, G-B, G-P, W-gates, L4 -> L1 -> L5 (Dan)
 ```
 
-Shared files with one owner at a time: both `plugin.json`, both READMEs, root `.claude-plugin/marketplace.json` (R3), `packages/entitlements/**` (M2, then read-only for others, changes go through M2's owner), `services/mcp/**` (by folder), root `package.json` and `turbo.json` (M1).
+Shared files with one owner at a time: both `plugin.json`, both READMEs, root `.claude-plugin/marketplace.json` (R3), `packages/billing/src/entitlements*` (M2c in `billing-build-plan.md`, then read-only for others, changes go through M2's owner), `services/mcp/**` (by folder), root `package.json` and `turbo.json` (M1).
 
 ## 9. Risks and fallbacks
 

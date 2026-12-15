@@ -1,7 +1,7 @@
 # Monorepo layout and tooling
 
 Status: design for ticket M1 and R1. Author: split-architecture thread (Opus). Date: 15 Dec 2026.
-Read with `architecture.md` (why these parts exist) and `build-plan.md` (who builds what, in what order).
+Read with `architecture.md` (why these parts exist), `build-plan.md` and `billing-build-plan.md` (who builds what, in what order). **Updated 15 Dec 2026:** the web app is `apps/web` (Next.js on OpenNext), `packages/billing` replaces `packages/entitlements`, and there is no `services/mcp-auth`, `services/billing` or `packages/crypto` (`billing-architecture.md`).
 Current state checked 15 Dec 2026 on branch `claude/t01-move-plugin-into-temenara`: root holds `temenara/` (the one plugin), `dev-tools/`, `docs/`, `assets/`, `scripts/`, `_to_delete/`, `CLAUDE.md`, `README.md`, and `.claude-plugin/marketplace.json`. No `package.json`, no `apps/`, no `services/`, no `packages/` yet.
 
 ## 0. Answer
@@ -39,18 +39,17 @@ Everything that is not plugin text stays outside the plugin folders, because the
 
   apps/
     site/                        Astro on Workers: marketing, docs, pricing, legal pages
-    app/                         Astro + React on Workers: account, billing portal, Private Practice app
+    web/                         Next.js on OpenNext: pricing, checkout, /account, /api/webhook, /api/entitlements, later the app screens
+    app/                         Vite mock shell (UI scaffold). Retired after its screens are ported into apps/web
   services/
     mcp/                         temenara-mcp: resource server, tools, prompts, resources
-    mcp-auth/                    OAuth authorization server, /authorize with WorkOS
-    billing/                     Stripe webhook Worker and entitlement writer
     jobs/                        Queue consumers and Cron Triggers (legal fetch, diff, reminders)
   packages/
-    entitlements/                plan, capability, matrix, limits, can(), effectivePlan()
+    billing/                     plans, Paddle client, webhook verify and handlers, entitlements (pure subpath), config
+    auth/                        WorkOS helpers: requireUser, verifyAccessToken (JWKS), shared by apps/web and services/mcp
     schemas/                     Zod schemas for tools, REST, profile, reference data
     registry/                    bodies and official source URLs (D-12) as typed data
-    db/                          migrations, query helpers for control DB and tenant DB
-    crypto/                      envelope encryption helpers, blind index
+    db/                          Drizzle schema, D1 migrations, query helpers for the control DB
     ui/                          dusk-design tokens wrapper, Temenara brand tokens
     config/                      shared tsconfig, biome, vitest presets
 ```
@@ -72,7 +71,7 @@ Notes
 | Workers config | `wrangler.jsonc` per deployable, environments `preview` and `production`, compatibility date pinned | Verify routes survive each deploy (Dan's rule) |
 | Frontends | Astro with explicit rendering mode and Cloudflare adapter | Watch prerender and adapter conflicts |
 | Plugin checks | Python validator in `dev-tools/` run per plugin folder, plus `claude plugin validate --strict` locally if available | Plugin rules |
-| Generated docs | `dev-tools/` generator writes the plan tables into plugin READMEs and site pricing from `packages/entitlements` | One source of truth |
+| Generated docs | `dev-tools/` generator writes the plan tables into plugin READMEs and site pricing from `packages/billing` | One source of truth |
 | Local scaffolding skills | `/add` and `/turborepo` (Dan may need to invoke in a local thread so they are visible) | From Dan's brief |
 
 Turbo graph (sketch): `type-check` and `test` depend on `^build` of packages; `deploy` is manual and never in the default pipeline; `plugins:check` runs `dev-tools` for both plugin folders and is a required CI job.

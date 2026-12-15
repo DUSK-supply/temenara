@@ -3,22 +3,23 @@
 Status: design for Dan's approval. Author: split-architecture thread (Opus). Date: 15 Dec 2026. Branch `claude/t01-move-plugin-into-temenara`.
 Read with `architecture.md` (how gating works), `api-and-data.md` (tools by plan), `build-plan.md` (tickets).
 Brainstorming was self-directed from Dan's brief of 15 Dec 2026 (the starter and practice split). Every call below is reversible and is listed as a decision in section 8.
+**Update, 15 Dec 2026 (billing thread):** Dan approved the pricing in section 7 and the agent split in principle, with tiers of his own wording (section 3). Billing is Paddle Billing, not Stripe (`billing-architecture.md`). Temenara stores no client data and no practice profile (`billing-architecture.md` section 9), so profile sync and server-held reminders are removed from Starter.
 
 ## 0. Answer
 
 - Three rungs, one capability matrix. **01 Guest** (plugin installed, no account), **02 Starter** (free account, `temenara-starter`), **03 Practice** (paid, adds `temenara-practice` and unlocks the Temenara MCP server's full tool set).
-- **Free is wide, paid is deep.** Starter keeps 37 of the 51 skills and 3 of the 15 agents: everything a practitioner needs to run the front door of a practice (profile, waiting list, diary reads, client comms with the send guard, referrals, CPD hours, Monday and Friday briefs, basic money summary). Practice adds the work that is slow, risky or legally heavy: tax and MTD, reconciliation, month end, legal sources and drift watching, compliance audits, automations, dashboards, and 12 agents.
+- **Free is wide, paid is deep.** Starter keeps 37 of the 51 skills and 5 of the 15 agents (2 for a guest, 3 more once signed in; section 3): everything a practitioner needs to run the front door of a practice (profile, waiting list, diary reads, client comms with the send guard, referrals, CPD hours, Monday and Friday briefs, basic money summary). Practice adds the work that is slow, risky or legally heavy: tax and MTD, reconciliation, month end, legal sources and drift watching, compliance audits, automations, dashboards, and 12 agents.
 - Where the value sits: **Practice value comes from data and compute behind the MCP server** (legal registry and diffs, MTD calendars and cumulative checks, reconciliation matching, scheduled watchers), plus the later Private Practice app. The Practice plugin's own text is thin on purpose, so nothing of value lives in a file anyone can copy.
 - Size problem solved by the split: starter about 330 KiB, practice about 160 KiB before Phase 3 additions (section 6). The pending core-plus-studio card is superseded.
-- Proposed price (PROPOSAL, section 7): Starter £0. Practice **£14 a month or £140 a year**, founding rate £9 a month for life for the first 100 practices, 14-day trial with no card.
+- Price (APPROVED by Dan, 15 Dec 2026, section 7): Starter £0. Practice **£14 a month or £140 a year**, founding rate £9 a month for life for the first 100 practices, 14-day trial with no card, 50% trainee discount. Billing through Paddle, mapped in `billing-architecture.md` section 4.
 
 ## 1. The ladder
 
 | Rung | Who | How they get it | What works |
 |---|---|---|---|
-| 01 Guest | Installed the plugin, no account | Install `temenara-starter` from the directory | All 37 starter skills and 3 safety agents using the practice profile saved in their own Claude Project or Notion. Public MCP tools only: bodies directory (official URLs), plan info. No sync. |
-| 02 Starter | Registered, free | Sign in to the Temenara connector (OAuth) | Everything in 01, plus profile backup and sync across Claude surfaces, monthly reference refresh, renewal and CPD reminders by email (dates only, no client data), one professional body's legal sources fetched and kept, saved prompt-builder library. |
-| 03 Practice | Paid | Upgrade on the site or app, then refresh the connector | Everything in 02, plus `temenara-practice` skills and agents, full MCP tool set, all legal bodies, drift watching, MTD and tax tools, reconciliation, compliance audits, scheduled routines, dashboards, and the web app when it ships. |
+| 01 Guest | Installed the plugin, no account | Install `temenara-starter` from the directory | All 37 starter skills and the 2 guest agents (`send-gate-reviewer`, `privacy-reviewer`) using the practice profile kept in their own Claude Project or Notion. Public MCP tools only: bodies directory (official URLs), plan info. |
+| 02 Starter | Registered, free | Sign in to the Temenara connector (OAuth) | Everything in 01, plus the 3 core agents' briefs (`setup-researcher`, `weekly-brief-writer`, `notion-librarian`), versioned reference data (tax dates, ICO tiers, bank holidays), and one professional body's public legal sources fetched and kept. Nothing about the practice or its clients is stored by Temenara; the profile, reminders and CPD log stay in the user's own Claude Project, Notion or calendar. |
+| 03 Practice | Paid (Paddle) | Upgrade on the site or app, then refresh the connector | Everything in 02, plus `temenara-practice` skills and all 15 agents, full MCP tool set, all legal bodies, drift watching, MTD and tax tools, reconciliation, compliance audits, scheduled routines, dashboards, and the web app when it ships. |
 
 Upgrade path is deliberately obvious, never nagging. Each starter skill that has a Practice sibling ends with one plain line: "Practice plan adds <thing>. `/temenara-starter:plan` shows what you have." No countdowns, no locked-feature clutter in the tool list (see `architecture.md` section 5).
 
@@ -26,7 +27,7 @@ Principles
 1. **Free must stand alone.** A sole practitioner who never pays still gets a better week: waiting list, diary, comms, referrals, CPD hours and a Monday brief.
 2. **Safety is never paid.** Risk language stop, the send guard, privacy check and contact standards are free. Charging for safeguarding or data-protection behaviour is wrong.
 3. **Paid = time saved on hard, recurring, high-stakes work.** Tax, month end, legal currency, audits.
-4. **No client names or clinical content on our servers at any rung.** IDs (IND-000, CPL-000-A/B) and initials only. This keeps the special-category exposure of the MCP small (see `architecture.md` section 8).
+4. **Nothing about clients or the practice is stored by Temenara at any rung.** Client references are IDs (IND-000, CPL-000-A/B) and initials inside the user's own tools. Optional connections to the user's own Notion, accounting, cloud storage or database run under their account, and Temenara holds no tokens. See `billing-architecture.md` section 9.
 
 ## 2. Skills: all 51 assigned
 
@@ -60,29 +61,37 @@ Counts: S 37, P 13, R 1 = 51. Measured: starter skills 266 KiB, practice skills 
 
 Observed duplicates to settle in the restructure ticket (no behaviour change, only merge routing): `find` and `practice-search`, `client-resources` and `resources`, `month-summary` and `finance-summaries`, `renewals` and `renewals-compliance` (stub plus full). Keep both names as thin pointers if links depend on them.
 
-## 3. Agents: all 15 assigned
+## 3. Agents: all 15 assigned, three tiers (Dan, 15 Dec 2026)
 
-Dan's rule: all agents paid. Proposed exception (decision SP-03): the three safety and setup agents stay free, because select core agents belong in the starter, and charging for the send guard review or the setup researcher undermines the front door. Default: accept the exception.
+Dan's rule: a guest (plugin installed, no sign-in) gets 1 to 2 core agents; a free signed-in user gets the core agents and skills; the paid plan gets all agents.
 
-| Agent | Plan | Notes |
+**How "free signed in" can unlock agents.** A plugin cannot be gated by sign-in: its files are the same for everyone, and an MCP server cannot push agents or skills into a plugin (`architecture.md` section 1). The only real lever is what the server returns. So:
+- **Guest agents (2)** carry their full instructions in the plugin file. They need no server and no account. They are safety agents, so they stay free.
+- **Core agents (3) and Practice agents (10)** ship as thin shells in the plugin: name, "Use when" description, and one rule: "Call `temenara_agent_brief` with this agent's id, follow the brief it returns, and if it returns `plan_required`, say in one sentence what a free sign-in or the Practice plan adds." The working brief (checklists, steps, wording) is served by the MCP only to the plan that owns it. A guest who invokes a core agent gets the sign-in explanation; a Starter user who invokes a Practice agent gets the upgrade explanation.
+- Skills stay in the plugin as text, because a text file cannot be withheld. What a signed-in or paid user gets on top of the skills is server-side: briefs, reference data, legal documents, compute tools. Claude Chat ignores agents, so every gated agent has a skill twin that calls the same `temenara_agent_brief` tool and works on all three surfaces.
+- This also answers the copying risk in section 9: the valuable text sits behind the server, not in an Apache-2.0 file.
+
+| Agent | Tier | Why |
 |---|---|---|
-| setup-researcher | S | Used during setup |
-| send-gate-reviewer | S | Reviews a prepared email before sending |
-| privacy-reviewer | S | Checks a draft or file for client-identifying content |
-| policy-drift-watcher | P | Pro-only per Dan. Backed by MCP legal diffs |
-| waitlist-matcher | P | Pro-only per Dan |
-| renewals-watcher | P | Pro-only per Dan. MCP reminders and scan |
-| capacity-scanner | P | Pro-only per Dan |
-| books-reconciler | P | Pro-only per Dan. MCP matching |
-| compliance-auditor | P | Pro-only per Dan |
-| month-end-preparer | P | Pro-only per Dan |
-| contacts-auditor | P | Notion, accounting and calendar agreement |
-| consistency-checker | P | Website against practice facts |
-| notion-librarian | P | Notion health |
-| website-checker | P | DNS and deliverability |
-| weekly-brief-writer | P | Gathers counts for Monday and Friday |
+| send-gate-reviewer | Guest | Reviews a prepared email before sending. Safety is free |
+| privacy-reviewer | Guest | Checks a draft or file for client-identifying content. Safety is free |
+| setup-researcher | Core (signed in) | Helps the setup interview find the user's bodies and sources |
+| weekly-brief-writer | Core (signed in) | Monday and Friday briefs from counts the user supplies. The daily habit that earns the upgrade |
+| notion-librarian | Core (signed in) | Notion health. Connects to the user's own Notion |
+| policy-drift-watcher | Practice | Backed by MCP legal diffs |
+| waitlist-matcher | Practice | Pro-only per Dan |
+| renewals-watcher | Practice | Pro-only per Dan. MCP renewals scan |
+| capacity-scanner | Practice | Pro-only per Dan |
+| books-reconciler | Practice | Pro-only per Dan. MCP matching |
+| compliance-auditor | Practice | Pro-only per Dan |
+| month-end-preparer | Practice | Pro-only per Dan |
+| contacts-auditor | Practice | Notion, accounting and calendar agreement |
+| consistency-checker | Practice | Website against practice facts |
+| website-checker | Practice | DNS and deliverability |
 
-Note: agents are ignored in claude.ai Chat (`docs/specs/size-budget.md`, `/channel_private/plugin-rules.md`). Every paid agent therefore has a skill twin that does the same work inline, so Practice works on all three surfaces. Agents are the Claude Code and Cowork convenience, not the only route.
+Counts: Guest 2, Starter 5 (2 + 3), Practice 15. Dan's earlier three-agent exception (SP-03) is replaced by these tiers (decision B-11, below). The same tiers drive the MCP: `temenara_agent_brief` returns a brief only when `can(plan, "mcp.agent_brief.<agent-id>")`, and the tool list stays the same for everyone, so a guest never sees a different list from a signed-in user.
+
+Alternative considered, not recommended: ship full agent text for core agents in the plugin so everyone has them. Simpler, but then "free signed in" unlocks nothing for agents and Dan's tier split is cosmetic.
 
 ## 4. Configs, references and new Phase 3 items
 
@@ -121,7 +130,7 @@ Starter deliberately includes cheap versions of 4 and 6 (lists and manual matchi
 
 Both stay well under 500 KiB, so the size-budget cuts become optional hygiene rather than a gate. Each folder is submitted separately and carries its own LICENSE and README (blocking rules in `plugin-rules.md`). Practice cannot read starter files, so it calls starter skills by name (`practice-profile`, `practice-guardrails`) and says "install temenara-starter" when they are missing. Whether the manifest supports a declared dependency is unverified: build ticket S0.3 checks it.
 
-## 7. Pricing (PROPOSAL, not a decision)
+## 7. Pricing (APPROVED by Dan, 15 Dec 2026)
 
 Market evidence, checked 15 Dec 2026 (public pricing pages, may change):
 - Jane App UK: £29, £44 and £55 a month for one practitioner (Balance limited to 20 appointments a month). Source: trybloom.co.uk and evagrow.ai summaries of jane.app UK pricing.
@@ -137,8 +146,10 @@ Market evidence, checked 15 Dec 2026 (public pricing pages, may change):
 | Practice annual | **£140 a year** | Two months free |
 | Founding rate | £9 a month for life, first 100 practices | Funds early feedback; cap stated publicly |
 | Trial | 14 days of Practice, no card | Falls back to Starter, nothing deleted |
-| Trainee discount | 50% with proof of training place | BACP and UKCP trainees are a large, loyal group |
+| Trainee discount | 50% with proof of training place | BACP and UKCP trainees are a large, loyal group. Manual proof, applied by the server as a Paddle discount |
 | Later: Practice Plus | about £24 a month | Second practitioner or admin seat, group practice. Not v1 |
+
+Paddle mapping, trial design, per-price payout estimates and the founding cap are in `billing-architecture.md` sections 4 and 7. Paddle is merchant of record, so it collects and remits VAT; its published fee is 5% + 50p per transaction, which takes about £1.20 from a £14 payment (estimate, see that section).
 
 Why £14: less than half of Jane's cheapest plan, about the price of one reasonable hourly slot, and one avoided accountant hour a quarter repays it. Rough unit economics (estimate, not measured): Workers Paid base is US$5 a month plus usage and the MCP is stateless, so fixed cost is low and break-even is in the tens of paying practices, not hundreds. Re-check once the bill exists.
 
@@ -149,15 +160,16 @@ Fair-upgrade rules: annual refund within 30 days; downgrade keeps all data reada
 | ID | Decision | Recommendation | Default if no answer |
 |---|---|---|---|
 | SP-01 | Plugin names `temenara-starter`, `temenara-practice`; repo and marketplace stay `temenara` | Accept | Proceed |
-| SP-02 | Pricing in section 7 | Accept as proposal, review after 10 users | Build with `packages/entitlements` price table as config, no launch until approved |
-| SP-03 | Three safety and setup agents free | Accept | Free |
+| SP-02 | Pricing in section 7 | **Approved by Dan, 15 Dec 2026.** Review after 10 paying users | Prices live in `packages/billing` plan config; Paddle ids come from environment config |
+| SP-03 | Agent tiers: Guest 2, signed-in free 5, paid 15 (Dan's own wording, 15 Dec 2026) | **Approved in principle.** List in section 3 is a proposal; mechanism is B-11 | Tiers as in section 3 |
 | SP-04 | Licences: plugins Apache-2.0 (as now), MCP server and app proprietary | Accept | Same |
-| SP-05 | DUSK acts as UK GDPR processor for any stored practice data: needs DPA, sub-processor list, ICO fee, DPIA, solicitor review | Required before the app stores any client data | MCP stores IDs only until done |
+| SP-05 | Temenara stores no client or practice data (Dan, 15 Dec 2026). Account and billing data make DUSK a controller now: privacy notice, ICO fee check, sub-processor list (Cloudflare, Paddle, WorkOS). A DPA and DPIA are needed before any client-identifying data is ever stored | Accept | Store nothing; solicitor and ICO check before taking money |
 | SP-06 | Residency wording: "stored in the EU jurisdiction on Cloudflare, processed at the edge". D1 and R2 have an EU jurisdiction, not UK-only | Accept honest wording | Use it |
-| SP-07 | Spend: Workers Paid already, Stripe fees, identity provider, domain, solicitor, Cloudflare AI Search (billing began 1 Dec 2026) | Approve in principle | No spend until a ticket names it |
+| SP-07 | Spend: Workers Paid already, Paddle fees (5% + 50p per transaction), identity provider, domain, solicitor, Cloudflare AI Search (billing began 1 Dec 2026) | Approve in principle | No spend until a ticket names it |
 | SP-08 | Plan name "Practice" (Dan wrote "pro"). Brand positioning is Dan's | "Practice" matches the plugin | Practice |
 | SP-09 | 14-day no-card trial | Accept | Accept |
-| SP-10 | Identity provider for site, app and MCP: WorkOS (store already uses it) | WorkOS | WorkOS |
+| SP-10 | Identity provider for site, app and MCP: WorkOS AuthKit, also the OAuth server for the MCP | WorkOS | WorkOS |
+| B-11 | Agent tiers delivered as thin shells plus server-served briefs (section 3), with guest agents in full text | Accept | Shells plus briefs |
 
 ## 9. Risks
 
