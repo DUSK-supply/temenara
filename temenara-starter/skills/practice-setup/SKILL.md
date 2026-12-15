@@ -53,16 +53,9 @@ Modules run in the order below, skipping any the settings already answer (protoc
 2. Write it with the Write tool to the chosen location, with `setup_complete: true`. If the practitioner stops early, save what there is with `setup_complete: false` and say how to resume.
 3. Tell them: keep the file private (it is `.local`, so it stays out of git); on a shared computer, restrict it to their user account. Later sessions read it when the setup skill's first step runs.
 
-## After saving (each step optional, each with a yes)
+## After saving
 
-1. **Build the workspace** from `references/workspace-layouts.md`: the folder tree, or the Notion pages and databases, or both.
-2. **Legal sources.** Offer the legal-sources skill to list or save each body's official documents. It is resumable.
-3. **Brand and voice.** Offer to update the email templates' colours, fonts and sign-off from the brand details (email-client skill).
-4. **Renewals.** Offer to add each membership's renewal to the renewals list (renewals skill).
-5. **Routines.** Offer the catalogue in `${CLAUDE_PLUGIN_ROOT}/skills/practice-profile/references/routines.md`. None is turned on by default.
-6. **Journeys and blueprints** (step 13), if skipped.
-7. **Project recap**, if M0 recorded `working_mode: project` but the Project does not exist yet.
-8. Finish with a short summary: what was saved, what was built, what is still `[PLACEHOLDER]` or `[CONFIRM]`, and that `/temenara-starter:practice-help` lists what the plugin can do.
+Each step is optional and needs a yes. Order and detail: `references/interview-protocol.md`, "After saving". Finish with a short summary: what was saved, what was built, what is still `[PLACEHOLDER]` or `[CONFIRM]`, and that `/temenara-starter:practice-help` lists what the plugin can do.
 
 ## Edge cases
 

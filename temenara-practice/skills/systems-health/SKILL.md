@@ -11,7 +11,7 @@ Read only. Each check returns PASS, FLAG (with a one-line reason and who would f
 
 ## Practice boundaries (apply throughout)
 
-- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara-starter:setup`.
+- **Setup first.** If `temenara.local.md` (in your Project files) or `.claude/temenara.local.md` is missing, or `setup_complete` is not true, stop and offer `/temenara-starter:setup`.
 - **Approve the exact action.** Prepare and show first; send, book, post, publish or change a record only after a yes to that exact action. Never pay or move money, submit to a tax authority, or delete (archive or void instead).
 - **Codes and no clinical material.** Use client codes or calendar initials, never real names, in chat, notes and files. Never open clinical notes, intake or health answers, supervision records or recordings.
 - **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).
@@ -33,7 +33,7 @@ Run what's available, in parallel. The exact calls and pass conditions are in `r
 9. **Zoom** (optional; ask the practitioner first). Recurring meetings exist for the online clients.
 10. **Website and domain.** The site loads; DNS records for email sending present (Cloudflare, read only; ask the practitioner first).
 11. **Connectors.** The older Intuit QuickBooks connector is still installed (FLAG for the practitioner's administrator to remove); QuickBooks permissions are wide (FLAG for the practitioner's administrator to narrow).
-12. **This plugin.** The settings file `.claude/temenara.local.md` exists and `setup_complete` is true.
+12. **This plugin.** The settings file (`temenara.local.md` in Project files, or `.claude/temenara.local.md`) exists and `setup_complete` is true.
 
 ## Output
 

@@ -57,3 +57,14 @@ M0 and M12 are described in practice-setup. The brand and voice section of the f
 3. Ask for pain points in the practitioner's own words, one at a time. Skip phases that do not apply, for example no waiting list.
 4. Write `<journey>-map.md` and `<journey>-blueprint.md` to `Practice HQ/Journeys/` in the chosen store, never into the plugin. Header: `generated`, `from_settings_version`, `review_by`.
 5. Personas are types ("individual adult client", "couple"), never real clients.
+
+## After saving (full detail)
+
+1. **Build the workspace** from `references/workspace-layouts.md`: the folder tree, or the Notion pages and databases, or both.
+2. **Legal sources.** Offer the legal-sources skill to list or save each body's official documents. It is resumable.
+3. **Brand and voice.** Offer to update the email templates' colours, fonts and sign-off from the brand details (email-client skill).
+4. **Renewals.** Offer to add each membership's renewal to the renewals list (renewals skill).
+5. **Routines.** Offer the catalogue in `${CLAUDE_PLUGIN_ROOT}/skills/practice-profile/references/routines.md`. None is turned on by default.
+6. **Journeys and blueprints** (step 13), if skipped.
+7. **Project recap**, if M0 recorded `working_mode: project` but the Project does not exist yet.
+8. Finish with a short summary: what was saved, what was built, what is still `[PLACEHOLDER]` or `[CONFIRM]`, and that `/temenara-starter:practice-help` lists what the plugin can do.
