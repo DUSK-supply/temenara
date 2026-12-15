@@ -46,6 +46,9 @@ RESERVED = {"con", "prn", "aux", "nul"} | {f"com{i}" for i in range(1, 10)} | {f
 MAX_FILES = 512
 MAX_NONIMAGE = 500 * 1024
 MAX_FILE = 256 * 1024
+WARN_NONIMAGE = 460 * 1024  # size budget: warn above this
+FAIL_NONIMAGE = 480 * 1024  # size budget: fail above this (Anthropic limit is 500)
+MAX_ONE_FILE_BUDGET = 200 * 1024
 MAX_SVG = 256 * 1024
 ARCHIVE_MAGIC = (b"PK\x03\x04", b"PK\x05\x06", b"Rar!", b"7z\xbc\xaf", b"\x1f\x8b")
 
@@ -198,6 +201,8 @@ def run(root, private_terms_file=DEFAULT_TERMS):
         nonimage_total += len(data)
         if len(data) >= MAX_FILE:
             fail("SIZE-ENCODING", f"{r}: {len(data) // 1024} KiB, each file must be under 256 KiB")
+        elif len(data) > MAX_ONE_FILE_BUDGET:
+            fail("SIZE-ENCODING", f"{r}: {len(data) // 1024} KiB, size budget allows 200 KiB per file")
 
         # Encoding
         if b"\x00" in data:
@@ -214,6 +219,10 @@ def run(root, private_terms_file=DEFAULT_TERMS):
 
     if nonimage_total >= MAX_NONIMAGE:
         fail("SIZE-ENCODING", f"non-image files total {nonimage_total // 1024} KiB, limit is under 500 KiB")
+    elif nonimage_total > FAIL_NONIMAGE:
+        fail("SIZE-ENCODING", f"non-image files total {nonimage_total // 1024} KiB, budget limit is 480 KiB (hard limit 500)")
+    elif nonimage_total > WARN_NONIMAGE:
+        warn("SIZE-ENCODING", f"non-image files total {nonimage_total // 1024} KiB, budget warning above 460 KiB")
 
     # Manifest
     manifest = {}
@@ -378,6 +387,21 @@ def run(root, private_terms_file=DEFAULT_TERMS):
     return fails, warns
 
 
+def area_table(root):
+    """Return {area: bytes} of non-image files by top-level folder (root files grouped as 'root')."""
+    totals = {}
+    for p in walk(root):
+        if os.path.splitext(p)[1].lower() in ALLOWED_IMAGE or os.path.basename(p) == ".DS_Store":
+            continue
+        rel = os.path.relpath(p, root).replace(os.sep, "/")
+        area = rel.split("/")[0] if "/" in rel else "root"
+        try:
+            totals[area] = totals.get(area, 0) + os.path.getsize(p)
+        except OSError:
+            pass
+    return totals
+
+
 def main(argv=None):
     argv = sys.argv[1:] if argv is None else argv
     strict = "--strict" in argv
@@ -398,6 +422,11 @@ def main(argv=None):
             print(f"    FAIL {m}")
         for m in w:
             print(f"    WARN {m}")
+    areas = area_table(root)
+    print("\nSize by area (non-image, KiB):")
+    for area, size in sorted(areas.items(), key=lambda kv: -kv[1]):
+        print(f"    {area:<16}{size / 1024:7.1f}")
+    print(f"    {'total':<16}{sum(areas.values()) / 1024:7.1f}  (warn >460, fail >480, limit 500)")
     print(f"\n{len(fails)} failure(s), {len(warns)} warning(s)."
           " Local proxy only: Anthropic's validator on submission is the real result.")
     return 1 if fails or (strict and warns) else 0
