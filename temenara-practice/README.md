@@ -9,7 +9,7 @@ Version 1.0.0. Made by DUSK Solutions. Licence: Apache-2.0.
 ## What it adds
 
 - **13 skills.** Monthly invoicing drafts, month-end close, finance summaries, contacts audit, Self Assessment and Making Tax Digital preparation, MTD checks, year-end pack, ethics and compliance, renewals and compliance, routines and runbooks, automations, systems health, and website, domain and email checks.
-- **12 read-only agents.** Each one reads and reports; none can write, send or run commands. They cover policy drift, waiting-list matching, renewals, capacity, bank reconciliation, compliance audits, month-end preparation, contacts, consistency, Notion, website and the weekly brief.
+- **11 agents.** Policy drift, waiting-list matching, renewals, capacity, bank reconciliation, compliance audits, month-end preparation, contacts, consistency, website and design. Each is a short shell that fetches its working brief from the Temenara connector on the Practice plan. Without the plan it says so and stops. Agents read and report; none send.
 
 ## Install
 

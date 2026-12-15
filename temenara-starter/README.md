@@ -129,13 +129,13 @@ Setup writes `.claude/temenara.local.md`. The top of the file holds settings suc
 ## What's inside
 
 - **37 skills.** Hubs for the practice, the waiting list, capacity, client email, referrals, CPD, renewals, Notion, plus user commands such as `/temenara-starter:open-slots`.
-- **3 read-only agents.** `setup-researcher` reads your public website during setup, `send-gate-reviewer` checks an email before it goes, and `privacy-reviewer` checks a draft for client-identifying content.
+- **5 agents.** Two safety reviewers work fully offline from this plugin: `send-gate-reviewer` checks an email before it goes, and `privacy-reviewer` checks a draft for client-identifying content. Three more, `setup-researcher`, `weekly-brief-writer` and `notion-librarian`, are short shells that fetch their working brief from the Temenara connector once you have signed in for free. Without sign-in they tell you so and stop. All agents read and report; none send.
 - **Guardrails.** Plain instructions in the `practice-guardrails` skill: a setup check at the start of each session, a risk-language check, a confirm-before-send rule for email and broadcasts, a confirm-and-standardise rule for accounting contacts, and a check of tool results before acting.
 - **Configuration.** `config/tool-policy.json` (what is refused, asked or allowed, as guidance for Claude), `config/connector-routing.json`, `config/settings.json` (defaults), risk terms and protected paths.
 
 ## Privacy
 
-The plugin stores no client data. It holds no names, contact details, bank details or clinical content, including in its tests. Your practice details stay in your own settings file. Claude reads your website only with your yes, and only its public pages.
+Temenara stores no client or practice data, in the plugin or on its servers. It holds no names, contact details, bank details or clinical content, including in its tests, and keeps no copy of your practice profile, reminders, CPD log or invoices. You connect your own Notion, accounting system and storage, and those hold your records. Your practice details stay in your own settings file. Claude reads your website only with your yes, and only its public pages.
 
 ## Support
 
