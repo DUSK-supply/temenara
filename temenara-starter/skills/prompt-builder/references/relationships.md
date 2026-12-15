@@ -13,7 +13,7 @@ Names are skills unless marked (agent). `P` means the Temenara Practice plan (`t
 | 04 Legal & Compliance | legal-sources, legal-fetch P, policy-check, privacy-check, risk-language-stop, contact-standards, renewals, renewals-compliance P, ethics-and-compliance P, privacy-reviewer (agent), policy-drift-watcher P (agent), renewals-watcher P (agent), compliance-auditor P (agent) |
 | 05 CPD & Training | cpd-check |
 | 06 Clients & Referrals | new-client, client-lifecycle, ending-client, client-comms, email-client, client-resources, resources, referral-draft, referrals-out, practice-voice, send-gate-reviewer (agent) |
-| 07 Support & Knowledge | practice-help, find, practice-search, knowledge-base, notion-brain, prompt-builder, suggest-tools, tools-help, sops-and-runbooks P, practice-tools P, design-references P, design P, notion-librarian P (agent), design-agent P (agent) |
+| 07 Support & Knowledge | practice-help, find, practice-search, knowledge-base, notion-brain, prompt-builder, suggest-tools, sops-and-runbooks P, practice-tools P, design-references P, design P, notion-librarian P (agent), design-agent P (agent) |
 
 ## Pairs
 
