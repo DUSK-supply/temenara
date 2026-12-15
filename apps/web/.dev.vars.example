@@ -1,0 +1,12 @@
+# Copy to .dev.vars for local work. Never commit .dev.vars. Never write real values in this example.
+# Production and preview secrets are set with: wrangler secret put <NAME> --env <preview|production>
+
+# Paddle Billing (Subscription: write, Transaction: read/write, Customer: read)
+PADDLE_API_KEY=YOUR_PADDLE_API_KEY
+PADDLE_NOTIFICATION_WEBHOOK_SECRET=YOUR_PADDLE_WEBHOOK_SECRET
+
+# WorkOS AuthKit
+WORKOS_API_KEY=YOUR_WORKOS_API_KEY
+WORKOS_CLIENT_ID=YOUR_WORKOS_CLIENT_ID
+# At least 32 characters, random
+WORKOS_COOKIE_PASSWORD=YOUR_32_PLUS_CHARACTER_RANDOM_PASSWORD

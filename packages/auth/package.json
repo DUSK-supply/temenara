@@ -1,0 +1,19 @@
+{
+  "name": "@temenara/auth",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "WorkOS session helpers and access-token verification. Scaffold: empty, filled by M2b.",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "lint": "biome lint src",
+    "test": "vitest run --passWithNoTests"
+  },
+  "devDependencies": {
+    "@temenara/config": "workspace:*",
+    "@types/node": "^26.6.0",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.0"
+  }
+}

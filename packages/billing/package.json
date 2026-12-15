@@ -1,0 +1,26 @@
+{
+  "name": "@temenara/billing",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Plans, entitlements, Paddle client and webhook logic. Scaffold: empty modules, filled by M2c, M3a and M4a.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./plans": "./src/plans.ts",
+    "./entitlements": "./src/entitlements.ts",
+    "./config": "./src/config.ts",
+    "./paddle": "./src/paddle/index.ts",
+    "./webhook": "./src/webhook/index.ts"
+  },
+  "scripts": {
+    "type-check": "tsc --noEmit",
+    "lint": "biome lint src test",
+    "test": "vitest run"
+  },
+  "devDependencies": {
+    "@temenara/config": "workspace:*",
+    "@types/node": "^26.6.0",
+    "typescript": "^5.6.0",
+    "vitest": "^4.1.0"
+  }
+}

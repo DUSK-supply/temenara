@@ -3,5 +3,8 @@
   "private": true,
   "version": "0.0.0",
   "description": "Shared TypeScript presets for the Temenara workspace.",
-  "files": ["tsconfig"]
+  "files": [
+    "tsconfig",
+    "tailwind"
+  ]
 }
