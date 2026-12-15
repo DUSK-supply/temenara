@@ -1,6 +1,6 @@
 ---
 name: ending-client
-description: Walk through ending work with a client, step by step with approval
+description: "Use when working with a client is ending and the practitioner wants a step-by-step walk-through with approval at each step: final session, closing records, invoices, calendar and Notion. Does not decide clinical matters or retention periods; hand over to client-lifecycle or ethics-and-compliance."
 argument-hint: "<client code, final session date>"
 ---
 

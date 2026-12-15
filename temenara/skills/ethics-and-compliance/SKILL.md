@@ -1,6 +1,6 @@
 ---
 name: ethics-and-compliance
-description: This skill should be used for the practice's professional ethics and compliance obligations - the ethical framework of each professional body in the settings (for example BACP, UKCP, COSRT, ACA, APA), ICO registration and data protection fee, UK GDPR for special category data, processor agreements (DPAs), record keeping and retention, data-rights requests, breaches, complaints, contracts with suppliers, policy reviews and regulatory change. Trigger phrases include "am I compliant", "BACP framework", "COSRT", "ICO", "GDPR", "DPA", "data processing agreement", "retention", "privacy notice", "complaint", "review this contract", "policy review" and "what's changed in the rules".
+description: "Use when handling the practice's professional ethics and compliance obligations: each professional body's ethical framework, ICO registration and fee, UK GDPR for special category data, data processing agreements, record keeping and retention, data-rights requests, breaches, complaints, supplier contracts and policy reviews. Triggers: 'am I compliant', 'GDPR', 'DPA', 'retention', 'complaint', 'review this contract'. Supports practitioner judgement and gives no legal advice; link to official sources."
 argument-hint: "<the obligation, policy, contract or question>"
 ---
 

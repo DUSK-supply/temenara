@@ -1,6 +1,6 @@
 ---
 name: plugin-upkeep
-description: This skill should be used when Temenara itself needs changing - adding or editing a skill, agent, hook, setting or connector route, folding in another installed skill, testing, versioning and packaging a new release. Trigger phrases include "update the plugin", "add a skill to the plugin", "change the guard", "new version of the plugin", "fold this skill in" and "the plugin is out of date".
+description: "Use when Temenara itself needs changing: adding or editing a skill, agent, setting or connector route, folding in another installed skill, testing, versioning and packaging a release. Triggers: 'update the plugin', 'add a skill to the plugin', 'new version of the plugin'. Does not publish or submit the plugin."
 argument-hint: "<the change to make to the plugin>"
 ---
 

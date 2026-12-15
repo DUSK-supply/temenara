@@ -1,6 +1,6 @@
 ---
 name: systems-check
-description: Read-only health check of routines, connectors and key settings
+description: "Use when the practitioner wants a quick read-only health check of routines, connectors and key settings, optionally for one area. Reports PASS or FLAG and changes nothing. Hand over to systems-health for fuller checks."
 argument-hint: "[area, optional: routines, notion, quickbooks, resend, stripe, website]"
 ---
 

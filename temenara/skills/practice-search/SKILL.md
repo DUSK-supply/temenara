@@ -1,6 +1,6 @@
 ---
 name: practice-search
-description: This skill should be used when the user wants to find something across the practitioner's practice systems without saying where it is - "find", "where did we put", "search everything for", "what did we decide about", "have we got a note on", "look up" - across Notion, the project files, Google Calendar, QuickBooks, Resend and Claude Docs. It adapts enterprise search with the practice's privacy filters.
+description: "Use when the practitioner wants to find something across their practice systems without saying where it is: 'find', 'where did we put', 'what did we decide about', 'look up'. Searches Notion, project files, calendar, accounting, email and docs with the practice's privacy filters. Read-only."
 ---
 
 # Practice search

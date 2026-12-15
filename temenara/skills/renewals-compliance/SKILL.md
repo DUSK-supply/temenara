@@ -1,6 +1,6 @@
 ---
 name: renewals-compliance
-description: This skill should be used for professional renewals and compliance in the practitioner's practice - professional memberships, registrations and accreditations, the ICO data protection fee, indemnity insurance, supervision and CPD hours, policy reviews, the clinical will, subject access and other data-rights requests, data breaches and complaints. Trigger phrases include "what's due", "renewals", "is my insurance up to date", "CPD hours", "supervision hours", "policy review", "subject access request", "data breach", "ICO" and "complaint".
+description: "Use when handling professional renewals and compliance: memberships, registrations, accreditations, the ICO fee, indemnity insurance, supervision and CPD hours, policy reviews, subject access and other data-rights requests, breaches and complaints. Triggers: 'what's due', 'is my insurance up to date', 'subject access request', 'data breach'. Supports practitioner judgement and gives no legal advice."
 ---
 
 # Renewals and compliance

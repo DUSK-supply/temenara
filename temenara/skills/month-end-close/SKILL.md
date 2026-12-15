@@ -1,6 +1,6 @@
 ---
 name: month-end-close
-description: This skill should be used to close a month in the practice's books - the month-end checklist, matching client payments to invoices, reconciling the bank, Stripe and GoCardless payouts against QuickBooks, checking open invoices, preparing the Notion Monthly figures rows and handing over to the month summary and MTD. Trigger phrases include "close the month", "month end", "reconcile", "bank reconciliation", "payouts", "unmatched transactions", "is the bank up to date" and "daily bank check".
+description: "Use when closing a month in the books: the month-end checklist, matching client payments to invoices, reconciling bank, Stripe and GoCardless payouts against the accounting system, checking open invoices, and preparing Notion Monthly figures. Triggers: 'close the month', 'reconcile', 'unmatched transactions'. Hands over to finance-summaries and tax-mtd-self-assessment. Does not post journals without approval."
 argument-hint: "[month, e.g. 'November'; default last month]"
 ---
 

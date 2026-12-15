@@ -1,6 +1,6 @@
 ---
 name: find
-description: Search across the practice systems with privacy filters
+description: "Use when the practitioner wants to search across the practice systems with privacy filters: 'find', 'where did I put'. Read-only. Hand over to practice-search for the full routing."
 argument-hint: "<what to find>"
 ---
 

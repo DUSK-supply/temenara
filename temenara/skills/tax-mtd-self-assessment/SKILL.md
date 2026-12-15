@@ -1,6 +1,6 @@
 ---
 name: tax-mtd-self-assessment
-description: This skill should be used for the practitioner's tax admin - for a UK practice, Making Tax Digital for Income Tax quarterly updates and Self Assessment (deadlines, what is due next, preparing figures from the accounting system, which product sent a quarter, payments on account, the final declaration); for any other country, it shows a FLAG and points to the official source. Trigger phrases include "MTD", "quarterly update", "Self Assessment", "tax return", "SA103", "payment on account", "final declaration", "what does HMRC need", "estimated tax", "my taxes" and "tax deadline".
+description: "Use when the practitioner needs tax admin: for a UK practice, Making Tax Digital for Income Tax quarterly updates and Self Assessment (deadlines, what is due next, preparing figures, payments on account, final declaration); for any other country it shows a FLAG and points to the official source. Triggers: 'MTD', 'Self Assessment', 'tax deadline'. Prepares figures only and gives no tax advice."
 ---
 
 # Tax: Making Tax Digital and Self Assessment (UK), FLAG elsewhere

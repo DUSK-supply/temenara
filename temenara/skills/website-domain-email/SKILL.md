@@ -1,6 +1,6 @@
 ---
 name: website-domain-email
-description: This skill should be used for read-only checks and advice on the practice's website, domain, DNS, email routing and email deliverability (SPF, DKIM, DMARC, bounces, spam), and for accessibility and copy reviews of the website, forms and email templates. Trigger phrases include "is the website up", "DNS", "Cloudflare", "emails going to spam", "bounced", "DMARC", "check the domain", "accessibility", "is the site accessible" and "website copy".
+description: "Use when making read-only checks and advice on the practice's website, domain, DNS, email routing and deliverability (SPF, DKIM, DMARC, bounces, spam), and accessibility and copy reviews of the website, forms and templates. Triggers: 'is the website up', 'emails going to spam', 'check the domain'. Changes nothing."
 argument-hint: "<what to check: website, domain, email, accessibility or copy>"
 ---
 

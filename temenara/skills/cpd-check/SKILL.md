@@ -1,6 +1,6 @@
 ---
 name: cpd-check
-description: Total CPD and supervision hours and compare with each professional body's requirements
+description: "Use when totalling CPD and supervision hours and comparing them with each professional body's requirements: 'CPD hours', 'am I up to date on supervision'. Reads the practice records only. Does not state a body's rules without a source; link to the official page."
 argument-hint: "[CPD year, e.g. 2026/27; default the current one]"
 ---
 

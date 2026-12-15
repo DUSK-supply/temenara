@@ -1,6 +1,6 @@
 ---
 name: client-resources
-description: This skill should be used when the practitioner wants to find, preview or share one of their printable therapy worksheets ("wheels") from the Client Resources catalogue, or add worksheet links to a client email. Trigger phrases include "worksheet", "wheel", "resource for a client", "handout", "send a resource", "bundle of resources", "grief wheel", "body sensation". It uses the Client Resources connector (search_resources, get_resource, create_bundle) and hands the wording to the client-comms skill.
+description: "Use when the practitioner wants to find, preview or share a printable therapy worksheet ('wheel') from the Client Resources catalogue, or add worksheet links to a client email: 'worksheet', 'handout', 'send a resource', 'grief wheel'. Uses the Client Resources connector and hands the wording to client-comms. Does not choose resources on clinical grounds."
 ---
 
 # Client resources

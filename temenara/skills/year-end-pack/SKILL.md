@@ -1,6 +1,6 @@
 ---
 name: year-end-pack
-description: Build the year-end pack for a tax year from QuickBooks, per trade
+description: "Use when building the year-end pack for a tax year from the accounting system, per trade: 'year-end pack'. Prepares figures only and gives no tax advice; hand over to tax-mtd-self-assessment."
 argument-hint: "[tax year, e.g. 2025/26]"
 ---
 

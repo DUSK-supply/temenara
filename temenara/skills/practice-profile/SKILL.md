@@ -1,6 +1,6 @@
 ---
 name: practice-profile
-description: "This skill should be used whenever a task needs the facts of the practitioner's own practice - fees and fee codes, rooms, hours and the weekly pattern, breaks, client codes and calendar labels, which system holds what, the Notion teamspace and databases, the scheduled routines, the ethical framework, or decisions already made on books, email, privacy and filing. Use it before answering from memory: the settings file holds these facts. Trigger phrases include \"what do I charge\", \"what fees and hours have I got recorded\", \"what have you got on file for my practice\", \"which room\", \"what's the code for\", \"where is X kept\", \"which Notion database\", \"what runs automatically\", \"is it decided that\" and \"remind me how we do X\"."
+description: "Use whenever a task needs the facts of the practitioner's own practice: fees and fee codes, rooms, hours, breaks, client codes and calendar labels, which system holds what, Notion databases, scheduled routines, the ethical framework, or earlier decisions on books, email, privacy and filing. Read it before answering from memory. Triggers: 'what do I charge', 'which room', 'where is X kept'. Does not change settings; hand over to practice-setup."
 ---
 
 # Practice profile

@@ -1,6 +1,6 @@
 ---
 name: finance-summaries
-description: This skill should be used for money summaries in the practitioner's practice - the month-end summary, profit so far this tax year, income and expenses by account, open and overdue invoices in total, adding a month to the Notion Monthly figures table, the year-end pack, or deciding whether a cost belongs to the practice, a second trade or drawings. Trigger phrases include "how did November go", "month summary", "profit so far", "monthly figures", "year-end pack", "is this an expense", "drawings" and "who owes me".
+description: "Use when the practitioner needs money summaries: the month-end summary, profit so far this tax year, income and expenses by account, open and overdue invoices, adding a month to the Notion Monthly figures, or deciding whether a cost belongs to the practice, a second trade or drawings. Triggers: 'how did November go', 'profit so far', 'who owes me'. Reads the books only and gives no tax advice."
 ---
 
 # Finance summaries

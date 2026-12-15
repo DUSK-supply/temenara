@@ -1,6 +1,6 @@
 ---
 name: sops-and-runbooks
-description: This skill should be used to write, update, review or improve a standard operating procedure (SOP), runbook, checklist, process map or risk register for the practice's admin, and to keep the Practice handbook in Notion complete. Trigger phrases include "write an SOP", "make a runbook", "document how I do", "checklist for", "this process is slow", "improve the process", "what could go wrong", "risk register" and "practice handbook".
+description: "Use when writing, updating, reviewing or improving a standard operating procedure, runbook, checklist, process map or risk register for practice admin, and when keeping the Practice handbook in Notion complete. Triggers: 'write an SOP', 'make a runbook', 'checklist for', 'improve the process', 'risk register'. Does not run the process itself."
 argument-hint: "<the process to document or improve>"
 ---
 

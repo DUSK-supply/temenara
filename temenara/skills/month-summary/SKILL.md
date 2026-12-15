@@ -1,6 +1,6 @@
 ---
 name: month-summary
-description: Month-end money summary from QuickBooks (cash basis), by trade
+description: "Use when the practitioner wants the month-end money summary from the accounting system (cash basis), by trade: 'month summary', 'how did last month go'. Read-only. Hand over to finance-summaries for wider questions."
 argument-hint: "[month, e.g. 'November 2026'; default last month]"
 ---
 

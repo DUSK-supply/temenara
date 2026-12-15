@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Set up or update Temenara for your practice (about 15 minutes)
+description: "Use when the practitioner wants to set up or update Temenara for their practice (about 15 minutes), or change one part such as fees or accounting. Starts the practice-setup interview. Does not change connectors or send anything."
 argument-hint: "[optional: the part to change, e.g. 'fees' or 'accounting']"
 ---
 

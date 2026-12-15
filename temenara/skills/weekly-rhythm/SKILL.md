@@ -1,6 +1,6 @@
 ---
 name: weekly-rhythm
-description: This skill should be used to prepare the practitioner's Monday admin-day brief, their Friday wrap-up, or any weekly summary of the practice (sessions, enquiries and waiting list, money, renewals and routine checks) using counts and aggregates only. Trigger phrases include "Monday brief", "admin day", "week ahead", "what's on this week", "Friday wrap-up", "end of week", "how did the week go" and "weekly summary".
+description: "Use when preparing the Monday admin-day brief, the Friday wrap-up, or any weekly summary of sessions, enquiries, money, renewals and routine checks, using counts and aggregates only. Triggers: 'Monday brief', 'week ahead', 'how did the week go'. No client names."
 ---
 
 # Weekly rhythm

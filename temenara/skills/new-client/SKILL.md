@@ -1,6 +1,6 @@
 ---
 name: new-client
-description: Walk through setting up a new client or couple, step by step with approval
+description: "Use when setting up a new client or couple, with a step-by-step walk-through and approval at each step. Hand over to client-lifecycle for the full set-up checklist. Does not create contacts without confirming."
 argument-hint: "<code or enquiry reference, e.g. 'CPL-019' or 'enquiry received 3 Dec'>"
 ---
 

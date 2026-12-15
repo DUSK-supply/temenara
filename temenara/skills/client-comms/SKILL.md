@@ -1,6 +1,6 @@
 ---
 name: client-comms
-description: This skill should be used whenever a message to a client, enquirer or the client list is needed in the practitioner's practice and the route is not yet clear, and as the final check before any client email is sent. Trigger phrases include "email a client", "send this to", "let them know", "reply to the enquiry", "the session has moved", "send the Zoom link", "practice update", "holiday notice", "chase a payment" and "is this ready to send".
+description: "Use when a message to a client, enquirer or the client list is needed and the route is not yet clear, and as the final check before any client email is sent: 'email a client', 'let them know', 'reply to the enquiry', 'the session has moved', 'chase a payment', 'is this ready to send'. Routes to email-client or practice-voice. Does not send anything without the practitioner's yes."
 ---
 
 # Client communications

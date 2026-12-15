@@ -1,6 +1,6 @@
 ---
 name: privacy-check
-description: Check a file, folder, draft or practice habit (calendar titles, file names, notes, email subjects) for names, contact details, clinical content or risk wording, and say whether it keeps clients unidentifiable - "is this ok privacy-wise", "privacy check", before sharing anything
+description: "Use when checking a file, folder, draft or practice habit (calendar titles, file names, notes, email subjects) for names, contact details, clinical content or risk wording, and saying whether clients stay unidentifiable: 'privacy check', 'is this ok privacy-wise', before sharing anything. Does not give legal advice; hand over to ethics-and-compliance."
 argument-hint: "<file path, folder, or 'this draft'>"
 ---
 

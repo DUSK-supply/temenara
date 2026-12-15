@@ -1,6 +1,6 @@
 ---
 name: notion-brain
-description: This skill should be used whenever the practitioner's the Notion teamspace (named in the settings) is read or changed as the practice's master record - creating or updating pages, database rows and tasks, planning a project, logging a change, versioning a document or policy, mirroring the schedule, querying a database, or finding a page. Trigger phrases include "add to Notion", "make a task", "log this", "change log", "new version", "where is the page for", "plan this in Notion", "set up a tracker" and "update the handbook".
+description: "Use when the practice's Notion teamspace is read or changed as the master record: creating or updating pages, rows and tasks, planning a project, logging a change, versioning a policy, mirroring the schedule, or finding a page. Triggers: 'add to Notion', 'make a task', 'change log', 'update the handbook'. Confirms before writing."
 argument-hint: "<what to find, add, plan or log in Notion>"
 ---
 

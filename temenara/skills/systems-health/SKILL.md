@@ -1,6 +1,6 @@
 ---
 name: systems-health
-description: This skill should be used to check that the practitioner's practice systems and routines are working - "systems check", "is everything running", "did the reminders go out", "health check", "are the routines OK", "is Resend working", "check the connectors", "why didn't the sync run". It runs read-only PASS or FLAG checks and changes nothing.
+description: "Use when checking that the practice's systems and routines are working: 'systems check', 'is everything running', 'did the reminders go out', 'check the connectors', 'why didn't the sync run'. Runs read-only PASS or FLAG checks and changes nothing."
 ---
 
 # Systems health

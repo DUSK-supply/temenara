@@ -1,6 +1,6 @@
 ---
 name: practice-help
-description: Show what Temenara can do and which skill or command fits
+description: "Use when the practitioner asks what Temenara can do or which skill or command fits: 'help', 'what can you do'. Shows the options only. Hand over to practice-hub to route a real task."
 argument-hint: "[topic, optional: e.g. waiting list, money, renewals]"
 ---
 

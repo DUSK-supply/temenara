@@ -1,6 +1,6 @@
 ---
 name: waitlist-review
-description: Review the waiting list - who has waited 4+ weeks and what's due next
+description: "Use when reviewing the waiting list: who has waited 4+ weeks and what is due next, optionally by focus such as couples or online. Read-only. Hand over to waiting-list to act on the results."
 argument-hint: "[optional focus: e.g. couples, online, consultations]"
 ---
 

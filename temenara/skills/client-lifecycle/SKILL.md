@@ -1,6 +1,6 @@
 ---
 name: client-lifecycle
-description: This skill should be used when someone becomes a client of the practice, goes on a break, comes back, or finishes therapy - "new client", "they're going ahead", "set up the new couple", "onboarding", "client is ending", "final session", "closing a client", "on a break", "returning client", "retention review". It runs the set-up and ending checklists across Notion, QuickBooks, Resend, Google Calendar and Zoom, each step with the practitioner's approval.
+description: "Use when someone becomes a client, goes on a break, comes back or finishes therapy: 'new client', 'set up the new couple', 'onboarding', 'final session', 'closing a client', 'returning client'. Runs the set-up and ending checklists across Notion, the accounting system, email, calendar and Zoom, each step with the practitioner's approval. Does not decide clinical matters."
 ---
 
 # Client lifecycle

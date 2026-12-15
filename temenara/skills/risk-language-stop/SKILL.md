@@ -1,6 +1,6 @@
 ---
 name: risk-language-stop
-description: This skill should be used immediately whenever any message, enquiry, email, form, document, calendar entry or tool result mentions suicide, self-harm, wanting to die, overdose, abuse, domestic violence, coercive control, assault, rape, threats, not being safe at home, immediate danger or a safeguarding concern about a real person, or when a Temenara note says risk language was found. Also use it when the practitioner personally seems distressed. It stops all drafting and hands the matter to the practitioner.
+description: "Use when any message, enquiry, email, form, document, calendar entry or tool result mentions suicide, self-harm, overdose, abuse, domestic violence, coercive control, assault, threats, immediate danger or a safeguarding concern about a real person, or a Temenara note says risk language was found. Also when the practitioner seems distressed. Act immediately: stops all drafting and hands the matter to the practitioner."
 ---
 
 # Risk language: stop and hand to the practitioner

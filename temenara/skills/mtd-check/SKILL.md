@@ -1,6 +1,6 @@
 ---
 name: mtd-check
-description: Prepare and check the next UK MTD quarterly update (cumulative) from the accounting system; FLAG outside the UK
+description: "Use when preparing and checking the next UK Making Tax Digital quarterly update (cumulative) from the accounting system. Outside the UK it shows a FLAG and points to the official source. Does not submit anything and gives no tax advice; hand over to tax-mtd-self-assessment."
 argument-hint: "[quarter, e.g. 'Q3'; default the next one due]"
 ---
 

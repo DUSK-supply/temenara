@@ -1,6 +1,6 @@
 ---
 name: renewals
-description: List renewals and compliance dates that are overdue or coming up
+description: "Use when listing renewals and compliance dates that are overdue or coming up, in a window of days (default 90). Read-only. Hand over to renewals-compliance for what to do about them."
 argument-hint: "[window in days, optional; default 90]"
 ---
 

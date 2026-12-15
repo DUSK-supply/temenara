@@ -1,6 +1,6 @@
 ---
 name: policy-check
-description: Check the Policy register for reviews due, gaps and inconsistencies
+description: "Use when checking the Policy register for reviews due, gaps and inconsistencies. Read-only. Hand over to ethics-and-compliance for wording or obligations."
 argument-hint: "[policy name or category, optional]"
 ---
 

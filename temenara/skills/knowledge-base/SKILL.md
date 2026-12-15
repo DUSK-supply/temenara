@@ -1,6 +1,6 @@
 ---
 name: knowledge-base
-description: This skill should be used to find, compare and keep consistent the practice's policies, templates, FAQ answers, handbook, fee information and client resources - "where's my cancellation policy", "what do we tell clients about X", "does the website match", "check the templates agree", "write an FAQ answer", "handbook", "is this still current" or "find the resource about".
+description: "Use when finding, comparing or keeping consistent the practice's policies, templates, FAQ answers, handbook, fee information and client resources: 'where's my cancellation policy', 'what do we tell clients about X', 'does the website match', 'is this still current'. Does not write legal wording; hand over to ethics-and-compliance."
 ---
 
 # Knowledge base

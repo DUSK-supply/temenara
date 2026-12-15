@@ -1,6 +1,6 @@
 ---
 name: practice-guardrails
-description: This skill should be used before any step that leaves the conversation or changes a record for the practice (sending an email, booking or moving a calendar or Zoom session, drafting or sending an invoice, changing a Notion status, publishing a form) and in every scheduled or unattended run. Also use it at the start of a session, when a connector or the app refuses or asks for confirmation, or when the user asks "what needs my approval", "why was this blocked", "what can Claude do here" or "standing approvals".
+description: "Use when about to take any step that leaves the conversation or changes a record (sending an email, booking a session, drafting an invoice, changing a Notion status, publishing a form), at the start of a session, in every scheduled or unattended run, or when asked 'what needs my approval', 'why was this blocked' or 'standing approvals'. Holds the confirm-before-acting rules. Instruction-based, not technical enforcement."
 ---
 
 # Practice guardrails

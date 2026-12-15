@@ -1,6 +1,6 @@
 ---
 name: consultation-options
-description: Suggest 2-3 initial consultation times from the session calendar
+description: "Use when the practitioner wants 2-3 initial consultation times suggested from the session calendar for an enquirer. Reads the calendar only. Does not book, offer or email anything; hand over to waiting-list or client-comms."
 argument-hint: "[individual|couple] [in person|online] [window, e.g. 'next 2 weeks']"
 ---
 # Consultation options

@@ -1,6 +1,6 @@
 ---
 name: referral-draft
-description: Draft referral or signposting wording with placeholders, and suggest practitioners
+description: "Use when drafting referral or signposting wording with placeholders and suggesting practitioners for a practical need. Drafts only. Hand over to referrals-out for the network list and to practice-voice for tone."
 argument-hint: "<practical need, e.g. 'couple, online, evenings, reduced fee'>"
 ---
 

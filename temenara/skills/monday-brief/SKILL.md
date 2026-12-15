@@ -1,6 +1,6 @@
 ---
 name: monday-brief
-description: Monday admin-day brief - counts for the week ahead
+description: "Use when the practitioner wants the Monday admin-day brief: counts for the week ahead. Counts and aggregates only. Hand over to weekly-rhythm for other weekly summaries."
 argument-hint: "[week start date, optional; default this week]"
 ---
 

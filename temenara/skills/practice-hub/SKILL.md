@@ -1,6 +1,6 @@
 ---
 name: practice-hub
-description: This skill should be used first for any professional-practice task in the practice when it is not obvious which tool fits - admin, books, tax, email, Notion, compliance, policies, SOPs, runbooks, automations, website, research or planning. It routes the request to the right Temenara skill, agent or command, and to the installed companion skills and connectors that skill calls on. Trigger phrases include "where do I start", "which tool", "help me with the practice", "can Claude do", "what's the best way to", "set this up" and "run the practice".
+description: "Use when starting any practice task when it is not obvious which tool fits: admin, books, tax, email, Notion, compliance, policies, SOPs, automations, website or planning. Triggers: 'where do I start', 'which tool', 'help me with the practice'. Routes to the right Temenara skill, agent or command. Does not do the task itself."
 argument-hint: "<what you want to get done, in your own words>"
 ---
 

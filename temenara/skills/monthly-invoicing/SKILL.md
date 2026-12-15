@@ -1,6 +1,6 @@
 ---
 name: monthly-invoicing
-description: "This skill should be used to draft the practice's client invoices for a period (usually the month just ended) in the accounting system from the session calendar, ready for the practitioner's review - \"monthly invoicing\", month-end billing, \"draft the invoices\", or a scheduled invoice-drafting run. It never sends."
+description: "Use when drafting the practice's client invoices for a period, usually the month just ended, from the session calendar, ready for review: 'monthly invoicing', 'draft the invoices', or a scheduled drafting run. Drafts only and never sends."
 argument-hint: "[period, e.g. 'last month' or 'November'; default the month just ended]"
 ---
 

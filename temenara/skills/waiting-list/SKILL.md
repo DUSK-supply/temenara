@@ -1,6 +1,6 @@
 ---
 name: waiting-list
-description: This skill should be used for enquiries, the waiting list and initial consultations in the practitioner's practice - adding or updating an enquiry, reviewing who has waited too long, matching an open slot, offering a slot or a consultation, moving someone through the consultation stage, or closing an enquiry. Trigger phrases include "new enquiry", "add to the waiting list", "who's been waiting", "waiting list review", "match this slot", "offer a consultation", "consultation pending", "referred on", "withdrawn" and "New Enquiries & Waitlist".
+description: "Use when handling enquiries, the waiting list and initial consultations: adding or updating an enquiry, reviewing who has waited too long, matching an open slot, offering a consultation, moving someone through the consultation stage, or closing an enquiry. Triggers: 'new enquiry', 'who's been waiting', 'offer a consultation'. Does not contact anyone without the practitioner's approval."
 ---
 
 # Waiting list and consultations

@@ -1,6 +1,6 @@
 ---
 name: practice-voice
-description: This skill should be used whenever words will be read by a client, enquirer, colleague or the public on the practitioner's behalf - emails, waiting-list and consultation messages, referral notes, FAQ answers, website or handbook text, practice notices - and when the user asks to "make this warmer", "check the tone", "is this too salesy", "soften this", "write it in my voice" or for "ethics-friendly wording".
+description: "Use when words will be read by a client, enquirer, colleague or the public on the practitioner's behalf: emails, waiting-list and consultation messages, referral notes, FAQ answers, website text, notices. Also 'make this warmer', 'check the tone', 'write it in my voice'. Does not send, and gives no clinical or legal wording."
 ---
 
 # Practice voice

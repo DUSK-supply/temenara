@@ -1,6 +1,6 @@
 ---
 name: match-slot
-description: Match an open slot to the best-fitting people on the waiting list
+description: "Use when an open slot needs matching to the best-fitting people on the waiting list. Reads the list and calendar. Does not offer the slot or contact anyone; hand over to waiting-list."
 argument-hint: "<slot, e.g. 'Wed 10:00 room A weekly' or an Available sessions row>"
 ---
 

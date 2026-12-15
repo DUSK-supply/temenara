@@ -1,6 +1,6 @@
 ---
 name: contact-standards
-description: This skill should be used whenever a QuickBooks customer or supplier contact, a Notion Clients row's payment details or a client calendar label is created, changed, checked or cleaned up in the practitioner's practice. Trigger phrases include "customer contact", "QuickBooks customers", "clean up contacts", "supplier", "payment terms", "payment method", "client ID", "calendar label", "audit contacts", "contacts match Notion", "deactivate a customer", "owner funds", "personal card". It applies the one contact taxonomy so Notion, QuickBooks and the calendar always agree.
+description: "Use when an accounting customer or supplier contact, a Notion Clients row's payment details or a client calendar label is created, changed, checked or cleaned up: 'customer contact', 'clean up contacts', 'payment terms', 'client ID', 'calendar label', 'deactivate a customer'. Applies one contact taxonomy so Notion, the accounting system and the calendar agree. Confirms before creating or updating a contact."
 ---
 
 # Contact standards

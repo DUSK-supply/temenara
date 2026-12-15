@@ -1,6 +1,6 @@
 ---
 name: email-client
-description: Interview the practitioner and prepare, test and (on their "send") send a branded client email through the practice's email templates (Resend by default) - session reminders, online session links, changes, cancellations, resources and worksheets, consultation confirmations, enquiry and waiting-list emails, payment reminders, one-off notes, practice updates, holiday closures and announcements. Use whenever the practitioner wants to email, message, remind, update or send something to a client, enquirer or all clients, even without naming a template.
+description: "Use when the practitioner wants to email, message, remind, update or send something to a client, enquirer or all clients, even without naming a template: session reminders, online session links, changes, cancellations, worksheets, consultation confirmations, waiting-list emails, payment reminders, holiday closures. Interviews, prepares and tests a branded email, and sends only on the practitioner's 'send'. Hand over wording questions to practice-voice."
 argument-hint: "<what the email is for, e.g. 'session moved for J&Z to Thursday 7pm'>"
 ---
 

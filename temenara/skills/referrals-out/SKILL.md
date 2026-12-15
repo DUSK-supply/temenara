@@ -1,6 +1,6 @@
 ---
 name: referrals-out
-description: This skill should be used when the practitioner needs to refer someone on or keep their network of trusted practitioners - "who could I refer to", "refer them on", "referral list", "add a practitioner", "draft a referral note", "signpost", "I can't take them, who else could help" - or when an enquiry is about to be marked Referred on.
+description: "Use when the practitioner needs to refer someone on or keep their network of trusted practitioners: 'who could I refer to', 'refer them on', 'add a practitioner', 'signpost', or when an enquiry is about to be marked Referred on. Does not send referrals without the practitioner's approval."
 ---
 
 # Referrals out

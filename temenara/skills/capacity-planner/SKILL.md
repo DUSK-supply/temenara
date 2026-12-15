@@ -1,6 +1,6 @@
 ---
 name: capacity-planner
-description: This skill should be used when the user asks about free time, open slots or capacity in the practitioner's practice diary - "what slots are free", "do I have space for a couple", "open slots next month", "how full am I", "find consultation times", "when could I see someone online", "is there a fortnightly gap" - or when the waiting-list skill needs a slot to offer. It reads the session calendar named in the settings and never changes it without approval.
+description: "Use when asked about free time, open slots or capacity in the practice diary: 'what slots are free', 'do I have space for a couple', 'how full am I', 'find consultation times', or when the waiting-list skill needs a slot to offer. Reads the session calendar named in the settings. Does not change the calendar without approval."
 ---
 
 # Capacity planner

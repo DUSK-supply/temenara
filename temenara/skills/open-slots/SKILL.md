@@ -1,6 +1,6 @@
 ---
 name: open-slots
-description: Show open slots by day, time and room type from the session calendar
+description: "Use when the practitioner wants open slots by day, time and room type from the session calendar. Read-only. Hand over to capacity-planner for capacity questions."
 argument-hint: "[window, e.g. 'next 4 weeks' or 'January']"
 ---
 

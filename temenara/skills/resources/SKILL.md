@@ -1,6 +1,6 @@
 ---
 name: resources
-description: Find or share a printable worksheet from the Client Resources catalogue
+description: "Use when finding or sharing a printable worksheet from the Client Resources catalogue by topic. Hand over to client-resources for the full workflow and to client-comms for wording."
 argument-hint: "<topic, e.g. grief or body sensation>"
 ---
 

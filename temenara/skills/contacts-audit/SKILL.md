@@ -1,6 +1,6 @@
 ---
 name: contacts-audit
-description: Check that Notion Clients, QuickBooks contacts and the calendar agree, read-only
+description: "Use when checking that Notion Clients, accounting contacts and the calendar agree: 'audit contacts', 'do the contacts match'. Read-only. Does not fix anything; hand over to contact-standards for changes."
 argument-hint: "[customers | suppliers | a client code, optional]"
 ---
 

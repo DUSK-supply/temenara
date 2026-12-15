@@ -1,6 +1,6 @@
 ---
 name: friday-wrapup
-description: Friday wrap-up - the week in counts, and what carries to Monday
+description: "Use when the practitioner wants a Friday wrap-up: the week in counts and what carries to Monday. Counts and aggregates only, no client names. Hand over to weekly-rhythm for other weekly summaries."
 argument-hint: "[week ending date, optional; default this week]"
 ---
 
