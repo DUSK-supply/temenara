@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+const plans = [
+  { n: '01', name: 'Visitor', who: 'No account', line: 'Look around the site and read the docs.', price: 'Free' },
+  { n: '02', name: 'Starter', who: 'Registered, free', line: 'The core essentials for running a practice, with the temenara-starter plugin.', price: 'Free' },
+  { n: '03', name: 'Practice', who: 'Paid', line: 'The full suite: tax, Making Tax Digital, legal references, dashboards and the agents, with the temenara-practice plugin.', price: 'Price TBC' },
+];
+---
+<Base title="Pricing" description="Three ways to use Temenara: look around, register for Starter, or add Practice. Plans and prices are to be confirmed." current="/pricing">
+  <section class="section">
+    <div class="wrap">
+      <div class="draft" role="note"><p>Placeholder tiers, TBC</p><p class="small">Plan contents and prices are not decided. Nothing on this page is an offer.</p></div>
+      <p class="eyebrow">Pricing</p>
+      <h1>Start free, upgrade when it helps</h1>
+      <p class="lede">Starter is meant to be useful on its own. Practice adds the rest when you are ready, at a fair price.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap grid">
+      {plans.map((p) => (
+        <div class="card reveal">
+          <span class="tag tag-tbc">Plan {p.n} · TBC</span>
+          <h3>{p.name}</h3>
+          <p class="muted small">{p.who}</p>
+          <p>{p.line}</p>
+          <p><strong>{p.price}</strong></p>
+          <a class="btn btn-secondary" href="/docs" aria-disabled="false">Read the docs</a>
+        </div>
+      ))}
+    </div>
+    <div class="wrap"><p class="small muted" style="margin-top:1.5rem">Subscriptions and payments are not set up. This page will be completed before launch.</p></div>
+  </section>
+</Base>

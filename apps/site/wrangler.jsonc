@@ -1,0 +1,10 @@
+{
+  // Scaffold only. Not deployed. Account (Dusk State) and route are set at deploy time.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "temenara-site",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

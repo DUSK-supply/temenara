@@ -1,0 +1,16 @@
+---
+import Base from './Base.astro';
+interface Props { title: string; description: string; crumbs?: { href: string; label: string }[]; current?: string }
+const { title, description, crumbs = [], current } = Astro.props;
+---
+<Base title={title} description={description} current={current}>
+  <article class="section">
+    <div class="narrow prose">
+      {crumbs.length > 0 && (
+        <p class="crumbs">{crumbs.map((c) => <><a href={c.href}>{c.label}</a> / </>)}{title}</p>
+      )}
+      <h1>{title}</h1>
+      <slot />
+    </div>
+  </article>
+</Base>

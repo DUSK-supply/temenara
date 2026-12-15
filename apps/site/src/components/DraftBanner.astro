@@ -1,0 +1,8 @@
+---
+interface Props { what?: string }
+const { what = 'This page' } = Astro.props;
+---
+<div class="draft" role="note">
+  <p>DRAFT - requires legal review</p>
+  <p class="small">{what} is placeholder structure only. It is not legal text and must not be relied on or published until it has been written and reviewed by a qualified person.</p>
+</div>
