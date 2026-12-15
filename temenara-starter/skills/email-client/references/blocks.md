@@ -1,6 +1,6 @@
 # Building blocks for template variables
 
-Resend only does plain substitution and each variable value is limited to 2,000 characters. So every section that varies (message, session box, resource cards, buttons) is a separate variable holding finished HTML. Build each one from the snippets below by replacing the `%%TOKEN%%` values, then check its length before sending.
+Resend only does plain substitution and each variable value is limited to 2,000 characters. So every section that varies (message, session box, resource cards, buttons) is a separate variable holding finished HTML. Build each one from the snippets below by replacing the `%%VALUE%%` values, then check its length before sending.
 
 ## Rules for every block
 
@@ -8,7 +8,7 @@ Resend only does plain substitution and each variable value is limited to 2,000 
 - A value over 2,000 characters fails in Resend. If a block is longer, shorten the text or split the message across `BODY_2` and `BODY_3`. Never truncate a URL.
 - If a variable is not needed, send an empty string, not a space.
 - Fill every variable for a real send. The template's fallback is a safety net, not a plan.
-- Never include a `%%` token, a `[PLACEHOLDER` marker, a client code or a Zoom host link (`zoom.us/j/`) in a block.
+- Never include a `%%` marker, a `[PLACEHOLDER` marker, a client code or a Zoom host link (`zoom.us/j/`) in a block.
 
 ## Dates and times (house style)
 

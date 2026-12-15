@@ -27,7 +27,7 @@ Lens for Practice items (use for tools in this plugin). For Temenara Starter too
 
 ## Build rules
 
-- One HTML file. Inline CSS and JavaScript. No external scripts, stylesheets, fonts, images, CDN or fetch calls. No `eval`.
+- One HTML file. Inline CSS and JavaScript only. No external scripts, stylesheets, fonts, images or CDN resources, no network requests, and no dynamic code execution.
 - The tool list sits in one `<script type="application/json">` block, each `<` written as `<`. Show every value with `textContent`, never `innerHTML`.
 - No practice data beyond tool names and descriptions. No stored text beyond the open page. Do not declare `db`, `mcp`, `room` or comments capabilities. `downloads` and `sample` are optional: test each with `await claude.use(name)` and hide the feature when it gives `null`.
 - Keyboard first: visible focus ring, labels on inputs, tab order is reading order. Respect `prefers-reduced-motion` and `prefers-color-scheme`.
