@@ -10,5 +10,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python3 hooks/tests/test_hooks.py
-      - run: python3 scripts/check_plugin.py
+      - name: Validator tests
+        run: python3 -m unittest discover -s dev-tools/tests
+      - name: Plugin checks
+        run: python3 dev-tools/check_plugin.py temenara

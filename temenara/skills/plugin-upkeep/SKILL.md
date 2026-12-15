@@ -27,11 +27,14 @@ This skill is for whoever maintains the plugin source (a clone of the plugin's r
 1. **Say what changes and why**, and which decision it follows. A change to a safeguard (deny list, ask list, standing approvals, risk terms, the setup gate) needs the plugin owner's explicit yes, recorded in the change history.
 2. **Edit the source** in a working copy. Use the plugin-dev skills for the part you change: skill-development, agent-development, hook-development, command-development (user-invocable skills), plugin-settings, plugin-structure, mcp-integration. cowork-plugin-management:cowork-plugin-customizer suits wider customisation.
 3. **Keep the conventions**: every skill opens with the practice boundaries block; user-invocable skills have `argument-hint`; agents are read-only (no Edit, Write, Bash or write-capable tools); no client names, contact details or bank details anywhere in the plugin; paths use `${CLAUDE_PLUGIN_ROOT}`.
-4. **Test**:
-   - `python3 hooks/tests/test_hooks.py` (all must pass; add a test for any guard change).
-   - `python3 scripts/check_plugin.py` (manifest, README, file sizes and counts, hook paths, JSON, skill frontmatter, read-only agents, and a search for practice-specific details that must not ship).
-   - `claude plugin validate .`
-   - skills-qa on any new or heavily changed skill; skill-creator for description triggering when a skill isn't picked up.
+4. **Check** the changed files against the marketplace submission rules by reading them:
+   - Only Markdown, text, JSON, YAML, PNG, JPEG, GIF, WebP or ICO files; no scripts, package or build files, hooks, `CLAUDE.md` or `AGENTS.md`.
+   - Frontmatter values containing `: ` or `#` are in double quotes (inner quotes escaped).
+   - The icon sits at `.claude-plugin/icon.png` and `plugin.json` names it; no other image is referenced from skills, agents or settings.
+   - No download-and-run text, shell piping, credential reads, `@` references to dot-files or real keys (use `YOUR_API_KEY`).
+   - Each non-image file is under 256 KiB, all of them together under 500 KiB, and the folder holds no more than 512 files.
+   - Skill names match their folders, descriptions start "Use when", and the practice boundaries block is present.
+   - Run the plugin-validator agent and `claude plugin validate .`; skills-qa on any new or heavily changed skill; skill-creator for description triggering when a skill isn't picked up.
    - Ask: what could go wrong for a client if this is wrong, and which safeguard catches it?
 5. **Version** in `.claude-plugin/plugin.json` (patch for fixes, minor for new skills, major for a change in how the practice works), and add a line to the README's change history.
 6. **Package**: zip the folder contents (including `.claude-plugin/`; excluding `.git`, `__pycache__`, `.DS_Store`, `.remember` and `*.local.md`) to `temenara-<version>.plugin` outside the plugin folder, keeping the previous package.
