@@ -1,0 +1,15 @@
+{
+  "files": {
+    "includes": ["apps/*/src/**", "packages/**", "services/**", "!**/dist", "!**/.astro", "!**/node_modules"]
+  },
+  "linter": {
+    "enabled": true,
+    "rules": {
+      "recommended": true,
+      "a11y": { "useButtonType": "warn", "useSemanticElements": "warn", "noNoninteractiveTabindex": "warn", "useAriaPropsSupportedByRole": "warn" },
+      "complexity": { "noImportantStyles": "warn" },
+      "correctness": { "useExhaustiveDependencies": "warn", "noUnusedImports": "warn", "noUnusedVariables": "warn" }
+    }
+  },
+  "formatter": { "enabled": false }
+}

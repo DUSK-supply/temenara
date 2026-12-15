@@ -1,0 +1,10 @@
+# Plugin folders (temenara-starter/, temenara-practice/) are deliberately not listed.
+packages:
+  - "apps/*"
+  - "services/*"
+  - "packages/*"
+
+onlyBuiltDependencies:
+  - esbuild
+  - workerd
+  - sharp
