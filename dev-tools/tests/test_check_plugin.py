@@ -406,6 +406,81 @@ class Conventions(Base):
         self.assertIn("PRIVATE-TERMS", {r for r, _ in fails})
         self.assertFalse(any("zebra" in m for _, m in fails))
 
+class References(Base):
+    def test_missing_plugin_root_path(self):
+        write(self.root, "skills/demo/SKILL.md", SKILL + "\nSee `${CLAUDE_PLUGIN_ROOT}/skills/other/references/x.md`.\n")
+        self.assertFlags("REFERENCES")
+
+    def test_existing_plugin_root_path_ok(self):
+        write(self.root, "skills/demo/references/x.md", "# x\n")
+        write(self.root, "agents/demo-agent.md", AGENT + "Read `${CLAUDE_PLUGIN_ROOT}/skills/demo/references/x.md`.\n")
+        fails, _ = self.rules()
+        self.assertNotIn("REFERENCES", fails)
+
+    def test_relative_link_outside_plugin(self):
+        write(self.root, "README.md", "# Demo\n\n" + "word " * 50 + "\n[other](../other/README.md)\n")
+        self.assertFlags("REFERENCES")
+
+    def test_relative_link_inside_plugin_ok(self):
+        write(self.root, "README.md", "# Demo\n\n" + "word " * 50 + "\n[skill](skills/demo/SKILL.md) [web](https://example.com/a)\n")
+        fails, _ = self.rules()
+        self.assertNotIn("REFERENCES", fails)
+
+    def test_bare_reference_path_missing(self):
+        write(self.root, "skills/demo/SKILL.md", SKILL + "\nSee `references/gone.md`.\n")
+        self.assertFlags("REFERENCES")
+
+    def test_prefixed_skill_path_missing_in_agent(self):
+        write(self.root, "agents/demo-agent.md", AGENT + "Read `skills/x/references/y.md` and `config/z.json`.\n")
+        self.assertFlags("REFERENCES")
+
+    def test_stale_prefix(self):
+        write(self.root, "skills/demo/SKILL.md", SKILL + "\nRun /temenara:setup first.\n")
+        self.assertFlags("REFERENCES")
+
+    def test_new_prefix_ok(self):
+        write(self.root, "skills/demo/SKILL.md", SKILL + "\nRun /temenara-starter:setup first.\n")
+        fails, _ = self.rules()
+        self.assertNotIn("REFERENCES", fails)
+
+    def test_slash_target_must_exist_in_sibling(self):
+        parent = tempfile.TemporaryDirectory()
+        try:
+            for name in ("temenara-starter", "temenara-practice"):
+                make_plugin(os.path.join(parent.name, name))
+            root = os.path.join(parent.name, "temenara-practice")
+            write(root, "skills/demo/SKILL.md", SKILL + "\nRun /temenara-starter:demo then /temenara-starter:nope.\n")
+            fails, _ = check_plugin.run(root)
+            msgs = [m for r, m in fails if r == "REFERENCES"]
+            self.assertEqual(len(msgs), 1)
+            self.assertIn("nope", msgs[0])
+        finally:
+            parent.cleanup()
+
+
+class SharedSync(Base):
+    def setUp(self):
+        super().setUp()
+        self.listfile = os.path.join(self.root, "shared.txt")
+        write(self.root, "a/f.md", "same\n")
+        write(self.root, "b/f.md", "same\n")
+        write(self.root, "shared.txt", "# comment\na/f.md b/f.md\n")
+
+    def test_identical_ok(self):
+        self.assertEqual(check_plugin.check_shared(self.root, self.listfile), [])
+
+    def test_drift_flagged(self):
+        write(self.root, "b/f.md", "changed\n")
+        self.assertEqual(len(check_plugin.check_shared(self.root, self.listfile)), 1)
+
+    def test_missing_file_flagged(self):
+        os.remove(os.path.join(self.root, "b/f.md"))
+        self.assertTrue(check_plugin.check_shared(self.root, self.listfile))
+
+    def test_real_list_in_sync(self):
+        repo = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..")
+        self.assertEqual(check_plugin.check_shared(repo), [])
+
 
 if __name__ == "__main__":
     unittest.main()

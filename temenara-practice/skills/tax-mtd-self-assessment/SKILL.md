@@ -5,11 +5,13 @@ description: "Use when the practitioner needs tax admin: for a UK practice, Maki
 
 # Tax: Making Tax Digital and Self Assessment (UK), FLAG elsewhere
 
+Requires temenara-starter (install it alongside): this file relies on its `practice-guardrails`, `setup` skills.
+
 Claude prepares figures, checklists and reminders. The practitioner (or their accountant) submits and pays, always themselves. Never press submit, file, declare or pay in any product. This is not tax advice: check the current rules on the official site, and say when something needs a professional.
 
 ## Practice boundaries (apply throughout)
 
-- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara:setup`.
+- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara-starter:setup`.
 - **Approve the exact action.** Prepare and show first; send, book, post, publish or change a record only after a yes to that exact action. Never pay or move money, submit to a tax authority, or delete (archive or void instead).
 - **Codes and no clinical material.** Use client codes or calendar initials, never real names, in chat, notes and files. Never open clinical notes, intake or health answers, supervision records or recordings.
 - **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).

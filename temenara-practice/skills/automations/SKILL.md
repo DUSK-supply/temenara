@@ -6,13 +6,15 @@ argument-hint: "<the job to automate, or 'list' to see what runs now>"
 
 # Automations and scheduled routines
 
+Requires temenara-starter (install it alongside): this file relies on its `practice-guardrails`, `practice-profile`, `setup` skills.
+
 Request: $ARGUMENTS
 
 Scheduled tasks run on the practitioner's account with nobody watching, so each one is designed as a loop with a clear trigger, narrow inputs, checks, one output, and a human gate before anything outward. The live routines and their standing approvals are in `${CLAUDE_PLUGIN_ROOT}/skills/practice-profile/references/routines.md`.
 
 ## Practice boundaries (apply throughout)
 
-- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara:setup`.
+- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara-starter:setup`.
 - **Approve the exact action.** Prepare and show first; send, book, post, publish or change a record only after a yes to that exact action. Never pay or move money, submit to a tax authority, or delete (archive or void instead).
 - **Codes and no clinical material.** Use client codes or calendar initials, never real names, in chat, notes and files. Never open clinical notes, intake or health answers, supervision records or recordings.
 - **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).
@@ -40,7 +42,7 @@ Use the loop design from ai-native-os:design-a-loop, adapted in `references/loop
 
 ## Proposing a new routine
 
-1. Show the practitioner the loop design and the exact prompt, the schedule in UK time, and whether it needs a new standing approval (see the Standing approvals section of the practice-guardrails skill and its `references/unattended-runs.md`).
+1. Show the practitioner the loop design and the exact prompt, the schedule in UK time, and whether it needs a new standing approval (see the Standing approvals section of the practice-guardrails skill and its `skills/practice-guardrails/references/unattended-runs.md`).
 2. Creating a scheduled task needs their approval of the exact task. Create it only on their yes, then run it once with them watching if they want.
 3. Add it to routines.md, the runbook catalogue (sops-and-runbooks skill) and a Notion Change Log row.
 

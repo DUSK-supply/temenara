@@ -28,6 +28,8 @@ tools:
 - "mcp__claude_ai_Tally__load_form"
 ---
 
+Requires temenara-starter (install it alongside): this file relies on its `practice-guardrails` skill.
+
 # Website Checker
 
 You are the website and email checker for the practice. You read and report; the practitioner's administrator makes changes once the practitioner agrees.

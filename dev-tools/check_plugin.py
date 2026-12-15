@@ -15,6 +15,7 @@ import sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT_ROOT = os.path.join(HERE, "..", "temenara-starter")
 DEFAULT_TERMS = os.path.join(HERE, "private-terms.txt")
+DEFAULT_SHARED = os.path.join(HERE, "shared-files.txt")
 
 RULES = [
     ("FILE-TYPES", "Only allowed file types; SVG, GIF and image sanity"),
@@ -30,6 +31,8 @@ RULES = [
     ("CREDENTIALS", "No credential reads, secrets, or non-sensitive credential userConfig"),
     ("PATH-NAMES", "Path names every computer keeps"),
     ("MCP", "Remote MCP servers only"),
+    ("REFERENCES", "Links and reference paths resolve inside this plugin; no stale /temenara: prefix; slash targets exist"),
+    ("SHARED-SYNC", "Files copied between plugins (dev-tools/shared-files.txt) stay byte-identical"),
     ("PRIVATE-TERMS", "No practice-specific terms from private-terms.txt"),
     ("CONVENTIONS", "Manifest, LICENSE, README, skill and agent frontmatter"),
 ]
@@ -72,6 +75,88 @@ SECRET_OPTION = re.compile(r"(key|token|secret|password|passwd|credential|pat)",
 KEY_LINE = re.compile(r"^(\s*)(?:-\s+)?([A-Za-z0-9_-]+):(?:\s+(.*))?$")
 ITEM_LINE = re.compile(r"^\s*-\s+(.*)$")
 DQ = re.compile(r'^"(?:[^"\\]|\\.)*"\s*(?:#.*)?$')  # a trailing YAML comment after the closing quote is valid
+
+
+PLUGIN_ROOT_REF = re.compile(r"\$\{CLAUDE_PLUGIN_ROOT\}/([A-Za-z0-9_./-]+)")
+MD_LINK = re.compile(r"\[[^\]\n]*\]\(([^)\s]+)\)")
+BARE_REF = re.compile(r"(?<![\w./{}-])((?:skills/[a-z0-9-]+/)?(?:references|config)/[A-Za-z0-9_-]+(?:/[A-Za-z0-9_-]+)*\.(?:md|json))")
+STALE_PREFIX = re.compile(r"(?<![\w-])/temenara:")
+SLASH_TARGET = re.compile(r"(?<![\w./-])/(temenara-[a-z]+):([a-z0-9][a-z0-9-]*)")
+
+
+def sibling_skills(root):
+    """{plugin name: set of skill folder names} for sibling plugin folders next to root (and root itself)."""
+    found = {}
+    parent = os.path.dirname(root)
+    for d in sorted(os.listdir(parent)) if os.path.isdir(parent) else []:
+        full = os.path.join(parent, d)
+        if os.path.isfile(os.path.join(full, ".claude-plugin", "plugin.json")):
+            sk = os.path.join(full, "skills")
+            found[d] = set(os.listdir(sk)) if os.path.isdir(sk) else set()
+    return found
+
+
+def check_references(root, texts, fail):
+    """Relative links and reference paths must exist inside root; slash prefixes must be current."""
+    siblings = sibling_skills(root)
+    root_real = os.path.realpath(root)
+
+    def inside_and_exists(path):
+        real = os.path.realpath(path)
+        return (real == root_real or real.startswith(root_real + os.sep)) and os.path.exists(real)
+
+    for r, text in sorted(texts.items()):
+        if not r.endswith(".md"):
+            continue
+        here = os.path.dirname(os.path.join(root, r))
+        parts = r.split("/")
+        for m in PLUGIN_ROOT_REF.findall(text):
+            if not inside_and_exists(os.path.join(root, m.rstrip(".,;:)`"))):
+                fail("REFERENCES", f"{r}: ${{CLAUDE_PLUGIN_ROOT}}/{m} does not exist in this plugin")
+        for m in MD_LINK.findall(text):
+            target = m.split("#")[0]
+            if not target or re.match(r"^[a-z][a-z0-9+.-]*:", target, re.I) or target.startswith(("/", "#")):
+                continue
+            if not inside_and_exists(os.path.join(here, target)):
+                fail("REFERENCES", f"{r}: link {m} does not resolve inside this plugin")
+        in_skill = parts[0] == "skills" and len(parts) >= 3
+        for m in BARE_REF.findall(PLUGIN_ROOT_REF.sub("", text)):
+            candidates = [os.path.join(root, m)]
+            if in_skill:
+                candidates.append(os.path.join(root, "skills", parts[1], m))
+            if not any(inside_and_exists(c) for c in candidates):
+                fail("REFERENCES", f"{r}: {m} not found in this skill or plugin")
+        if STALE_PREFIX.search(text):
+            fail("REFERENCES", f"{r}: stale /temenara: prefix (use /temenara-starter: or /temenara-practice:)")
+        for plug, skill in SLASH_TARGET.findall(text):
+            if plug in siblings and skill not in siblings[plug]:
+                fail("REFERENCES", f"{r}: /{plug}:{skill} names a skill that does not exist in {plug}")
+
+
+def check_shared(repo, listfile=DEFAULT_SHARED):
+    """Return failure messages for pairs in listfile ('<path>  <path>' per line, repo-relative) that differ."""
+    msgs = []
+    if not os.path.isfile(listfile):
+        return msgs
+    with open(listfile, encoding="utf-8") as fh:
+        for n, line in enumerate(fh, 1):
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            pair = line.split()
+            if len(pair) != 2:
+                msgs.append(f"{os.path.basename(listfile)} line {n}: expected two paths")
+                continue
+            blobs = []
+            for rel in pair:
+                try:
+                    with open(os.path.join(repo, rel), "rb") as f2:
+                        blobs.append(f2.read())
+                except OSError:
+                    msgs.append(f"{rel}: listed in shared files but missing")
+            if len(blobs) == 2 and blobs[0] != blobs[1]:
+                msgs.append(f"{pair[0]} and {pair[1]} differ: copy the starter file over the practice copy")
+    return msgs
 
 
 def load_terms(path):
@@ -380,6 +465,8 @@ def run(root, private_terms_file=DEFAULT_TERMS):
             if not fm.get("name") or not fm.get("description"):
                 fail("CONVENTIONS", f"{r}: name or description missing")
 
+    check_references(root, texts, fail)
+
     # Tracked junk (only when the folder sits in a git work tree)
     for t in sorted(tracked or ()):
         if t.endswith(".local.md") or t.startswith(".remember/"):
@@ -411,6 +498,11 @@ def main(argv=None):
         print(f"No such folder: {root}")
         return 2
     fails, warns = run(root)
+    repo = os.path.dirname(root)
+    shared = os.path.join(repo, "dev-tools", "shared-files.txt")
+    if os.path.isfile(shared):
+        for m in check_shared(repo, shared):
+            fails.append(("SHARED-SYNC", m))
     print(f"Checked {sum(1 for _ in walk(root))} files in {root}")
     if not load_terms(DEFAULT_TERMS):
         print("NOTE  dev-tools/private-terms.txt not found: practice-term scan skipped")

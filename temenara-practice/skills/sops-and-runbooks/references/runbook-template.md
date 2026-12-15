@@ -4,7 +4,7 @@
 Runbook: <task>
 Version <x.y> · Effective <date> · Review by <date> · Owner the practitioner
 When: <trigger or schedule, UK time>   Time it takes: <minutes>
-Plugin route: /temenara:<skill>   Agent: <if any>   Scheduled task: <name, if any>
+Plugin route: /temenara-practice:<skill>   Agent: <if any>   Scheduled task: <name, if any>
 
 Before you start
 - Connectors needed: <Notion, Google Calendar, QuickBooks, Resend, ...>

@@ -1,0 +1,23 @@
+{
+  "_about": "The default client contact standard. Read by the contact-standards skill and the contacts-auditor agent; documented in skills/client-lifecycle/references/customer-taxonomy-and-runbook.md. Practice-specific values (code scheme, fee codes, rooms, payment terms and methods, accounting ids) come from the practitioner's settings file and are looked up in the live systems at run time, never stored here. No names or contact details belong here.",
+  "version": "2.0",
+  "code_patterns": {
+    "individual": "^IND-\\d{3}$",
+    "couple_partner": "^CPL-\\d{3}-[AB]$",
+    "company_field": "^(IND|CPL)-\\d{3}$",
+    "override": "The settings file's client_code_regex replaces these when the practice uses another non-identifying scheme."
+  },
+  "accounting": {
+    "lookups_at_run_time": ["payment methods", "payment terms", "accounts for undeposited funds, main bank, fees, owner funds introduced, owner drawings"],
+    "custom_fields": ["Client ID", "Client Type", "Session Rate"],
+    "custom_fields_readable_by_tools": "[CONFIRM per accounting system]",
+    "max_deactivate_batch": 10
+  },
+  "client_records": {
+    "fields": ["Client code", "Initials", "Calendar label", "Fee code", "Frequency", "Regular slot", "Room", "Format", "Primary billing contact", "Partner", "Payment terms", "Payment method"],
+    "payment_terms_options": "from the settings file",
+    "payment_method_options": "from the settings file",
+    "fee_codes": "from the settings file's Fees table"
+  },
+  "notes_template": "{code} | {Couple|Individual} | {status} | {slot}, {frequency} | {room or online} | {rate}{ | RR}"
+}

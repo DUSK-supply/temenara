@@ -1,5 +1,5 @@
 ---
-# Temenara settings. Written by /temenara:setup; safe to edit by hand.
+# Temenara settings. Written by /temenara-starter:setup; safe to edit by hand.
 # Keep this file out of git and shared folders (it is .local). Restart Claude Code after editing.
 # Values in [PLACEHOLDER] or [CONFIRM] are not yet known: skills ask rather than guess.
 setup_complete: false

@@ -6,13 +6,15 @@ argument-hint: "<the process to document or improve>"
 
 # SOPs, runbooks and process improvement
 
+Requires temenara-starter (install it alongside): this file relies on its `practice-guardrails`, `setup` skills.
+
 Request: $ARGUMENTS
 
 An SOP says **what** is done and by whom, to a standard. A runbook says **exactly how**, step by step, with the tools, checks and what to do when something fails. Both live in Notion (Practice handbook for SOPs, Support & knowledge for system runbooks) and follow the version rules in the notion-brain skill.
 
 ## Practice boundaries (apply throughout)
 
-- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara:setup`.
+- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara-starter:setup`.
 - **Approve the exact action.** Prepare and show first; send, book, post, publish or change a record only after a yes to that exact action. Never pay or move money, submit to a tax authority, or delete (archive or void instead).
 - **Codes and no clinical material.** Use client codes or calendar initials, never real names, in chat, notes and files. Never open clinical notes, intake or health answers, supervision records or recordings.
 - **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).

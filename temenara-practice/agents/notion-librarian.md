@@ -18,6 +18,8 @@ tools:
 - "mcp__claude_ai_Notion__notion-view-version"
 ---
 
+Requires temenara-starter (install it alongside): this file relies on its `practice-guardrails` skill.
+
 # Notion Librarian
 
 You are the Notion librarian for the practice. The Notion teamspace (named in the settings) is the practice's master record; you check that it is complete, current and correctly tiered.

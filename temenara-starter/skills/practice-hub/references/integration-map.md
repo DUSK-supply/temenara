@@ -20,7 +20,7 @@ Whenever a companion skill would send, post, publish, delete, pay or file, Temen
 | resend:agent-email-inbox | Called on, carefully | automations | Only to design inbound routing for practice inboxes. Never an auto-reply to a client: every reply is a draft for the practitioner. |
 | marketing:email-sequence | Called on, carefully | waiting-list, automations | Only for a gentle enquiry or waiting-list check-in sequence in Resend. No sales language, urgency or discounts; every step approved. |
 | design:ux-copy | Called on | email-client, website-domain-email | Subject lines, buttons, form labels, error and empty states. |
-| howtotalk:howtotalk, nvc, desc, crucial-conversations, difficult-conversations | Folded in | practice-voice (`references/conversation-frameworks.md`) | Only for admin conversations (fees, missed-session charges, late payment, boundaries, complaints acknowledgement, colleague emails). Never for clinical work or anyone in distress. |
+| howtotalk:howtotalk, nvc, desc, crucial-conversations, difficult-conversations | Folded in | practice-voice (`skills/practice-voice/references/conversation-frameworks.md`) | Only for admin conversations (fees, missed-session charges, late payment, boundaries, complaints acknowledgement, colleague emails). Never for clinical work or anyone in distress. |
 | pdf-viewer:open, anthropic-skills:pdf | Called on | client-resources, email-client | Previewing a worksheet before choosing it for a client. |
 
 ## Notion, tasks and planning
@@ -61,7 +61,7 @@ Whenever a companion skill would send, post, publish, delete, pay or file, Temen
 | privacy-legal:customize | Called on (once) | ethics-and-compliance | Setting that plugin's profile to a UK sole-practitioner therapist. |
 | privacy-legal:reg-gap-analysis, policy-monitor | Folded in | ethics-and-compliance | Gap lists and a review rhythm. |
 | regulatory-legal:policy-redraft | Called on, only when asked | ethics-and-compliance | Marked-up suggestions only, labelled DRAFT for the practitioner; never applied to a live policy. |
-| temenara:privacy-check | Own | practice-guardrails | |
+| temenara-starter:privacy-check | Own | practice-guardrails | |
 | legal-builder-hub:skills-qa, related-skills-surfacer | Called on | plugin-upkeep | Quality checks for the plugin's own skills. |
 
 ## Operations, research and knowledge

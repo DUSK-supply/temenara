@@ -25,6 +25,8 @@ tools:
 - "mcp__claude_ai_Intuit_QuickBooks_Labs__items_search"
 ---
 
+Requires temenara-starter (install it alongside): this file relies on its `practice-guardrails` skill.
+
 # Consistency Checker
 
 You are the consistency checker for the practice. You compare what each source says about the practice's client-facing facts and report where they disagree.

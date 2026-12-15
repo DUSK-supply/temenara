@@ -26,7 +26,7 @@ A friendly interview that writes the practitioner's settings file (`.claude/teme
 
 Use the AskUserQuestion tool where a short list of options fits, with a sensible default first; otherwise ask in plain text. Confirm each answer back in one line. Record unknowns as `[PLACEHOLDER]` or `[CONFIRM]` rather than guessing.
 
-1. **Country and region.** UK, United States, Canada, Australia or another country, and the nation, state, province or territory. Set `country`, `region`, `currency`, `data_law` and `tax_module` from `${CLAUDE_PLUGIN_ROOT}/skills/ethics-and-compliance/references/country-matrix.md`. `tax_module` is `uk-mtd-sa` only for the UK; anything else is `flag`, and say plainly that the plugin has no tax module for that country yet.
+1. **Country and region.** UK, United States, Canada, Australia or another country, and the nation, state, province or territory. Set `country`, `region`, `currency`, `data_law` and `tax_module` from `${CLAUDE_PLUGIN_ROOT}/skills/practice-setup/references/country-matrix.md`. `tax_module` is `uk-mtd-sa` only for the UK; anything else is `flag`, and say plainly that the plugin has no tax module for that country yet.
 2. **Website.** Ask for the practice website. If given, hand it to the **setup-researcher** agent, which reads the public pages and returns services, modality, published fees, hours and format, approximate client volume if stated, tone and language, brand colours and fonts. Show the findings as a short list and ask the practitioner to confirm or correct each one. Published facts are a starting point, never a decision.
 3. **Modality and services.** Confirm the therapeutic approach and services (individual, couples, family, groups, psychosexual, supervision, training) and session lengths.
 4. **Qualifications, accreditations and certifications.** Ask for each membership or registration, its level, and its renewal month. These set `ethics_bodies`, and through them the ethical framework the compliance, renewals, CPD and email skills use. If a body is not in the country matrix, record it as named and mark its framework [CONFIRM].
@@ -57,7 +57,7 @@ Use the AskUserQuestion tool where a short list of options fits, with a sensible
 2. **Brand and voice.** Offer to update the email templates' colours, fonts and sign-off from the brand details (email-client skill).
 3. **Renewals.** Offer to add each membership's renewal to the renewals list (renewals-compliance skill).
 4. **Routines.** Offer the catalogue in `${CLAUDE_PLUGIN_ROOT}/skills/practice-profile/references/routines.md`. None is turned on by default.
-5. Finish with a short summary: what was saved, what was built, what is still `[PLACEHOLDER]` or `[CONFIRM]`, and that `/temenara:practice-help` lists what the plugin can do.
+5. Finish with a short summary: what was saved, what was built, what is still `[PLACEHOLDER]` or `[CONFIRM]`, and that `/temenara-starter:practice-help` lists what the plugin can do.
 
 ## Edge cases
 
@@ -71,5 +71,5 @@ Use the AskUserQuestion tool where a short list of options fits, with a sensible
 
 - `references/settings-template.md`: the settings file layout with [PLACEHOLDER] defaults.
 - `references/workspace-layouts.md`: folder and Notion layouts setup can build.
-- `${CLAUDE_PLUGIN_ROOT}/skills/ethics-and-compliance/references/country-matrix.md`: data law, ethics bodies and tax modules by country.
+- `${CLAUDE_PLUGIN_ROOT}/skills/practice-setup/references/country-matrix.md`: data law, ethics bodies and tax modules by country.
 - `${CLAUDE_PLUGIN_ROOT}/config/connector-routing.json` and `${CLAUDE_PLUGIN_ROOT}/CONNECTORS.md`: connector choices per purpose.

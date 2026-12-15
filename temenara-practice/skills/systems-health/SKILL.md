@@ -5,11 +5,13 @@ description: "Use when checking that the practice's systems and routines are wor
 
 # Systems health
 
+Requires temenara-starter (install it alongside): this file relies on its `practice-guardrails`, `practice-profile`, `setup` skills.
+
 Read only. Each check returns PASS, FLAG (with a one-line reason and who would fix it: the practitioner, the practitioner's administrator, or Claude with approval) or SKIP (tool not available here). Fix nothing in the same run.
 
 ## Practice boundaries (apply throughout)
 
-- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara:setup`.
+- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara-starter:setup`.
 - **Approve the exact action.** Prepare and show first; send, book, post, publish or change a record only after a yes to that exact action. Never pay or move money, submit to a tax authority, or delete (archive or void instead).
 - **Codes and no clinical material.** Use client codes or calendar initials, never real names, in chat, notes and files. Never open clinical notes, intake or health answers, supervision records or recordings.
 - **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).

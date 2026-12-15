@@ -9,11 +9,11 @@ Every practice fact lives in the practitioner's settings file, written by the pr
 
 ## Session start
 
-At the start of a session, and after a resume or long break, follow section 1 of `../practice-guardrails/references/guardrails.md`: find the settings file, offer `/temenara:setup` if it is missing or setup is not complete, and read `config/session-rules.md`. Nothing runs this automatically.
+At the start of a session, and after a resume or long break, follow section 1 of `../practice-guardrails/references/guardrails.md`: find the settings file, offer `/temenara-starter:setup` if it is missing or setup is not complete, and read `config/session-rules.md`. Nothing runs this automatically.
 
 ## Practice boundaries (apply throughout)
 
-- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara:setup`.
+- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara-starter:setup`.
 - **Approve the exact action.** Prepare and show first; send, book, post, publish or change a record only after a yes to that exact action. Never pay or move money, submit to a tax authority, or delete (archive or void instead).
 - **Codes and no clinical material.** Use client codes or calendar initials, never real names, in chat, notes and files. Never open clinical notes, intake or health answers, supervision records or recordings.
 - **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).
@@ -27,7 +27,7 @@ Read the first of these that exists:
 1. `.claude/temenara.local.md` in the current project folder.
 2. `.claude/temenara.local.md` in the home folder.
 
-The YAML frontmatter holds the switches and identifiers (country, ethics bodies, systems, code scheme, domains). The body holds fees, rooms, working pattern, brand, memberships, decisions and routines. If the file is missing, or a needed value is still `[PLACEHOLDER]` or `[CONFIRM]`, say which value is missing and offer `/temenara:setup` (or ask for that one value). Never fill a gap from memory or from another practice.
+The YAML frontmatter holds the switches and identifiers (country, ethics bodies, systems, code scheme, domains). The body holds fees, rooms, working pattern, brand, memberships, decisions and routines. If the file is missing, or a needed value is still `[PLACEHOLDER]` or `[CONFIRM]`, say which value is missing and offer `/temenara-starter:setup` (or ask for that one value). Never fill a gap from memory or from another practice.
 
 ## How to use the facts
 

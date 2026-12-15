@@ -6,13 +6,15 @@ argument-hint: "<what to check: website, domain, email, accessibility or copy>"
 
 # Website, domain and email
 
+Requires temenara-starter (install it alongside): this file relies on its `practice-guardrails`, `setup` skills.
+
 Request: $ARGUMENTS
 
 The practice website, domain and DNS sit behind Cloudflare; practice email is sent through Resend from invoices@, contact@ and updates@. Claude checks and explains; the practitioner's administrator makes any change in Cloudflare, Resend or the website once the practitioner agrees.
 
 ## Practice boundaries (apply throughout)
 
-- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara:setup`.
+- **Setup first.** If `.claude/temenara.local.md` is missing or `setup_complete` is not true, stop and offer `/temenara-starter:setup`.
 - **Approve the exact action.** Prepare and show first; send, book, post, publish or change a record only after a yes to that exact action. Never pay or move money, submit to a tax authority, or delete (archive or void instead).
 - **Codes and no clinical material.** Use client codes or calendar initials, never real names, in chat, notes and files. Never open clinical notes, intake or health answers, supervision records or recordings.
 - **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).

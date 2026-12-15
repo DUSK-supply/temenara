@@ -10,7 +10,7 @@ Temenara Starter is the free Claude plugin for therapists, counsellors and psych
 
 Version 1.0.0. Made by DUSK Solutions. Licence: Apache-2.0.
 
-**Starter and Practice.** This plugin is the free front door: profile, waiting list, diary reads, client emails, referrals, CPD hours, weekly briefs and the safeguards. [Temenara Practice](../temenara-practice/README.md) is a separate plugin, designed to be used alongside this one, that adds tax, month end, legal sources, compliance audits, routines and agents.
+**Starter and Practice.** This plugin is the free front door: profile, waiting list, diary reads, client emails, referrals, CPD hours, weekly briefs and the safeguards. [Temenara Practice](https://github.com/DUSK-supply/temenara/blob/main/temenara-practice/README.md) is a separate plugin, designed to be used alongside this one, that adds tax, month end, legal sources, compliance audits, routines and agents.
 
 ## Contents
 

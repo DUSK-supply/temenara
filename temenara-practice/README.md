@@ -2,7 +2,7 @@
 
 The deeper practice-admin work for therapists, counsellors and psychotherapists in private practice: tax preparation, month end, legal sources, compliance audits and routines, kept firmly outside the therapy room.
 
-**Temenara Practice is designed to be used alongside [Temenara Starter](../temenara-starter/README.md).** Starter holds your practice profile and the safeguards (risk-language stop, send guard, privacy check, contact standards). Practice skills call those by name, so install Starter first and run its setup. Practice then adds the slower, higher-stakes work.
+**Temenara Practice is designed to be used alongside [Temenara Starter](https://github.com/DUSK-supply/temenara/blob/main/temenara-starter/README.md).** Starter holds your practice profile and the safeguards (risk-language stop, send guard, privacy check, contact standards). Practice skills call those by name, so install Starter first and run its setup. Practice then adds the slower, higher-stakes work.
 
 Version 1.0.0. Made by DUSK Solutions. Licence: Apache-2.0.
 
@@ -28,7 +28,7 @@ The plugin stores no client data and uses client codes, never names. It supports
 
 ## Support
 
-Email [support@dusk.solutions](mailto:support@dusk.solutions). Please do not include client details. To report a way round a safeguard, see the Starter [SECURITY.md](../temenara-starter/SECURITY.md).
+Email [support@dusk.solutions](mailto:support@dusk.solutions). Please do not include client details. To report a way round a safeguard, see the Starter [SECURITY.md](https://github.com/DUSK-supply/temenara/blob/main/temenara-starter/SECURITY.md).
 
 ## Change history
 
