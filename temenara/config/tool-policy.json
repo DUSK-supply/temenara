@@ -1,5 +1,5 @@
 {
-  "_about": "Rules for the PreToolUse guard. Tool names are lower-cased, and a 'claude_ai_' or 'plugin_<name>_' server prefix is dropped, before matching. The first matching rule wins. 'setting:<name>' takes its value from the practitioner's settings file, then config/settings.json. Outgoing messages are also checked for unfilled placeholders, the practitioner's Zoom host link, client codes, too many recipients and risk words, whatever the rule says.",
+  "_about": "Reference list of what Claude may do, must ask about, or never does in this practice. Claude reads it as guidance: nothing runs it automatically and nothing here is enforced by a program. Tool names are compared in lower case with any claude_ai_ or plugin_<name>_ server prefix dropped; the first matching rule applies. A decision of setting:<name> means ask, unless the practitioner's settings file says otherwise. Outgoing messages are also checked by hand against the send guard in skills/practice-guardrails/references/guardrails.md. Shell or direct web calls to a practice system are not used; the connector is the route.",
   "placeholder_pattern": "\\[(?:PLACEHOLDER|CONFIRM|FIRST[ _-]?NAME|CLIENT[ _-]?NAME|NAME|DATE|TIME|LINK|AMOUNT|ADDRESS|EMAIL)[^\\]]{0,40}\\]",
   "host_link_pattern": "zoom\\.us/(?:j|s|w|my)/",
   "client_code_pattern": "\\b(?:CPL|IND)-\\d{3}\\b",
@@ -267,13 +267,6 @@
       "tool": "^mcp__gmail__(untrash_|unlabel_|label_|update_message_labels|apply_sensitive|mark_|unmark_|create_label|update_label)",
       "decision": "ask",
       "reason": "Changes the mailbox. Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it."
-    },
-    {
-      "id": "ask-shell-api",
-      "tool": "^bash$",
-      "input": "(curl|wget|httpie|\\bhttp\\s|requests\\.|urllib|httpx|fetch\\(|http\\.client)[\\s\\S]*(api\\.resend\\.com|api\\.stripe\\.com|api(?:-sandbox)?\\.gocardless\\.com|quickbooks\\.api\\.intuit\\.com|oauth\\.platform\\.intuit\\.com|api\\.notion\\.com|(?:www|calendar-json|gmail|oauth2)\\.googleapis\\.com|api\\.zoom\\.us|zoom\\.us/oauth|api\\.tally\\.so|api\\.cloudflare\\.com|api\\.service\\.hmrc\\.gov\\.uk|test-api\\.service\\.hmrc\\.gov\\.uk|api\\.flonancial|aligned\\.tax/api|api\\.xero\\.com|identity\\.xero\\.com|api\\.freeagent\\.com|api\\.accounting\\.sage\\.com|api\\.freshbooks\\.com|gql\\.waveapps\\.com|api\\.myob\\.com|graph\\.microsoft\\.com|api\\.calendly\\.com|api\\.cal\\.com|acuityscheduling\\.com/api|api\\.typeform\\.com|api\\.jotform\\.com|forms\\.googleapis\\.com|connect\\.squareup\\.com|api\\.simplepractice\\.com|api\\.irs\\.gov)",
-      "decision": "ask",
-      "reason": "A shell call to a practice system skips the connector and its safeguards. The connector is the route, with the practitioner's approval."
     },
     {
       "id": "allow-internal",

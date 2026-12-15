@@ -5,7 +5,7 @@ The plugin ships with no routines and no standing approvals. A practitioner can 
 ## Turning one on
 
 1. Show the routine's row below, the time the practitioner wants, and the exact prompt.
-2. With their yes, create the scheduled task. The guard asks before creating, changing or firing any scheduled task.
+2. With their yes, create the scheduled task. Ask for their yes again before changing or firing any scheduled task.
 3. A routine that sends or writes needs a standing approval. Add it to the settings file only with the practitioner's yes to the exact wording, then restart Claude Code. The plugin's `config/settings.json` holds disabled examples of the shape.
 4. Record the routine's name, time and task id in the settings file's "Scheduled routines" section.
 

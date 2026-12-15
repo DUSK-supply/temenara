@@ -1,9 +1,9 @@
 {
-  "_about": "Which connector Temenara uses for each purpose, with several options per purpose. The practitioner's choice is recorded in their settings file (settings_key). The plugin ships no .mcp.json: it routes through connectors the practitioner has already signed in to, so there is one sign-in per system and the guard in tool-policy.json covers every tool name. All routes are read-only by default: anything that sends, posts or changes needs the practitioner's yes, and deleting, paying and tax submission are refused. Availability was checked in the Claude directory on 15 December 2026; vendor and community servers are marked [CONFIRM availability at setup].",
+  "_about": "Which connector Temenara uses for each purpose, with several options per purpose. The practitioner's choice is recorded in their settings file (settings_key). The plugin ships no .mcp.json: it routes through connectors the practitioner has already signed in to, so there is one sign-in per system and tool-policy.json lists how Claude treats each tool name. All routes are read-only by default: anything that sends, posts or changes needs the practitioner's yes, and deleting, paying and tax submission are refused. Availability was checked in the Claude directory on 15 December 2026; vendor and community servers are marked [CONFIRM availability at setup]. The \"guard\" lines below describe how Claude treats each connector. They are guidance Claude follows, not checks that run automatically; \"refused\" means Claude does not do it, and \"ask\" means Claude waits for the practitioner's yes to the exact action.",
   "policy": {
     "default_access": "read-only",
     "choice": "Use the option named in the settings file. If it is not connected, say so, explain how to connect it, and offer the other options for that purpose. Never ask for passwords, API keys or tokens.",
-    "duplicates": "When a system is installed twice, use one; the guard treats both the same.",
+    "duplicates": "When a system is installed twice, use one; Claude treats both the same.",
     "tool_name_prefixes": "Tools appear as mcp__<Connector>__<tool> or mcp__claude_ai_<Connector>__<tool> depending on the app."
   },
   "routes": [

@@ -1,5 +1,5 @@
 {
-  "_about": "Plugin defaults for Temenara hooks. The practitioner's own settings file (.claude/temenara.local.md, written by /temenara:setup) overrides the switches and practice_domains. Each switch is 'ask' (the practitioner confirms each call in the app; the default) or 'remind' (no prompt; Claude gets a note that their yes to the exact action is still needed). Denials for deleting, paying, tax submission and clinical sources are fixed and cannot be switched off. Standing approvals below are disabled examples of the shape; a practitioner enables one only with their explicit yes.",
+  "_about": "Reference defaults for Temenara. Nothing in the plugin enforces them automatically. Each switch is ask: Claude shows the exact action and waits for the practitioner's yes. The practitioner's own settings file (.claude/temenara.local.md, written by /temenara:setup) can override practice_domains. Refusals for deleting, paying, tax submission and clinical sources are fixed. Standing approvals below are disabled examples of the shape; a practitioner enables one only with their explicit yes.",
   "outward_actions": "ask",
   "notion_writes": "ask",
   "accounting_writes": "ask",

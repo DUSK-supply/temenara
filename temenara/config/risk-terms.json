@@ -1,5 +1,5 @@
 {
-  "_about": "Words and phrases that start the risk-language stop. Regular expressions, case-insensitive. A match never blocks the practitioner's own message: it adds a note for Claude that the stop rule applies. Add terms here and keep them short.",
+  "_about": "Words and phrases that start the risk-language stop. Regular expressions, case-insensitive. Claude checks messages and results against them by hand (guardrails.md, section 4); nothing scans automatically. A match means the stop rule applies to a real person; it never blocks the practitioner's own message. Add terms here and keep them short.",
   "terms": [
     "\\bsuicid\\w*",
     "\\bkill(?:ing|ed)?\\s+(?:my|him|her|them|your)sel(?:f|ves)\\b",
@@ -34,7 +34,7 @@
   ],
   "skip_read_paths": [
     "/plugins/temenara/",
-    "temenara/(skills|commands|agents|config|hooks|docs)/",
+    "temenara/(skills|commands|agents|config|docs)/",
     "/\\.claude/plugins/",
     "/\\.claude/skills/"
   ]
