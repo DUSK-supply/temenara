@@ -40,7 +40,7 @@ RULES = [
 ALLOWED_TEXT = {".md", ".txt", ".json", ".yaml", ".yml"}
 ALLOWED_IMAGE = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
 SCRIPT_EXT = {".py", ".sh", ".js", ".mjs", ".cjs", ".ts", ".bash", ".zsh", ".ps1", ".bat", ".rb", ".pl", ".pyc"}
-FORBIDDEN_BASENAMES = {"claude.md", "claude.local.md", "agents.md", ".mcp.json", ".lsp.json", "monitors.json",
+FORBIDDEN_BASENAMES = {"claude.md", "claude.local.md", "agents.md", ".lsp.json", "monitors.json",
                        "package.json", "package-lock.json", "requirements.txt", "pnpm-workspace.yaml",
                        "cmakelists.txt", "taskfile.yml", "compose.yaml"}
 REPO_LEVEL_DIRS = {"docs", "dev-tools", ".github", ".remember"}
@@ -248,6 +248,23 @@ def run(root, private_terms_file=DEFAULT_TERMS):
             continue
         if base in FORBIDDEN_BASENAMES or (base == "tasks.json" and ".vscode" in parts):
             fail("FORBIDDEN-NAMES", r)
+        if base == ".mcp.json":
+            # Allowed only at the plugin root, as one valid remote entry: type http, sse or ws,
+            # an https or wss URL, and no command, args, env or headers (plugin-completion.md R6, R7).
+            if len(parts) != 1:
+                fail("FORBIDDEN-NAMES", f"{r}: .mcp.json belongs at the plugin root only")
+            else:
+                try:
+                    cfg = json.loads(data.decode("utf-8")).get("mcpServers", {})
+                except (ValueError, AttributeError):
+                    fail("MCP", ".mcp.json is not valid JSON with an mcpServers object")
+                    cfg = {}
+                for sname, sc in cfg.items():
+                    ok = (isinstance(sc, dict) and sc.get("type") in ("http", "sse", "ws")
+                          and str(sc.get("url", "")).startswith(("https://", "wss://"))
+                          and not ({"command", "args", "env", "headers", "headersHelper"} & set(sc)))
+                    if not ok:
+                        fail("MCP", f".mcp.json server '{sname}' must be a remote http, sse or ws entry with an https URL and no command, env or headers")
         if ".claude" in parts[:-1]:
             fail("FORBIDDEN-NAMES", f"{r}: .claude folder")
         if parts[0] in REPO_LEVEL_DIRS and len(parts) > 1:

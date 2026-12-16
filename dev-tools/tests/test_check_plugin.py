@@ -119,9 +119,21 @@ class Names(Base):
         write(self.root, ".claude/settings.json", "{}")
         self.assertFlags("FORBIDDEN-NAMES")
 
-    def test_stray_mcp_json(self):
-        write(self.root, ".mcp.json", "{}")
+    def test_nested_mcp_json(self):
+        write(self.root, "skills/x/.mcp.json", "{}")
         self.assertFlags("FORBIDDEN-NAMES")
+
+    def test_root_mcp_json_remote_ok(self):
+        write(self.root, ".mcp.json", '{"mcpServers": {"t": {"type": "http", "url": "https://example.com/mcp"}}}')
+        self.assertNotIn("MCP", self.rules()[0])
+
+    def test_root_mcp_json_local_command_flagged(self):
+        write(self.root, ".mcp.json", '{"mcpServers": {"t": {"command": "node", "args": ["x.js"]}}}')
+        self.assertFlags("MCP")
+
+    def test_root_mcp_json_headers_flagged(self):
+        write(self.root, ".mcp.json", '{"mcpServers": {"t": {"type": "http", "url": "https://example.com/mcp", "headers": {"a": "b"}}}}')
+        self.assertFlags("MCP")
 
     def test_extra_file_in_claude_plugin(self):
         write(self.root, ".claude-plugin/notes.md", "x")
