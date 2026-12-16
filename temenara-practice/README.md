@@ -33,3 +33,7 @@ Email [support@dusk.solutions](mailto:support@dusk.solutions). Please do not inc
 ## Change history
 
 - **1.0.0** (December 2026). First release as a separate plugin, split from the combined Temenara plugin.
+
+## Connectors
+
+See [CONNECTORS.md](CONNECTORS.md). This plugin declares the optional Temenara connector in `.mcp.json`. It stores no client or practice data and sends nothing until you connect it. Install `temenara-starter` first.

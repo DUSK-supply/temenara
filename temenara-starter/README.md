@@ -104,6 +104,8 @@ Where there is no tax module, the plugin does not guess rules, rates or dates. M
 
 The plugin works with the connectors you already use. Every connector is read-only by default; writes ask first. Full list: [CONNECTORS.md](CONNECTORS.md).
 
+The plugin also declares one optional remote connector, Temenara, in `.mcp.json`. It stores no client or practice data and sends nothing until you connect it. Every Starter skill works without it.
+
 | Purpose | Options |
 | --- | --- |
 | Accounting | QuickBooks, Xero, FreshBooks, FreeAgent, Sage |
