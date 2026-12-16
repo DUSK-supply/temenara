@@ -1,0 +1,77 @@
+---
+name: weekly-rhythm
+description: "Use when preparing the Monday admin-day brief, the Friday wrap-up, or any weekly summary of sessions, enquiries, money, renewals and routine checks, using counts and aggregates only. Triggers: 'Monday brief', 'week ahead', 'how did the week go'. No client names."
+---
+
+# Weekly rhythm
+
+## Practice boundaries (apply throughout)
+
+- **Setup first.** If `temenara.local.md` (in your Project files) or `.claude/temenara.local.md` is missing, or `setup_complete` is not true, stop and offer `/temenara-starter:setup`.
+- **Approve the exact action.** Prepare and show first; send, book, post, publish or change a record only after a yes to that exact action. Never pay or move money, submit to a tax authority, or delete (archive or void instead).
+- **Codes and no clinical material.** Use client codes or calendar initials, never real names, in chat, notes and files. Never open clinical notes, intake or health answers, supervision records or recordings.
+- **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).
+
+Full rules (connector refusals, standing approvals, tax and legal advice, voice): `${CLAUDE_PLUGIN_ROOT}/skills/practice-guardrails/references/boundaries.md`.
+
+Counts and aggregates only: no names, and no client codes in the main body. Where something needs the practitioner, give the count and offer the detail ("3 sessions need checking: show them?"). The detail, if they ask, uses codes.
+
+Read through saved views and cheap calls first (see `${CLAUDE_PLUGIN_ROOT}/skills/practice-profile/references/notion-map.md` for view ids and the Notion quota).
+
+## Monday brief (admin day)
+
+Window: Tuesday to Friday this week, plus anything due this week.
+
+Sources:
+
+1. The session calendar named in the settings: sessions by day, online or in person, consultations.
+2. Notion Sessions "Needs checking" view: count; also the count with Status "Removed from calendar (check)".
+3. Notion Enquiries counters view ("New Enquiries & Waitlist"), people waiting four weeks or more, next actions due this week, consultations this week.
+4. Notion Renewals "Coming up": due in the next 30 days, and anything overdue.
+5. Notion Requests & incidents: open items and their respond-by dates.
+6. QuickBooks: open invoices (count and total), past due (count), the next reminder date (16th, 21st or 28th), draft invoices waiting for approval around the 1st.
+7. list_triggers: any routine whose last run failed.
+
+Format (one screen):
+
+```text
+Monday brief: week of [DATE]
+Sessions: [n] booked Tue to Fri ([n] online, [n] in person); [n] consultations.
+Needs your eye: [n] sessions to check; [n] removed from the calendar.
+Waiting list: [n] new enquiries; [n] waiting ([n] for 4 weeks or more); [n] next actions due this week.
+Money: [n] invoices open, £[x]; [n] past due. Next reminders go on [DATE] if still unpaid.
+Coming up: [n] renewals in the next 30 days ([categories]); [n] overdue.
+Requests: [n] open; next respond-by [DATE].
+Routines: all ran / [routine] failed on [DATE].
+Suggested for today: 1. … 2. … 3. …
+```
+
+Suggest at most three admin items, most time-sensitive first.
+
+## Friday wrap-up
+
+Window: Monday to today.
+
+```text
+Friday wrap-up: week ending [DATE]
+Sessions: [n] attended; [n] cancelled in time; [n] late cancellations or missed ([n] to confirm whether to charge).
+Enquiries: [n] new; [n] added to the wait list; [n] consultations held; [n] became clients.
+Money: £[x] received this week ([n] payments); [n] invoices still open (£[x]).
+Routine emails: [n] payment reminders; [n] session reminders.
+Carried to Monday: [n] items.
+Next week: [n] sessions booked; [n] regular slots open.
+```
+
+Sources: Notion Sessions statuses for the week; Enquiries rows changed this week (dates); QuickBooks payments received this week (transactions_search, type Payment, date range) and open invoices; Resend list-emails for counts by template (counts only, never addresses).
+
+## Delivering it
+
+In the conversation by default. If the practitioner asks for it by email, it goes from contact@ to contact@ only, and still holds counts only. Saving it to Notion (Tasks & planning) needs their yes.
+
+## Scheduled briefs
+
+If the practitioner sets up a scheduled Monday or Friday run, follow the practice-guardrails unattended rules: read, count, report. The only send allowed is the internal email to the practice inbox.
+
+## Companion tools
+
+Notion notion-weekly-project-digest (what moved in Notion, counts only), enterprise-search:digest (cross-source digest with private sources excluded), productivity:update (method only). Agent: weekly-brief-writer, for scheduled runs.

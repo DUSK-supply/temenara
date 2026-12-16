@@ -1,0 +1,312 @@
+{
+  "_about": "Guidance for Claude, not enforced by any program: what it may do, must ask about, or never does in this practice. Tool names are compared in lower case with any claude_ai_ or plugin_<name>_ server prefix dropped; the first matching rule applies. A decision of setting:<name> means ask, unless the practitioner's settings file says otherwise. A reason of reasons.<key> means the text under that key in the reasons block. Outgoing messages are also checked by hand against the send guard in skills/practice-guardrails/references/guardrails.md. Practice systems are reached through connectors only, never by shell or direct web calls.",
+  "reasons": {
+    "no-delete": "Nothing is deleted in this practice. Archive, void, mark inactive or move to an Archive area instead (with the practitioner's approval), or leave the removal to the practitioner.",
+    "money": "Paying, refunding or moving money, and setting up mandates or subscriptions, are the practitioner's alone. Prepare the details for them instead.",
+    "outward": "Outward action: this needs the practitioner's approval of this exact action. Check the recipient or record, the wording, amounts and dates before allowing it.",
+    "client-messages": "This reads client messages or contact details. It goes ahead only if the practitioner asked for this specific item, and stops if it mentions suicide, self-harm, abuse or danger."
+  },
+  "placeholder_pattern": "\\[(?:PLACEHOLDER|CONFIRM|FIRST[ _-]?NAME|CLIENT[ _-]?NAME|NAME|DATE|TIME|LINK|AMOUNT|ADDRESS|EMAIL)[^\\]]{0,40}\\]",
+  "host_link_pattern": "zoom\\.us/(?:j|s|w|my)/",
+  "client_code_pattern": "\\b(?:CPL|IND)-\\d{3}\\b",
+  "max_external_recipients": 2,
+  "allowed_email_domains": [
+    "example.com",
+    "example.org",
+    "anthropic.com",
+    "resend.dev"
+  ],
+  "scratch_paths": [
+    "/tmp/",
+    "/private/tmp/",
+    "/var/folders/"
+  ],
+  "rules": [
+    {
+      "id": "deny-notion-delete",
+      "tool": "^mcp__notion__notion-delete-",
+      "decision": "deny",
+      "reason": "reasons.no-delete"
+    },
+    {
+      "id": "deny-calendar-delete",
+      "tool": "^mcp__google_calendar__delete_event$|^mcp__notion__notion-calendar-cancel-events$",
+      "decision": "deny",
+      "reason": "Calendar events are removed by the practitioner personally. Also reasons.no-delete."
+    },
+    {
+      "id": "deny-zoom-delete",
+      "tool": "^mcp__zoom_for_claude__meeting_delete$",
+      "decision": "deny",
+      "reason": "Zoom meetings are ended or removed by the practitioner personally. Also reasons.no-delete."
+    },
+    {
+      "id": "deny-quickbooks-delete",
+      "tool": "^mcp__intuit_quickbooks(_labs)?__.*(delete|_remove)",
+      "decision": "deny",
+      "reason": "Use void or inactive instead, with the practitioner's approval. Also reasons.no-delete."
+    },
+    {
+      "id": "deny-resend-remove",
+      "tool": "^mcp__resend__(remove-(?!contact-from-segment$|inbox-thread-label$|suppression$)|batch-remove-suppressions$)",
+      "decision": "deny",
+      "reason": "reasons.no-delete"
+    },
+    {
+      "id": "deny-gmail-delete",
+      "tool": "^mcp__gmail__(trash_|delete_)",
+      "decision": "deny",
+      "reason": "reasons.no-delete"
+    },
+    {
+      "id": "deny-tally-delete",
+      "tool": "^mcp__tally__(delete_forms|delete_submissions|delete_webhook)$",
+      "decision": "deny",
+      "reason": "Close or unpublish a form instead. Also reasons.no-delete."
+    },
+    {
+      "id": "deny-docs-artifacts-delete",
+      "tool": "^mcp__claude_docs__delete$|^mcp__claude-artifacts__delete_(artifact|asset)$",
+      "decision": "deny",
+      "reason": "reasons.no-delete"
+    },
+    {
+      "id": "deny-tally-answers",
+      "tool": "^mcp__tally__fetch_submissions$",
+      "decision": "deny",
+      "reason": "Form answers hold identifying details and health or emergency answers, which Claude never reads. Insights give counts; the practitioner reads the answers in the form tool."
+    },
+    {
+      "id": "deny-zoom-recordings",
+      "tool": "^mcp__zoom_for_claude__(recordings_list|get_recording_resource|get_meeting_assets|my_notes_get_note_content|get_file_content|hub_get_file_content|in_meeting_control|ask)$",
+      "decision": "deny",
+      "reason": "Zoom recordings, transcripts, meeting notes and summaries (including Zoom Docs) and in-meeting controls are clinical or confidential. Claude never opens them."
+    },
+    {
+      "id": "deny-zoom-other",
+      "tool": "^mcp__zoom_(chat_for_claude|revenue_accelerator_connector|canvas|whiteboard_for_claude)__",
+      "decision": "deny",
+      "reason": "Zoom Chat, Revenue Accelerator, Zoom Docs (Canvas) and Whiteboard are not part of the practice and can expose conversations or meeting summaries. Not used."
+    },
+    {
+      "id": "deny-stripe-write",
+      "tool": "^mcp__stripe__(stripe_api_write|manage_stripe_accounts|atlas_company_formation)$",
+      "decision": "deny",
+      "reason": "Also reasons.money. Stripe is read for aggregates only."
+    },
+    {
+      "id": "deny-gocardless-money",
+      "tool": "^mcp__gocardless__(create_payment|create_refund|create_subscription|update_subscription|cancel_payment|cancel_mandate)$",
+      "decision": "deny",
+      "reason": "reasons.money"
+    },
+    {
+      "id": "deny-quickbooks-pay",
+      "tool": "^mcp__intuit_quickbooks(_labs)?__(qbo_billpay_prepare_bill_payment|money_onboarding_application_submit|qbo_onboarding_submit|qbo_lending_shop_loans)$",
+      "decision": "deny",
+      "reason": "reasons.money"
+    },
+    {
+      "id": "deny-quickbooks-old-writes",
+      "tool": "^mcp__intuit_quickbooks__.*(create|update|send|delete|duplicate|operate|submit|import|prepare|post_|save|assign|add_)",
+      "decision": "setting:accounting_writes",
+      "reason": "Change through the Intuit QuickBooks connector. The practitioner approves each posting, send or change. Paying bills, payroll and lending stay refused."
+    },
+    {
+      "id": "deny-quickbooks-payroll",
+      "tool": "^mcp__intuit_quickbooks(_labs)?__qbo_payroll_(create|update|save|assign)",
+      "decision": "deny",
+      "reason": "Payroll changes move money, which is the practitioner's alone."
+    },
+    {
+      "id": "deny-hmrc-submit",
+      "tool": "^mcp__(flonancial|aligned-tax|aligned_tax)__.*(submit|declaration|finali[sz]e)|^mcp__[\\w-]*(?:tax|hmrc|mtd|irs|cra|ato|flonancial|freeagent|xero|sage|quickbooks|gusto|turbotax|hrblock)[\\w-]*__.*(submit|file[_-]?return|e[_-]?file|declaration|finali[sz]e)",
+      "decision": "deny",
+      "reason": "Submitting anything to a tax authority (HMRC, IRS, CRA, ATO or any other) is the practitioner's alone. Prepare the figures and the checklist; they submit them themselves."
+    },
+    {
+      "id": "deny-browser-portals",
+      "tool": "^mcp__claude-in-chrome__(navigate|tabs_create_mcp)$",
+      "input": "pixieset\\.com|simplepractice\\.com|jane\\.app|janeapp\\.com|writeupp\\.com|carepatron\\.com|theranest\\.com|therapynotes\\.com|practicebetter\\.io|tebra\\.com|ehryourway\\.com|cliniko\\.com|halaxy\\.com|power-diary\\.com|zandahealth\\.com|tax\\.service\\.gov\\.uk|access\\.service\\.gov\\.uk|gateway\\.gov\\.uk|sa\\.www4\\.irs\\.gov|irs\\.gov/account|cra-arc\\.gc\\.ca|canada\\.ca/en/revenue-agency/services/e-services|ato\\.gov\\.au/online|my\\.gov\\.au|lloydsbank|lloyds\\.co|online\\.lloyds|onlinebanking|online-banking|ibanking|netbanking|secure\\.[\\w-]*bank",
+      "decision": "deny",
+      "reason": "Practice management systems (they hold clinical notes and client records), tax authority accounts and online banking are not used by Claude in the browser: client records, tax submissions and money stay with the practitioner."
+    },
+    {
+      "id": "deny-cloudflare-write",
+      "tool": "^mcp__cloudflare__execute$",
+      "input": "method[\\\"']?\\s*[:=]\\s*[\\\"'](post|put|patch|delete)[\\\"']|\\.(create|update|edit|delete|patch)\\s*\\(",
+      "decision": "deny",
+      "reason": "Cloudflare is read-only for this practice. DNS and email routing changes are made by the practitioner's administrator after the practitioner agrees."
+    },
+    {
+      "id": "ask-resend-send",
+      "tool": "^mcp__resend__(send-email|send-batch-emails|send-broadcast|create-broadcast|update-broadcast|send-inbox-draft|send-new-inbox-email|reply-to-inbox-thread-email|forward-inbox-thread-email|share-email|send-event)$",
+      "decision": "setting:outward_actions",
+      "reason": "reasons.outward",
+      "tags": [
+        "outward-message"
+      ]
+    },
+    {
+      "id": "ask-gmail-send",
+      "tool": "^mcp__gmail__(send_message|reply|forward|create_draft|update_draft)$",
+      "decision": "setting:outward_actions",
+      "reason": "reasons.outward",
+      "tags": [
+        "outward-message"
+      ]
+    },
+    {
+      "id": "ask-zoho",
+      "tool": "^mcp__zoho_mail__zohomcp_executetool$",
+      "decision": "ask",
+      "reason": "Zoho Mail: this may read or send practice email. Also reasons.outward.",
+      "tags": [
+        "outward-message"
+      ]
+    },
+    {
+      "id": "ask-read-messages",
+      "tool": "^mcp__resend__(get-received-email|list-received-emails|get-received-email-attachment|list-received-email-attachments|get-inbox-thread|list-inbox-threads|get-inbox-thread-email|list-inbox-thread-emails|search-inbox-threads|list-contacts|get-contact|list-broadcast-recipients)$|^mcp__gmail__(search_threads|get_thread|get_message|get_draft|list_drafts|download_gmail_attachment)$|^mcp__gocardless__(list_customers|get_customer)$",
+      "decision": "ask",
+      "reason": "reasons.client-messages"
+    },
+    {
+      "id": "ask-read-mail",
+      "tool": "^mcp__(outlook|microsoft[\\w-]*|m365|office365|ms365)[\\w-]*__.*(get|read|list|search|fetch)[\\w-]*(message|mail|email|thread|attachment)",
+      "decision": "ask",
+      "reason": "reasons.client-messages"
+    },
+    {
+      "id": "deny-practice-system-notes",
+      "tool": "^mcp__[\\w-]*(simplepractice|jane|writeupp|carepatron|theranest|therapynotes|cliniko|halaxy|power[_-]?diary|practice[_-]?better|tebra)[\\w-]*__.*(note|chart|clinical|assessment|treatment|diagnos|progress|intake|questionnaire|recording|transcript)",
+      "decision": "deny",
+      "reason": "Clinical notes, charts, intake and assessment answers in a practice management system are never opened by Claude. Appointment times, invoices and codes only."
+    },
+    {
+      "id": "ask-stripe-customers",
+      "tool": "^mcp__stripe__(stripe_api_read|stripe_api_search|stripe_search)$",
+      "input": "customer|payment_method|billing_details|receipt_email|\\bcharges?\\b",
+      "decision": "ask",
+      "reason": "Stripe customer and charge records hold client names. Payouts and balance transactions give totals; this record is read only if the practitioner asked for it."
+    },
+    {
+      "id": "ask-calendar",
+      "tool": "^mcp__google_calendar__(create_event|update_event|respond_to_event)$|^mcp__notion__notion-calendar-(create|update)-events$",
+      "decision": "setting:outward_actions",
+      "reason": "Calendar change. Also reasons.outward."
+    },
+    {
+      "id": "ask-zoom",
+      "tool": "^mcp__zoom_for_claude__(meeting_create|meeting_update|capabilities_invoke_write|capabilities_invoke_read|search)$",
+      "decision": "setting:outward_actions",
+      "reason": "Zoom change or broad Zoom read. Also reasons.outward."
+    },
+    {
+      "id": "ask-quickbooks-writes",
+      "tool": "^mcp__intuit_quickbooks_labs__(transactions_(create|update|void|send|reclassify_lines)|contacts_(create|update|deactivate)|items_(create|update)|accounts_(create|update)|lists_(create|update)|bank_feed_(categorize|create_rule|update_rule|review|undo|sync|transaction_import_start)|reconciliation_(begin|update|set_cleared|finish|cancel|undo)|recurring_(create|update)|company_(update_info|set_exchange_rate|close_books)|attachments_(upload|link|begin_upload)|tax_create_(agency|code)|qbo_sales_(create|send|update)_payment_link|firm_continue_\\w+|quickbooks_labs_connect)$",
+      "decision": "setting:accounting_writes",
+      "reason": "Accounting posting or send: the practitioner approves each posting. Also reasons.outward."
+    },
+    {
+      "id": "ask-gocardless-links",
+      "tool": "^mcp__gocardless__(create_payment_link|create_payment_template_link|integrate_with_gocardless)$",
+      "decision": "ask",
+      "reason": "Payment link. Also reasons.outward."
+    },
+    {
+      "id": "ask-notion-writes",
+      "tool": "^mcp__notion__notion-(create|update|move|duplicate|restore|convert|upload|link|resolve|set-|complete-mcp-setup)",
+      "decision": "setting:notion_writes",
+      "reason": "Notion change: the practitioner approves each status change, new page or edit in Notion. Also reasons.outward."
+    },
+    {
+      "id": "ask-tally-writes",
+      "tool": "^mcp__tally__(create_new_form|create_blocks|configure_blocks|update_\\w+|set_\\w+|remove_\\w+|move_blocks|reposition_\\w+|apply_logic|publish_form|create_webhook|update_webhook|manage_translations|send_feedback|extract_brand)$",
+      "decision": "setting:outward_actions",
+      "reason": "Tally form change or publish. Also reasons.outward."
+    },
+    {
+      "id": "ask-cloudflare",
+      "tool": "^mcp__cloudflare__(execute|d1_studio|usage_alert|submit_feedback)$",
+      "decision": "ask",
+      "reason": "Cloudflare is read-only for this practice. Allow only a read (GET) that the practitioner asked for."
+    },
+    {
+      "id": "ask-tax-drafts",
+      "tool": "^mcp__flonancial__save_quarterly_draft$|^mcp__aligned-tax__(add|apply|confirm|create|keep|leave|prepare|record|resolve|resume|retry|review|save|start|stop|undo|upload|use|void)|^mcp__[\\w-]*(?:tax|hmrc|mtd|irs|cra|ato|flonancial|freeagent|xero|sage|quickbooks|gusto|turbotax|hrblock)[\\w-]*__.*(draft|prepare|save|obligation[_-]?update)",
+      "decision": "ask",
+      "reason": "Tax software change. Use only the product that holds the earlier periods, and nothing is submitted: submitting to a tax authority is the practitioner's alone."
+    },
+    {
+      "id": "ask-browser-actions",
+      "tool": "^mcp__claude-in-chrome__(form_input|javascript_tool|upload_image)$",
+      "decision": "ask",
+      "reason": "Browser action on a signed-in site. Also reasons.outward."
+    },
+    {
+      "id": "ask-triggers",
+      "tool": "^mcp__claude-code-remote__(create_trigger|update_trigger|delete_trigger|fire_trigger)$",
+      "decision": "ask",
+      "reason": "Scheduled routine change. Unattended routines draft and report; they never send or change records without a standing approval from the practitioner."
+    },
+    {
+      "id": "ask-feedback",
+      "tool": "(submit[-_]feedback|send[-_]feedback|feedback_send)$",
+      "decision": "ask",
+      "reason": "Sends feedback to a software company. It must hold no client details."
+    },
+    {
+      "id": "ask-memory-delete",
+      "tool": "^mcp__memory__memory_delete$",
+      "decision": "ask",
+      "reason": "Removes a project note. Also reasons.no-delete."
+    },
+    {
+      "id": "ask-resend-membership",
+      "tool": "^mcp__resend__(remove-contact-from-segment|remove-inbox-thread-label|remove-suppression)$",
+      "decision": "setting:outward_actions",
+      "reason": "Changes who receives practice emails. Also reasons.outward."
+    },
+    {
+      "id": "ask-gmail-labels",
+      "tool": "^mcp__gmail__(untrash_|unlabel_|label_|update_message_labels|apply_sensitive|mark_|unmark_|create_label|update_label)",
+      "decision": "ask",
+      "reason": "Changes the mailbox. Also reasons.outward."
+    },
+    {
+      "id": "allow-internal",
+      "tool": "^mcp__(hearthbot|memory|client_resources|claude_docs|claude-artifacts|claude-code-remote)__",
+      "decision": "allow"
+    },
+    {
+      "id": "allow-generic-read",
+      "tool": "^mcp__[\\w-]+?__(get|list|search|fetch|read|find|check|preview|describe|query|lookup|view|count|whoami|docs|ping|usage|summar)",
+      "decision": "allow"
+    },
+    {
+      "id": "deny-generic-delete",
+      "tool": "^mcp__.*(^|[_-])(delete|remove|trash|destroy|purge|erase)([_-]|$)",
+      "decision": "deny",
+      "reason": "reasons.no-delete"
+    },
+    {
+      "id": "deny-generic-money",
+      "tool": "^mcp__[\\w-]+?__(.*[_-])?(refunds?|transfers?|payouts?|pay[_-]?bills?|bill[_-]?payments?|batch[_-]?payments?|charges?|send[_-]?money|make[_-]?payment|pay[_-]?invoice|pay)([_-]|$)",
+      "decision": "deny",
+      "reason": "Paying, refunding or moving money is the practitioner's alone. Prepare the details for them instead."
+    },
+    {
+      "id": "ask-accounting-writes",
+      "tool": "^mcp__(xero|freeagent|sage|freshbooks|wave|myob)[\\w-]*__(?!(get|list|search|fetch|read|find|query|view|describe))",
+      "decision": "setting:accounting_writes",
+      "reason": "Accounting posting, send or change: the practitioner approves each one. Also reasons.outward."
+    },
+    {
+      "id": "ask-generic-write",
+      "tool": "^mcp__[\\w-]+?__(.*[_-])?(send|publish|submit|create|update|write|cancel|pay|refund|transfer|import|upload|share|post|invite|schedule|archive|move|add|apply|confirm|connect|enable|rotate|revoke|replay|verify|duplicate|compose|reply|forward|respond)([_-].*)?$",
+      "decision": "setting:outward_actions",
+      "reason": "Change in a connected system. Also reasons.outward."
+    }
+  ]
+}
