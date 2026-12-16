@@ -35,7 +35,7 @@ describe("oauth mode", () => {
   it("serves public tools when no token is presented (guest)", async () => {
     const res = await call({ ...baseEnv, AUTH_SERVER: fakeAuthServer({}) }, {});
     expect(res.status).toBe(200);
-    expect(await toolCount(res)).toBe(3);
+    expect(await toolCount(res)).toBe(4);
   });
 
   it("rejects an invalid token with 401", async () => {
@@ -47,7 +47,7 @@ describe("oauth mode", () => {
     const env = { ...baseEnv, AUTH_SERVER: fakeAuthServer({ accountId: "acc_1", plan: "starter" }) };
     const res = await call(env, { authorization: "Bearer good" });
     expect(res.status).toBe(200);
-    expect(await toolCount(res)).toBe(9);
+    expect(await toolCount(res)).toBe(6);
   });
 
   it("denies a valid token whose props carry an unknown plan", async () => {

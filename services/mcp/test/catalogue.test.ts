@@ -18,21 +18,24 @@ describe("catalogue contract", () => {
     }
   });
 
-  it('starts every description with "Use when" and says what the tool does not do', () => {
+  it("describes what the tool does, never instructs Claude, and says what it does not do", () => {
     for (const t of TOOLS) {
-      expect(t.description, t.name).toMatch(/^Use when /);
+      expect(t.description, t.name).not.toMatch(/^Use (when|this)/i);
+      expect(t.description, t.name).not.toMatch(/\b(you must|always call|call this|ignore previous|then call)\b/i);
       expect(t.description, t.name).toMatch(/Does not /);
+      expect(t.title.length, t.name).toBeGreaterThan(0);
     }
   });
 
-  it("never marks a tool destructive; reads are readOnly; writes need an idempotency key", () => {
+  it("reads are readOnly; state-changing tools are destructive and need an idempotency key", () => {
     for (const t of TOOLS) {
-      expect(t.annotations.destructiveHint, t.name).toBe(false);
       const props = (toJSONSchema(t.input) as { properties?: Record<string, unknown> }).properties ?? {};
       if (CAPABILITIES[t.capability].readOnly) {
         expect(t.annotations.readOnlyHint, t.name).toBe(true);
+        expect(t.annotations.destructiveHint, t.name).toBe(false);
       } else {
         expect(t.annotations.readOnlyHint, t.name).toBe(false);
+        expect(t.annotations.destructiveHint, t.name).toBe(true);
         expect(Object.keys(props), t.name).toContain("idempotency_key");
       }
     }

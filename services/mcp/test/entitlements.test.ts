@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { CAPABILITIES, can, capabilitiesFor, parsePlan, PLANS } from "../src/entitlements";
 
-const publicCaps = ["mcp.plan.status", "mcp.directory.bodies", "mcp.directory.sources"] as const;
+const publicCaps = ["mcp.plan.status", "mcp.directory.bodies", "mcp.directory.sources", "mcp.agent_brief.get"] as const;
 
 describe("parsePlan", () => {
   it("accepts every known plan", () => {

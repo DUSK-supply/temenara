@@ -32,7 +32,7 @@ describe("tool listing is gated by plan, generated from the matrix", () => {
 
   it("no token at all behaves as guest", async () => {
     const { body } = await rpc("tools/list", {});
-    expect(body.result.tools.length).toBe(3);
+    expect(body.result.tools.length).toBe(4);
   });
 });
 
@@ -44,7 +44,7 @@ describe("tool calls are gated by plan", () => {
   });
 
   it("guest calling a starter tool gets no result", async () => {
-    const { body } = await callTool("guest", "temenara_profile_get", {});
+    const { body } = await callTool("guest", "temenara_reference_get", { key: "uk-tax-dates" });
     expect(body.error ?? body.result?.isError).toBeTruthy();
   });
 
@@ -86,30 +86,43 @@ describe("input validation", () => {
   });
 
   it("requires an idempotency key on write tools", async () => {
-    const { body } = await callTool("starter", "temenara_reminders_set", {
-      kind: "renewal",
-      label: "Insurance renewal",
-      due_on: "2027-03-01",
-    });
+    const { body } = await callTool("practice", "temenara_legal_fetch_run", { bodies: ["bacp"] });
     expect(body.error ?? body.result?.isError).toBeTruthy();
   });
 
   it("accepts a valid write call and echoes the idempotency key", async () => {
-    const { body } = await callTool("starter", "temenara_reminders_set", {
-      kind: "renewal",
-      label: "Insurance renewal",
-      due_on: "2027-03-01",
+    const { body } = await callTool("practice", "temenara_legal_fetch_run", {
+      bodies: ["bacp"],
       idempotency_key: "key-0001",
     });
     expect(body.result.isError).toBeFalsy();
     expect(body.result.structuredContent.idempotency_key).toBe("key-0001");
   });
 
-  it("rejects a profile that carries a client-like field", async () => {
-    const { body } = await callTool("starter", "temenara_profile_put", {
-      profile: { session_fee_pence: 6000, client_notes: "x" },
-      idempotency_key: "key-0002",
-    });
-    expect(body.error ?? body.result?.isError).toBeTruthy();
+});
+
+describe("agent briefs by tier", () => {
+  it("is listed for guests and returns plan_required for a core brief", async () => {
+    expect(await listToolNames("guest")).toContain("temenara_agent_brief");
+    const { body } = await callTool("guest", "temenara_agent_brief", { agent_id: "weekly-brief-writer" });
+    expect(body.result.isError).toBe(true);
+    expect(body.result.structuredContent.error.code).toBe("plan_required");
+    expect(JSON.stringify(body)).not.toContain("Monday");
+  });
+
+  it("starter reads a core brief but not a practice brief", async () => {
+    const core = await callTool("starter", "temenara_agent_brief", { agent_id: "weekly-brief-writer" });
+    expect(core.body.result.isError).toBeFalsy();
+    expect(core.body.result.structuredContent.markdown).toContain("weekly-brief-writer");
+    const paid = await callTool("starter", "temenara_agent_brief", { agent_id: "books-reconciler" });
+    expect(paid.body.result.structuredContent.error.code).toBe("plan_required");
+    expect(JSON.stringify(paid.body)).not.toContain("reconcil");
+  });
+
+  it("practice reads a practice brief; guest agents are not served", async () => {
+    const paid = await callTool("practice", "temenara_agent_brief", { agent_id: "books-reconciler" });
+    expect(paid.body.result.isError).toBeFalsy();
+    const guest = await callTool("practice", "temenara_agent_brief", { agent_id: "send-gate-reviewer" });
+    expect(guest.body.result.structuredContent.error.code).toBe("not_found");
   });
 });

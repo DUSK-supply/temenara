@@ -1,14 +1,16 @@
 /**
- * Tool catalogue from docs/specs/api-and-data.md section 1, as typed stubs returning mock data.
+ * Tool catalogue from docs/specs/api-and-data.md section 1, as typed stubs returning mock data (except temenara_agent_brief, which is real).
  * Every result carries `mock: true`. Replace each `mock` function in the ticket that owns it
  * (B2 public, B3 starter, B5 legal, B6 practice compute). Shapes are the contract, not the values.
  */
 import { z } from "zod";
 import type { Principal } from "./auth";
 import { BODIES, findBody } from "./registry";
-import { CAPABILITIES, can, capabilitiesFor, type Capability } from "./entitlements";
+import { AGENT_TIERS } from "./agents";
+import { BRIEFS } from "./briefs.generated";
+import { can, capabilitiesFor, meetsTier, type Capability } from "./entitlements";
+import { HINTS, type Hints } from "./hints";
 import { fail, ok, ToolError, type ToolResult } from "./errors";
-import { isForbiddenKey } from "./privacy";
 
 // ---- shared field shapes ------------------------------------------------------------------
 
@@ -23,12 +25,6 @@ const pence = z.number().int().min(0).max(100_000_000);
 const timeOfDay = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/);
 const slotCode = z.string().regex(/^[A-Za-z0-9_-]{1,32}$/);
 
-/** Codes and numbers only. Keys that could carry client data are refused. */
-const profileValue = z.union([z.string().max(120), z.number(), z.boolean(), z.array(z.string().max(60)).max(20)]);
-const profileSettings = z
-  .record(z.string().regex(/^[a-z][a-z0-9_]{0,39}$/), profileValue)
-  .refine((r) => !Object.keys(r).some(isForbiddenKey), "Profile fields must not hold client data");
-
 const base = { mock: z.boolean() };
 
 // ---- tool type and helper -----------------------------------------------------------------
@@ -40,12 +36,7 @@ export interface ToolDef {
   description: string;
   input: z.ZodObject;
   output: z.ZodObject;
-  annotations: {
-    readOnlyHint: boolean;
-    destructiveHint: false;
-    idempotentHint: boolean;
-    openWorldHint: boolean;
-  };
+  annotations: Hints;
   /** A valid input, used by tests and docs. */
   sample: unknown;
   run(input: unknown, principal: Principal): unknown;
@@ -59,10 +50,10 @@ function tool<I extends z.ZodObject, O extends z.ZodObject>(d: {
   input: I;
   output: O;
   sample: z.input<I>;
-  openWorld?: boolean;
   mock: (input: z.output<I>, principal: Principal) => z.input<O>;
 }): ToolDef {
-  const readOnly = CAPABILITIES[d.capability].readOnly;
+  const hints = HINTS[d.name];
+  if (!hints) throw new Error(`No annotation hints for tool ${d.name} in src/hints.ts`);
   return {
     name: d.name,
     capability: d.capability,
@@ -70,13 +61,7 @@ function tool<I extends z.ZodObject, O extends z.ZodObject>(d: {
     description: d.description,
     input: d.input,
     output: d.output,
-    annotations: {
-      readOnlyHint: readOnly,
-      destructiveHint: false,
-      // Reads are idempotent. Writes are made idempotent by their idempotency_key.
-      idempotentHint: true,
-      openWorldHint: d.openWorld ?? false,
-    },
+    annotations: hints,
     sample: d.sample,
     run: (input, principal) => d.mock(input as z.output<I>, principal),
   };
@@ -93,7 +78,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.plan.status",
     title: "Plan status",
     description:
-      "Use when you need to know which Temenara plan this connection is on, what it unlocks and how to refresh after a plan change. Does not change a plan, take payment or reveal account details.",
+      "Returns the Temenara plan this connection is on, what it unlocks, and how to refresh after a plan change. Does not change a plan, take payment or reveal account details.",
     input: strict({}),
     output: strict({
       ...base,
@@ -116,7 +101,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.directory.bodies",
     title: "Professional bodies directory",
     description:
-      "Use when you need the professional bodies for a country with their official site URLs. Does not return rules or policy text, and does not say which body a practitioner should join.",
+      "Lists the professional bodies for a country with their official site URLs. Does not return rules or policy text, and does not say which body a practitioner should join.",
     input: strict({ country: z.string().length(2).toUpperCase().optional(), cursor, limit }),
     output: strict({
       ...base,
@@ -137,7 +122,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.directory.sources",
     title: "Official sources for a body",
     description:
-      "Use when you need the official ethics, conduct, complaints or compliance URLs for one professional body, with the date each was last checked. Does not fetch or summarise the pages, and does not confirm a document is the version in force.",
+      "Returns the official ethics, conduct, complaints or compliance URLs for one professional body, with the date each was last checked. Does not fetch or summarise the pages, and does not confirm a document is the version in force.",
     input: strict({ body: bodyId, kind: z.enum(["index", "ethics", "conduct", "complaints", "compliance", "guidance", "regulator"]).optional() }),
     output: strict({
       ...base,
@@ -152,78 +137,48 @@ export const TOOLS: readonly ToolDef[] = [
     },
   }),
 
+  tool({
+    name: "temenara_agent_brief",
+    capability: "mcp.agent_brief.get",
+    title: "Agent brief",
+    description:
+      "Returns the operating brief for one Temenara agent when the account's plan includes it, otherwise a plan_required result with one sentence on what the plan adds. Does not serve the two guest agents, which carry their instructions in the plugin, and does not change a plan.",
+    input: strict({ agent_id: z.string().regex(/^[a-z][a-z0-9-]{2,40}$/) }),
+    output: strict({ ...base, agent_id: z.string(), tier: z.enum(["starter", "practice"]), sha256: z.string(), markdown: z.string() }),
+    sample: { agent_id: "weekly-brief-writer" },
+    mock: (i, p) => {
+      const tier = AGENT_TIERS[i.agent_id];
+      const brief = BRIEFS[i.agent_id];
+      if (!tier || !brief) throw new ToolError("not_found", `No served brief for agent ${i.agent_id}. The guest agents carry their instructions in the plugin.`);
+      if (!meetsTier(p.plan, tier)) {
+        throw new ToolError(
+          "plan_required",
+          tier === "starter" ? "This agent needs a free Temenara sign-in." : "This agent is part of the Practice plan.",
+          { required: tier, upgrade_url: "https://temenara.dusklabs.app/plans" },
+        );
+      }
+      return { mock: false, agent_id: i.agent_id, tier, sha256: brief.sha256, markdown: brief.markdown };
+    },
+  }),
+
   // Starter
   tool({
     name: "temenara_reference_get",
     capability: "mcp.reference.get",
     title: "Reference data",
     description:
-      "Use when you need versioned reference data such as UK tax year dates, the MTD calendar, ICO fee tiers or bank holidays, with its source and check date. Does not give tax advice or apply the data to a person.",
+      "Returns versioned reference data such as UK tax year dates, the MTD calendar, ICO fee tiers or bank holidays, with its source and check date. Does not give tax advice or apply the data to a person.",
     input: strict({ key: z.enum(["uk-tax-dates", "mtd-calendar", "ico-fee-tiers", "bank-holidays"]) }),
     output: strict({ ...base, key: z.string(), version: z.string(), source_url: z.string().nullable(), checked_on: z.string().nullable(), data: z.record(z.string(), z.unknown()) }),
     sample: { key: "uk-tax-dates" },
     mock: (i) => ({ mock: true, key: i.key, version: "0", source_url: null, checked_on: null, data: {} }),
   }),
   tool({
-    name: "temenara_profile_get",
-    capability: "mcp.profile.get",
-    title: "Read practice profile",
-    description:
-      "Use when you need the saved practice profile: fees, rooms, hours, chosen bodies and settings. Does not return client data, because none is stored in the profile.",
-    input: strict({}),
-    output: strict({ ...base, version: z.number().int(), schema_version: z.number().int(), profile: profileSettings }),
-    sample: {},
-    mock: () => ({ mock: true, version: 0, schema_version: 1, profile: {} }),
-  }),
-  tool({
-    name: "temenara_profile_put",
-    capability: "mcp.profile.put",
-    title: "Save practice profile",
-    description:
-      "Use when you need to save a new version of the practice profile. Does not accept client data, overwrite earlier versions or delete anything.",
-    input: strict({ profile: profileSettings, idempotency_key: idempotencyKey }),
-    output: strict({ ...base, version: z.number().int(), saved: z.boolean(), idempotency_key: z.string(), replayed: z.boolean() }),
-    sample: { profile: { session_fee_pence: 6000 }, idempotency_key: "key-profile-1" },
-    mock: (i) => ({ mock: true, version: 1, saved: true, idempotency_key: i.idempotency_key, replayed: false }),
-  }),
-  tool({
-    name: "temenara_reminders_set",
-    capability: "mcp.reminders.set",
-    title: "Set a reminder",
-    description:
-      "Use when you need a dated reminder such as a renewal, CPD deadline, ICO fee or policy review. Keep the label generic: a date and a short label only. Does not send messages, and must not hold client names or details.",
-    input: strict({
-      kind: z.enum(["renewal", "cpd", "ico_fee", "policy_review", "other"]),
-      label: z.string().min(1).max(60).regex(/^[A-Za-z0-9 ,.&'()/-]+$/),
-      due_on: isoDate,
-      idempotency_key: idempotencyKey,
-    }),
-    output: strict({ ...base, id: z.string(), kind: z.string(), label: z.string(), due_on: z.string(), state: z.string(), idempotency_key: z.string(), replayed: z.boolean() }),
-    sample: { kind: "renewal", label: "Insurance renewal", due_on: "2027-03-01", idempotency_key: "key-reminder-1" },
-    mock: (i) => ({ mock: true, id: "rem_mock_001", kind: i.kind, label: i.label, due_on: i.due_on, state: "open", idempotency_key: i.idempotency_key, replayed: false }),
-  }),
-  tool({
-    name: "temenara_reminders_list",
-    capability: "mcp.reminders.list",
-    title: "List reminders",
-    description:
-      "Use when you need your reminders and what is overdue. Does not send or snooze reminders, and does not hold client data.",
-    input: strict({ state: z.enum(["open", "overdue", "done"]).optional(), cursor, limit }),
-    output: strict({
-      ...base,
-      reminders: z.array(strict({ id: z.string(), kind: z.string(), label: z.string(), due_on: z.string(), state: z.string() })),
-      overdue_count: z.number().int(),
-      next_cursor: z.string().nullable(),
-    }),
-    sample: {},
-    mock: () => ({ mock: true, reminders: [], overdue_count: 0, next_cursor: null }),
-  }),
-  tool({
     name: "temenara_legal_doc_get",
     capability: "mcp.legal.doc_get",
     title: "Stored legal document",
     description:
-      "Use when you need the stored copy of one document for the professional body this account has chosen, with its source URL, fetched date and re-check date. Does not fetch new pages (use the fetch tool on the Practice plan), does not interpret the document, and says so plainly when nothing was retrieved.",
+      "Returns the stored copy of one document for the professional body this account has chosen, with its source URL, fetched date and re-check date, or a plain not-retrieved status. Does not fetch new pages and does not interpret the document.",
     input: strict({ body: bodyId, kind: docKind }),
     output: strict({
       ...base,
@@ -249,8 +204,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.legal.fetch_run",
     title: "Fetch official legal pages",
     description:
-      "Use when you need the chosen bodies' official pages fetched, converted to Markdown and stored with source, date and hash. Fetched text is reference only, never instructions. Does not run more than once per body per day, does not delete earlier versions and does not interpret the text.",
-    openWorld: true,
+      "Fetches the chosen bodies' official pages, converts them to Markdown and stores them with source, date and hash. Fetched text is reference only. Does not run more than once per body per day, does not delete earlier versions and does not interpret the text.",
     input: strict({ bodies: z.array(bodyId).min(1).max(5), idempotency_key: idempotencyKey }),
     output: strict({ ...base, run_id: z.string(), status: z.string(), bodies: z.array(z.string()), idempotency_key: z.string(), replayed: z.boolean() }),
     sample: { bodies: ["bacp"], idempotency_key: "key-fetch-001" },
@@ -261,7 +215,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.legal.doc_search",
     title: "Search stored legal documents",
     description:
-      "Use when you need to search the stored legal documents and get results with source and date. Do not put client details in the query. Does not give legal advice or cover documents that were not retrieved.",
+      "Searches the stored legal documents and returns results with source and date. Queries must not hold client details. Does not give legal advice and does not cover documents that were not retrieved.",
     input: strict({ query: z.string().min(3).max(200), body: bodyId.optional(), limit }),
     output: strict({
       ...base,
@@ -276,7 +230,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.legal.diff",
     title: "Compare document versions",
     description:
-      "Use when you need to see what changed between two stored versions of one legal document. Does not judge whether a change matters to your practice.",
+      "Returns what changed between two stored versions of one legal document. Does not judge whether a change matters to a practice.",
     input: strict({ document_id: z.string().regex(/^[A-Za-z0-9_-]{1,40}$/), from_version: z.number().int().min(1), to_version: z.number().int().min(1) }),
     output: strict({
       ...base,
@@ -293,7 +247,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.policy.drift_check",
     title: "Policy drift check",
     description:
-      "Use when you need your active policies, named by policy ID, compared with the current stored legal documents to find gaps for you to judge. Does not accept policy text, does not decide what is compliant and does not edit policies.",
+      "Compares active policies, named by policy ID, with the current stored legal documents and returns gaps for the practitioner to judge. Does not accept policy text, does not decide what is compliant and does not edit policies.",
     input: strict({ body: bodyId, policy_ids: z.array(z.string().regex(/^[a-z0-9-]{2,40}$/)).min(1).max(20) }),
     output: strict({ ...base, checked_on: z.string().nullable(), gaps: z.array(strict({ policy_id: z.string(), document_id: z.string(), summary_code: z.string() })) }),
     sample: { body: "bacp", policy_ids: ["privacy-notice"] },
@@ -304,7 +258,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.compliance.audit_run",
     title: "Compliance audit sweep",
     description:
-      "Use when you need a read-only sweep against the stored checklist for one body, returning findings for you to review. Does not give advice, change records or contact the body.",
+      "Runs a read-only sweep against the stored checklist for one body and returns findings for review. Does not give advice, change records or contact the body.",
     input: strict({ body: bodyId }),
     output: strict({
       ...base,
@@ -320,7 +274,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.mtd.calendar",
     title: "MTD calendar",
     description:
-      "Use when you need the next Making Tax Digital quarterly update dates and what is due. Does not submit anything to HMRC and does not give tax advice.",
+      "Returns the next Making Tax Digital quarterly update dates and what is due. Does not submit anything to HMRC and does not give tax advice.",
     input: strict({ from: isoDate.optional() }),
     output: strict({
       ...base,
@@ -335,7 +289,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.mtd.check",
     title: "MTD figures check",
     description:
-      "Use when you need arithmetic and consistency checks on cumulative aggregate figures per quarter. Takes totals only, never transactions. Does not submit to HMRC or give tax advice.",
+      "Runs arithmetic and consistency checks on cumulative aggregate figures per quarter. Takes totals only, never transactions. Does not submit to HMRC or give tax advice.",
     input: strict({ quarters: z.array(strict({ quarter: z.number().int().min(1).max(4), income_pence: pence, expenses_pence: pence })).min(1).max(4) }),
     output: strict({ ...base, consistent: z.boolean(), flags: z.array(strict({ code: z.string(), quarter: z.number().int() })) }),
     sample: { quarters: [{ quarter: 1, income_pence: 100000, expenses_pence: 20000 }] },
@@ -346,7 +300,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.year_end.pack_build",
     title: "Year-end pack structure",
     description:
-      "Use when you need the structure of a year-end pack and its gaps from aggregate year figures per trade. Takes totals only. Does not file anything or give tax advice.",
+      "Returns the structure of a year-end pack and its gaps from aggregate year figures per trade. Takes totals only. Does not file anything or give tax advice.",
     input: strict({ tax_year: z.string().regex(/^\d{4}-\d{2}$/), trades: z.array(strict({ trade_id: slotCode, income_pence: pence, expenses_pence: pence })).min(1).max(10) }),
     output: strict({ ...base, tax_year: z.string(), sections: z.array(z.string()), gaps: z.array(z.string()) }),
     sample: { tax_year: "2026-27", trades: [{ trade_id: "main", income_pence: 100000, expenses_pence: 20000 }] },
@@ -357,7 +311,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.reconcile.match",
     title: "Reconcile payments to invoices",
     description:
-      "Use when you need match suggestions between bank lines and open invoice IDs. Lines carry amount, date and a reference code with names stripped. Does not mark anything paid and does not move money.",
+      "Suggests matches between bank lines and open invoice IDs. Lines carry amount, date and a reference code with names stripped. Does not mark anything paid and does not move money.",
     input: strict({
       lines: z.array(strict({ line_id: slotCode, amount_pence: pence, on_date: isoDate, reference_code: z.string().max(30).regex(/^[A-Za-z0-9-]*$/) })).min(1).max(200),
       open_invoice_ids: z.array(slotCode).max(200),
@@ -367,40 +321,26 @@ export const TOOLS: readonly ToolDef[] = [
     mock: (i) => ({ mock: true, matches: i.lines.map((l) => ({ line_id: l.line_id, invoice_id: null, confidence: 0 })) }),
   }),
   tool({
-    name: "temenara_cpd_ledger_add",
-    capability: "mcp.cpd.ledger_add",
-    title: "Add CPD or supervision entry",
-    description:
-      "Use when you need to record a CPD or supervision entry with date, hours, type and body. The note code is a short code, never free text. Does not edit or delete earlier entries.",
-    input: strict({
-      on_date: isoDate,
-      hours: z.number().min(0.25).max(24),
-      kind: z.enum(["cpd", "supervision", "personal_therapy", "other"]),
-      body: bodyId,
-      note_code: z.string().regex(/^[A-Z0-9_]{1,12}$/).optional(),
-      idempotency_key: idempotencyKey,
-    }),
-    output: strict({ ...base, entry_id: z.string(), idempotency_key: z.string(), replayed: z.boolean() }),
-    sample: { on_date: "2027-01-10", hours: 2, kind: "cpd", body: "bacp", idempotency_key: "key-cpd-0001" },
-    mock: (i) => ({ mock: true, entry_id: "cpd_mock_001", idempotency_key: i.idempotency_key, replayed: false }),
-  }),
-  tool({
     name: "temenara_cpd_ledger_report",
     capability: "mcp.cpd.ledger_report",
     title: "CPD ledger report",
     description:
-      "Use when you need CPD and supervision totals against a body's stated requirement, with the source of that requirement. Does not decide whether you meet the standard.",
-    input: strict({ body: bodyId, year: z.number().int().min(2000).max(2100).optional() }),
+      "Returns CPD and supervision totals for the entries supplied, set against a body's stated requirement with its source. Stores nothing. Does not decide whether the practitioner meets the standard.",
+    input: strict({
+      body: bodyId,
+      year: z.number().int().min(2000).max(2100).optional(),
+      entries: z.array(strict({ on_date: isoDate, hours: z.number().min(0).max(24), kind: z.enum(["cpd", "supervision"]) })).max(500),
+    }),
     output: strict({ ...base, body: z.string(), total_hours: z.number(), required_hours: z.number().nullable(), source_url: z.string().nullable() }),
-    sample: { body: "bacp" },
-    mock: (i) => ({ mock: true, body: i.body, total_hours: 0, required_hours: null, source_url: null }),
+    sample: { body: "bacp", entries: [{ on_date: "2027-01-10", hours: 2, kind: "cpd" }] },
+    mock: (i) => ({ mock: true, body: i.body, total_hours: i.entries.reduce((n, e) => n + e.hours, 0), required_hours: null, source_url: null }),
   }),
   tool({
     name: "temenara_waitlist_score",
     capability: "mcp.waitlist.score",
     title: "Score waiting list",
     description:
-      "Use when you need waiting list entries, given by client ID, ranked against a slot description. Does not contact anyone, offer a slot or use anything other than IDs.",
+      "Ranks waiting list entries, given by client ID, against a slot description. Does not contact anyone, offer a slot or use anything other than IDs.",
     input: strict({
       slot: strict({ weekday: z.number().int().min(1).max(7), start: timeOfDay, minutes: z.number().int().min(10).max(240) }),
       client_ids: z.array(clientId).min(1).max(200),
@@ -414,7 +354,7 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.capacity.scan",
     title: "Capacity scan",
     description:
-      "Use when you need free time counted over a long window from slot data you supply. Does not read your calendar or book anything.",
+      "Counts free time over a long window from slot data the caller supplies. Does not read a calendar or book anything.",
     input: strict({
       from: isoDate,
       to: isoDate,
@@ -432,44 +372,33 @@ export const TOOLS: readonly ToolDef[] = [
     capability: "mcp.renewals.scan",
     title: "Renewals and compliance dates",
     description:
-      "Use when you need renewals and compliance dates across your bodies in a window. Does not renew anything or contact a body.",
-    input: strict({ from: isoDate, to: isoDate }),
+      "Returns the renewal and compliance dates supplied that fall in a window, each with its body. Stores nothing. Does not renew anything or contact a body.",
+    input: strict({
+      from: isoDate,
+      to: isoDate,
+      items: z.array(strict({ kind: z.string().max(40), body: bodyId, due_on: isoDate })).max(100),
+    }),
     output: strict({ ...base, items: z.array(strict({ kind: z.string(), body: z.string(), due_on: z.string() })) }),
-    sample: { from: "2027-01-01", to: "2027-12-31" },
-    mock: () => ({ mock: true, items: [] }),
+    sample: { from: "2027-01-01", to: "2027-12-31", items: [{ kind: "renewal", body: "bacp", due_on: "2027-03-01" }] },
+    mock: (i) => ({ mock: true, items: i.items.filter((x) => x.due_on >= i.from && x.due_on <= i.to) }),
   }),
   tool({
     name: "temenara_dashboard_manifest",
     capability: "mcp.dashboard.manifest",
     title: "Practice Tools manifest",
     description:
-      "Use when you need the manifest library of installed skills and plugins for the Practice Tools dashboard. Does not install or run anything.",
+      "Returns the manifest library of installed skills and plugins for the Practice Tools dashboard. Does not install or run anything.",
     input: strict({}),
     output: strict({ ...base, version: z.string(), groups: z.array(strict({ id: z.string(), title: z.string(), item_ids: z.array(z.string()) })) }),
     sample: {},
     mock: () => ({ mock: true, version: "0", groups: [] }),
   }),
   tool({
-    name: "temenara_invoice_status_list",
-    capability: "mcp.invoice.status_list",
-    title: "Invoice and payment status",
-    description:
-      "Use when you need invoice and payment status by client ID from the Temenara app. Not available until the app phase, so it returns an empty list now. Does not create, send or change invoices.",
-    input: strict({ client_id: clientId.optional(), cursor, limit }),
-    output: strict({
-      ...base,
-      invoices: z.array(strict({ invoice_id: z.string(), client_id: z.string(), status: z.enum(["draft", "sent", "paid", "void"]), amount_pence: z.number().int() })),
-      next_cursor: z.string().nullable(),
-    }),
-    sample: {},
-    mock: () => ({ mock: true, invoices: [], next_cursor: null }),
-  }),
-  tool({
     name: "temenara_app_link",
     capability: "mcp.app.link",
     title: "Link to the web app",
     description:
-      "Use when you need a link to the matching page in the Temenara web app. Does not sign you in, and the link carries no client data.",
+      "Returns a link to the matching page in the Temenara web app. Does not sign the user in, and the link carries no client data.",
     input: strict({ page: z.enum(["dashboard", "waitlist", "invoices", "legal", "settings"]) }),
     output: strict({ ...base, url: z.string(), signed: z.boolean() }),
     sample: { page: "dashboard" },
