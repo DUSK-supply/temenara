@@ -7,10 +7,7 @@ const active = (href: string) => (current === href || (href !== '/' && current.s
 ---
 <header class="site-header">
   <div class="wrap bar">
-    <a class="brand" href="/" aria-label="Temenara home">
-      <img class="logo-light" src="/logo-horizontal.svg" alt="" width="176" height="44" />
-      <img class="logo-dark" src="/logo-horizontal-dark.svg" alt="" width="176" height="44" />
-    </a>
+    <a class="brand" href="/" aria-label="Temenara home">temenara</a>
     <nav class="nav nav-wide" aria-label="Main">
       {nav.map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
     </nav>

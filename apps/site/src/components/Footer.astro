@@ -1,39 +1,25 @@
 ---
-import { policies, legal } from '../data/site';
+import { legal } from '../data/site';
+const groups = [
+  { h: 'Product', links: [['/features', 'Features'], ['/plugin', 'Plugin'], ['/app', 'Web app'], ['/pricing', 'Pricing'], ['/docs', 'Docs']] },
+  { h: 'Legal', links: [['/privacy', 'Privacy policy'], ['/terms', 'Terms of service'], ['/cookies', 'Cookie policy'], ['/acceptable-use', 'Acceptable use'], ['/refunds', 'Cancellation and refunds']] },
+  { h: 'Your data', links: [['/your-data', 'Your data rights'], ['/retention', 'Data retention'], ['/subprocessors', 'Sub-processors'], ['/vulnerability-reporting', 'Report a vulnerability']] },
+  { h: 'Help', links: [['/support', 'Support'], ['/contact', 'Contact'], ['/complaints', 'Complaints'], ['/accessibility', 'Accessibility'], ['/legal', 'All policies']] },
+];
 ---
 <footer class="site-footer">
   <div class="wrap">
     <div class="cols">
       <div>
-        <h2>Temenara</h2>
+        <img class="foot-mark" src="/favicon.svg" alt="Temenara" width="40" height="40" />
         <p>Practice admin for therapists, kept firmly outside the therapy room. By {legal.controller}.</p>
       </div>
-      <div>
-        <h2>Product</h2>
-        <ul>
-          <li><a href="/features">Features</a></li>
-          <li><a href="/plugin">Plugin</a></li>
-          <li><a href="/app">Web app</a></li>
-          <li><a href="/pricing">Pricing</a></li>
-          <li><a href="/docs">Docs</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Policies</h2>
-        <ul>
-          {policies.slice(0, 6).map((p) => <li><a href={p.href}>{p.label}</a></li>)}
-          <li><a href="/legal">All policies</a></li>
-        </ul>
-      </div>
-      <div>
-        <h2>Help</h2>
-        <ul>
-          <li><a href="/support">Support</a></li>
-          <li><a href="/contact">Contact</a></li>
-          <li><a href="/your-data">Your data rights</a></li>
-          <li><a href="/vulnerability-reporting">Report a vulnerability</a></li>
-        </ul>
-      </div>
+      {groups.map((g) => (
+        <div>
+          <h2>{g.h}</h2>
+          <ul>{g.links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </div>
+      ))}
     </div>
     <p class="small" style="margin-top:2rem">&copy; {new Date().getFullYear()} {legal.controller}. Temenara supports practitioner judgement and gives no legal, clinical or tax advice.</p>
   </div>

@@ -6,17 +6,16 @@ export const nav = [
   { href: '/support', label: 'Support' },
 ];
 
-// Facts still owed by the owner. A null value is left off the page, never invented.
-// Tracked in docs/legal-open-items.md.
+// Facts from the owner (16 Dec 2026). A null value is left off the page, never invented. Not yet solicitor-reviewed.
 export const legal = {
-  controller: 'DUSK Solutions',
-  entityName: null as string | null,
-  address: null as string | null,
+  controller: 'DUSK Technologies',
+  entityName: 'Dan Mackenzie, a sole trader trading as DUSK Technologies',
+  address: 'Brownshill Road, Stroud, Gloucestershire GL6 8AS',
   companyNumber: null as string | null,
-  icoNumber: null as string | null,
-  supportEmail: 'support@dusk.solutions',
+  icoNumber: 'ZC322526 (data protection registration held by Suzanna Mackenzie\'s office)',
+  supportEmail: 'info@dusk.solutions',
   privacyEmail: null as string | null,
-  securityEmail: null as string | null,
+  securityEmail: 'security@dusk.solutions',
   updated: '16 December 2026',
 };
 
