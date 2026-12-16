@@ -1,399 +1,469 @@
-/* Temenara tokens v1.0.0. Generated from tokens/temenara.tokens.json. Do not edit by hand. */
-@layer reset, tokens, base, components, utilities, overrides;
-
-@layer tokens {
-:root {
-  color-scheme: light dark;
-  --tmn-neutral-50: #f6f6f3;
-  --tmn-neutral-100: #eeeee9;
-  --tmn-neutral-150: #e2e4dd;
-  --tmn-neutral-200: #d2d6cf;
-  --tmn-neutral-300: #b3b9b3;
-  --tmn-neutral-400: #8e9691;
-  --tmn-neutral-500: #6d7572;
-  --tmn-neutral-600: #525a58;
-  --tmn-neutral-700: #3c4141;
-  --tmn-neutral-800: #242727;
-  --tmn-neutral-900: #19191a;
-  --tmn-clay-50: #fff0e3;
-  --tmn-clay-100: #ffe1c9;
-  --tmn-clay-200: #ffbc95;
-  --tmn-clay-300: #fb9b73;
-  --tmn-clay-400: #d57651;
-  --tmn-clay-500: #ad5737;
-  --tmn-clay-600: #874129;
-  --tmn-clay-700: #613020;
-  --tmn-clay-800: #391e17;
-  --tmn-lamp-50: #fff5de;
-  --tmn-lamp-100: #ffebbc;
-  --tmn-lamp-200: #fccd79;
-  --tmn-lamp-300: #e3ad4e;
-  --tmn-lamp-400: #bf8820;
-  --tmn-lamp-500: #9b6700;
-  --tmn-lamp-600: #794e00;
-  --tmn-lamp-700: #583804;
-  --tmn-sage-50: #eef9f0;
-  --tmn-sage-200: #b7e1c2;
-  --tmn-sage-300: #95c5a4;
-  --tmn-sage-500: #537f63;
-  --tmn-sage-600: #3d624c;
-  --tmn-sage-700: #2d4637;
-  --tmn-slate-50: #edf7ff;
-  --tmn-slate-200: #b7daf6;
-  --tmn-slate-300: #97bcdb;
-  --tmn-slate-500: #577792;
-  --tmn-slate-600: #425b71;
-  --tmn-slate-700: #304252;
-  --tmn-brand-ink: #1e2528;
-  --tmn-brand-paper: #f5f4f2;
-  --tmn-brand-clay: #a4472e;
-  --tmn-brand-lamp: #e9b35a;
-  --tmn-brand-night: #151a1c;
-  --tmn-brand-stone: #ece9e4;
-  --tmn-canvas: light-dark(#f5f4f2, #151a1c);
-  --tmn-surface-base: light-dark(#ffffff, #1c2326);
-  --tmn-surface-raised: light-dark(#ffffff, #232b2e);
-  --tmn-surface-tint: light-dark(#eceae5, #232b2e);
-  --tmn-surface-inverse: light-dark(#1e2528, #ece9e4);
-  --tmn-surface-glass: light-dark(#f5f4f2cc, #151a1cc7);
-  --tmn-surface-risk: light-dark(#fbefe8, #2c1d18);
-  --tmn-text-primary: light-dark(#1e2528, #ece9e4);
-  --tmn-text-secondary: light-dark(#4f5856, #b8bdb8);
-  --tmn-text-tertiary: light-dark(#646c69, #949b97);
-  --tmn-text-disabled: light-dark(#9aa19c, #6a716e);
-  --tmn-text-on-inverse: light-dark(#f5f4f2, #151a1c);
-  --tmn-text-on-accent: light-dark(#ffffff, #171c1f);
-  --tmn-text-link: light-dark(#874129, #f0c27a);
-  --tmn-accent: light-dark(#a4472e, #e9b35a);
-  --tmn-accent-tint: light-dark(#fbefe8, #2e2618);
-  --tmn-border-hairline: light-dark(#d6d8d2, #30393c);
-  --tmn-border-strong: light-dark(#7d8582, #7f8885);
-  --tmn-border-focus: light-dark(#874129, #e9b35a);
-  --tmn-status-success: light-dark(#3d624c, #95c5a4);
-  --tmn-status-success-tint: light-dark(#eaf3ec, #1c2a22);
-  --tmn-status-caution: light-dark(#794e00, #e3ad4e);
-  --tmn-status-caution-tint: light-dark(#fbf2df, #2e2618);
-  --tmn-status-info: light-dark(#425b71, #97bcdb);
-  --tmn-status-info-tint: light-dark(#ebf1f6, #1f2730);
-  --tmn-status-risk: light-dark(#7a2f1d, #f4a487);
-  --tmn-overlay-scrim: light-dark(#151a1c66, #00000099);
-  --tmn-selection: light-dark(#e9b35a66, #e9b35a55);
-  --tmn-highlight: light-dark(#fff5de, #34230c);
-  --tmn-state-layer: light-dark(#1e2528, #ece9e4);
-  --tmn-dataviz-1: light-dark(#1e2528, #ece9e4);
-  --tmn-dataviz-2: light-dark(#a4472e, #e9b35a);
-  --tmn-dataviz-3: light-dark(#577792, #97bcdb);
-  --tmn-dataviz-4: light-dark(#537f63, #95c5a4);
-  --tmn-dataviz-5: light-dark(#9b6700, #fccd79);
-  --tmn-dataviz-grid: light-dark(#e2e4dd, #2a3235);
-  --tmn-space-0: 0;
-  --tmn-space-0-5: 2px;
-  --tmn-space-1: 4px;
-  --tmn-space-2: 8px;
-  --tmn-space-3: 12px;
-  --tmn-space-4: 16px;
-  --tmn-space-5: 20px;
-  --tmn-space-6: 24px;
-  --tmn-space-8: 32px;
-  --tmn-space-10: 40px;
-  --tmn-space-12: 48px;
-  --tmn-space-16: 64px;
-  --tmn-space-20: 80px;
-  --tmn-space-24: 96px;
-  --tmn-space-30: 120px;
-  --tmn-size-control-sm: 32px;
-  --tmn-size-control-md: 40px;
-  --tmn-size-control-lg: 44px;
-  --tmn-size-target-pointer: 24px;
-  --tmn-size-target-touch: 44px;
-  --tmn-size-icon-sm: 16px;
-  --tmn-size-icon-md: 20px;
-  --tmn-size-icon-lg: 24px;
-  --tmn-size-icon-xl: 32px;
-  --tmn-measure-body: 72ch;
-  --tmn-measure-long: 66ch;
-  --tmn-container-max: 1200px;
-  --tmn-container-app: 1440px;
-  --tmn-sidebar-width: 264px;
-  --tmn-radius-none: 0;
-  --tmn-radius-xs: 4px;
-  --tmn-radius-sm: 6px;
-  --tmn-radius-md: 10px;
-  --tmn-radius-lg: 14px;
-  --tmn-radius-xl: 20px;
-  --tmn-radius-2xl: 28px;
-  --tmn-radius-full: 9999px;
-  --tmn-border-hairline-width: 1px;
-  --tmn-border-control-width: 1.5px;
-  --tmn-border-focus-width: 2px;
-  --tmn-border-focus-offset: 2px;
-  --tmn-opacity-hover: 0.06;
-  --tmn-opacity-pressed: 0.10;
-  --tmn-opacity-selected: 0.12;
-  --tmn-opacity-dragged: 0.16;
-  --tmn-opacity-disabled: 0.40;
-  --tmn-opacity-scrim: 0.40;
-  --tmn-z-base: 0;
-  --tmn-z-raised: 1;
-  --tmn-z-sticky: 100;
-  --tmn-z-header: 200;
-  --tmn-z-drawer: 500;
-  --tmn-z-skip-link: 1000;
-  --tmn-blur-glass: 20px;
-  --tmn-blur-scrim: 0px;
-  --tmn-blur-placeholder: 24px;
-  --tmn-duration-instant: 0ms;
-  --tmn-duration-press: 90ms;
-  --tmn-duration-state: 140ms;
-  --tmn-duration-tooltip: 160ms;
-  --tmn-duration-exit: 180ms;
-  --tmn-duration-enter: 240ms;
-  --tmn-duration-route: 280ms;
-  --tmn-duration-sheet: 340ms;
-  --tmn-duration-value: 480ms;
-  --tmn-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --tmn-ease-enter: cubic-bezier(0, 0, 0, 1);
-  --tmn-ease-exit: cubic-bezier(0.3, 0, 1, 1);
-  --tmn-ease-linear: linear;
-  --tmn-ease-spring: linear(0, 0.157 4.5%, 0.438 11%, 0.674 18.5%, 0.836 27%, 0.932 37%, 0.978 49%, 0.995 63%, 1);
-  --tmn-font-sans: "Instrument Sans", "Instrument Sans Fallback", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
-  --tmn-font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-  --tmn-font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, monospace;
-  --tmn-shadow-xs: 0 1px 1px #1e25280d;
-  --tmn-shadow-sm: 0 1px 2px #1e25280f, 0 1px 1px #1e25280a;
-  --tmn-shadow-md: 0 4px 12px -2px #1e25281a, 0 2px 4px -1px #1e25280f;
-  --tmn-shadow-lg: 0 12px 32px -6px #1e252824, 0 4px 8px -2px #1e252812;
-  --tmn-shadow-xl: 0 24px 64px -12px #1e25282e, 0 8px 16px -4px #1e252814;
-  --tmn-shadow-overlay: 0 0 0 1px #1e252814, 0 16px 48px -8px #1e252829;
-  --tmn-shadow-inner: inset 0 1px 2px #1e25280f;
-  --tmn-shadow-focus: 0 0 0 2px #f5f4f2, 0 0 0 4px #874129;
+/* Temenara — generated from tokens.json */
+:root, [data-theme="light"] {
+  --neutral-50: #f6f6f3; /* Primitive neutral 50 (oklch(97.2% 0.004 106.5)). Referenced by semantic tokens only; components never use primitives. */
+  --neutral-100: #eeeee9; /* Primitive neutral 100 (oklch(94.8% 0.007 106.5)). Referenced by semantic tokens only; components never use primitives. */
+  --neutral-150: #e2e4dd; /* Primitive neutral 150 (oklch(91.5% 0.010 119.6)). Referenced by semantic tokens only; components never use primitives. */
+  --neutral-200: #d2d6cf; /* Primitive neutral 200 (oklch(87.1% 0.010 131.4)). Referenced by semantic tokens only; components never use primitives. */
+  --neutral-300: #b3b9b3; /* Primitive neutral 300 (oklch(77.9% 0.011 145.5)). Referenced by semantic tokens only; components never use primitives. */
+  --neutral-400: #8e9691; /* Primitive neutral 400 (oklch(66.5% 0.012 158.7)). Referenced by semantic tokens only; components never use primitives. */
+  --neutral-500: #6d7572; /* Primitive neutral 500 (oklch(55.5% 0.011 171.5)). Referenced by semantic tokens only; components never use primitives. */
+  --neutral-600: #525a58; /* Primitive neutral 600 (oklch(46.0% 0.011 179.2)). Referenced by semantic tokens only; components never use primitives. */
+  --neutral-700: #3c4141; /* Primitive neutral 700 (oklch(37.1% 0.007 196.9)). Referenced by semantic tokens only; components never use primitives. */
+  --neutral-800: #242727; /* Primitive neutral 800 (oklch(27.0% 0.004 196.9)). Referenced by semantic tokens only; components never use primitives. */
+  --neutral-900: #19191a; /* Primitive neutral 900 (oklch(21.4% 0.002 286.2)). Referenced by semantic tokens only; components never use primitives. */
+  --clay-50: #fff0e3; /* Primitive clay 50 (oklch(96.3% 0.024 63.5)). Referenced by semantic tokens only; components never use primitives. */
+  --clay-100: #ffe1c9; /* Primitive clay 100 (oklch(92.8% 0.046 60.9)). Referenced by semantic tokens only; components never use primitives. */
+  --clay-200: #ffbc95; /* Primitive clay 200 (oklch(84.8% 0.093 51.3)). Referenced by semantic tokens only; components never use primitives. */
+  --clay-300: #fb9b73; /* Primitive clay 300 (oklch(77.9% 0.127 43.2)). Referenced by semantic tokens only; components never use primitives. */
+  --clay-400: #d57651; /* Primitive clay 400 (oklch(66.5% 0.130 41.6)). Referenced by semantic tokens only; components never use primitives. */
+  --clay-500: #ad5737; /* Primitive clay 500 (oklch(55.5% 0.122 40.6)). Referenced by semantic tokens only; components never use primitives. */
+  --clay-600: #874129; /* Primitive clay 600 (oklch(46.0% 0.103 39.3)). Referenced by semantic tokens only; components never use primitives. */
+  --clay-700: #613020; /* Primitive clay 700 (oklch(37.0% 0.076 38.7)). Referenced by semantic tokens only; components never use primitives. */
+  --clay-800: #391e17; /* Primitive clay 800 (oklch(27.0% 0.044 35.4)). Referenced by semantic tokens only; components never use primitives. */
+  --lamp-50: #fff5de; /* Primitive lamp 50 (oklch(97.2% 0.032 87.3)). Referenced by semantic tokens only; components never use primitives. */
+  --lamp-100: #ffebbc; /* Primitive lamp 100 (oklch(94.5% 0.064 87.7)). Referenced by semantic tokens only; components never use primitives. */
+  --lamp-200: #fccd79; /* Primitive lamp 200 (oklch(87.2% 0.115 80.8)). Referenced by semantic tokens only; components never use primitives. */
+  --lamp-300: #e3ad4e; /* Primitive lamp 300 (oklch(78.0% 0.128 79.0)). Referenced by semantic tokens only; components never use primitives. */
+  --lamp-400: #bf8820; /* Primitive lamp 400 (oklch(66.5% 0.129 77.6)). Referenced by semantic tokens only; components never use primitives. */
+  --lamp-500: #9b6700; /* Primitive lamp 500 (oklch(55.5% 0.117 74.4)). Referenced by semantic tokens only; components never use primitives. */
+  --lamp-600: #794e00; /* Primitive lamp 600 (oklch(46.1% 0.098 72.9)). Referenced by semantic tokens only; components never use primitives. */
+  --lamp-700: #583804; /* Primitive lamp 700 (oklch(37.0% 0.076 72.3)). Referenced by semantic tokens only; components never use primitives. */
+  --sage-50: #eef9f0; /* Primitive sage 50 (oklch(97.1% 0.017 151.1)). Referenced by semantic tokens only; components never use primitives. */
+  --sage-200: #b7e1c2; /* Primitive sage 200 (oklch(87.1% 0.061 153.0)). Referenced by semantic tokens only; components never use primitives. */
+  --sage-300: #95c5a4; /* Primitive sage 300 (oklch(78.0% 0.069 154.5)). Referenced by semantic tokens only; components never use primitives. */
+  --sage-500: #537f63; /* Primitive sage 500 (oklch(55.6% 0.065 155.7)). Referenced by semantic tokens only; components never use primitives. */
+  --sage-600: #3d624c; /* Primitive sage 600 (oklch(46.1% 0.056 157.3)). Referenced by semantic tokens only; components never use primitives. */
+  --sage-700: #2d4637; /* Primitive sage 700 (oklch(36.9% 0.040 157.4)). Referenced by semantic tokens only; components never use primitives. */
+  --slate-50: #edf7ff; /* Primitive slate 50 (oklch(97.1% 0.015 241.8)). Referenced by semantic tokens only; components never use primitives. */
+  --slate-200: #b7daf6; /* Primitive slate 200 (oklch(87.2% 0.054 242.4)). Referenced by semantic tokens only; components never use primitives. */
+  --slate-300: #97bcdb; /* Primitive slate 300 (oklch(77.9% 0.060 243.9)). Referenced by semantic tokens only; components never use primitives. */
+  --slate-500: #577792; /* Primitive slate 500 (oklch(55.5% 0.056 244.5)). Referenced by semantic tokens only; components never use primitives. */
+  --slate-600: #425b71; /* Primitive slate 600 (oklch(46.0% 0.047 245.6)). Referenced by semantic tokens only; components never use primitives. */
+  --slate-700: #304252; /* Primitive slate 700 (oklch(37.1% 0.036 245.8)). Referenced by semantic tokens only; components never use primitives. */
+  --brand-ink: #1e2528; /* Primitive brand ink (oklch(25.9% 0.012 225.6)). Referenced by semantic tokens only; components never use primitives. */
+  --brand-paper: #f5f4f2; /* Primitive brand paper (oklch(96.7% 0.003 84.6)). Referenced by semantic tokens only; components never use primitives. */
+  --brand-clay: #a4472e; /* Primitive brand clay (oklch(51.5% 0.129 36.0)). Referenced by semantic tokens only; components never use primitives. */
+  --brand-lamp: #e9b35a; /* Primitive brand lamp (oklch(79.9% 0.123 77.9)). Referenced by semantic tokens only; components never use primitives. */
+  --brand-night: #151a1c; /* Primitive brand night (oklch(21.3% 0.009 223.9)). Referenced by semantic tokens only; components never use primitives. */
+  --brand-stone: #ece9e4; /* Primitive brand stone (oklch(93.5% 0.007 80.7)). Referenced by semantic tokens only; components never use primitives. */
+  --canvas: #f5f4f2; /* Page ground. Paper in light; night in dark. Never pure white in default light. */
+  --surface-base: #ffffff; /* Cards, panels, table bodies sitting on canvas. */
+  --surface-raised: #ffffff; /* Floating layers without glass: menus, popovers when transparency is reduced. */
+  --surface-tint: #eceae5; /* Second register: alternating bands, wells, selected rows, read-only fields. */
+  --surface-inverse: #1e2528; /* Inverse panels: footers, the primary button fill, tooltips. */
+  --surface-glass: #f5f4f2cc; /* Glass fill for floating chrome only. Opaque in increased contrast. Pair with blur-glass. */
+  --surface-risk: #fbefe8; /* Risk-stop card ground. Opaque, never glass, never animated. */
+  --text-primary: #1e2528; /* Body and headings on canvas, surface and tint. */
+  --text-secondary: #4f5856; /* Supporting text, helper text, table secondary columns. */
+  --text-tertiary: #646c69; /* Metadata, timestamps, placeholders. Still 4.5:1 on canvas and surface. */
+  --text-disabled: #9aa19c; /* Disabled labels only (WCAG exempt); always paired with a non-colour cue. */
+  --text-on-inverse: #f5f4f2; /* Text on surface-inverse, including the primary button label. */
+  --text-on-accent: #ffffff; /* Text on accent fills. */
+  --text-link: #874129; /* Inline links, always underlined. */
+  --accent: #a4472e; /* The scarce accent: the inner room of the mark, the current-step marker, one data series. Never a large fill. */
+  --accent-tint: #fbefe8; /* Faint wash behind an accent-marked item (selected nav item, active step). */
+  --border-hairline: #d6d8d2; /* Decorative 1px dividers between content. Not a control boundary. */
+  --border-strong: #7d8582; /* Control boundaries (inputs, checkboxes, switches): 3:1 against canvas and surface. */
+  --border-focus: #874129; /* Focus ring, 2px with 2px offset. 3:1 against every ground. */
+  --status-success: #3d624c; /* Done, reviewed, paid. Text and icon colour; never colour alone. */
+  --status-success-tint: #eaf3ec; /* Container for success messages. */
+  --status-caution: #794e00; /* Needs attention soon: overdue, due this week. Calm amber, no alarm. */
+  --status-caution-tint: #fbf2df; /* Container for caution messages. */
+  --status-info: #425b71; /* Neutral information, drift notices. */
+  --status-info-tint: #ebf1f6; /* Container for information. */
+  --status-risk: #7a2f1d; /* Risk stop text and icon on surface-risk. Deep clay, not alarm red. */
+  --overlay-scrim: #151a1c66; /* Behind dialogs and sheets. */
+  --selection: #e9b35a66; /* Text selection background. */
+  --highlight: #fff5de; /* Search-match and saved-just-now highlight wash. */
+  --state-layer: #1e2528; /* Colour of interaction state layers; opacity from opacity-hover, -pressed, -selected, -dragged. */
+  --dataviz-1: #1e2528; /* Series 1 (ink). */
+  --dataviz-2: #a4472e; /* Series 2 (accent). */
+  --dataviz-3: #577792; /* Series 3 (slate). */
+  --dataviz-4: #537f63; /* Series 4 (sage). */
+  --dataviz-5: #9b6700; /* Series 5 (lamp). */
+  --dataviz-grid: #e2e4dd; /* Chart gridlines and baselines. */
+  --shadow-xs: 0 1px 1px #1e25280d; /* Pressed-in hint on segmented thumb. Light only in hc (none). */
+  --shadow-sm: 0 1px 2px #1e25280f, 0 1px 1px #1e25280a; /* Switch thumb, slider thumb. */
+  --shadow-md: 0 4px 12px -2px #1e25281a, 0 2px 4px -1px #1e25280f; /* Menus, popovers, tooltips, toasts (elevation 3). */
+  --shadow-lg: 0 12px 32px -6px #1e252824, 0 4px 8px -2px #1e252812; /* Sheets, drawers, command menu (elevation 4). */
+  --shadow-xl: 0 24px 64px -12px #1e25282e, 0 8px 16px -4px #1e252814; /* Dialogs, alert dialogs (elevation 5). */
+  --shadow-overlay: 0 0 0 1px #1e252814, 0 16px 48px -8px #1e252829; /* Glass chrome edge plus lift (navigation, tab bar). */
+  --shadow-inner: inset 0 1px 2px #1e25280f; /* Wells, text inputs at rest (subtle). */
+  --shadow-focus: 0 0 0 2px #f5f4f2, 0 0 0 4px #874129; /* Focus ring where outline cannot be used (2px gap + 2px ring). */
 }
-/* Fallback where light-dark() is unsupported */
-@supports not (color: light-dark(#000, #fff)) {
- :root {
-  --tmn-canvas: #f5f4f2;
-  --tmn-surface-base: #ffffff;
-  --tmn-surface-raised: #ffffff;
-  --tmn-surface-tint: #eceae5;
-  --tmn-surface-inverse: #1e2528;
-  --tmn-surface-glass: #f5f4f2cc;
-  --tmn-surface-risk: #fbefe8;
-  --tmn-text-primary: #1e2528;
-  --tmn-text-secondary: #4f5856;
-  --tmn-text-tertiary: #646c69;
-  --tmn-text-disabled: #9aa19c;
-  --tmn-text-on-inverse: #f5f4f2;
-  --tmn-text-on-accent: #ffffff;
-  --tmn-text-link: #874129;
-  --tmn-accent: #a4472e;
-  --tmn-accent-tint: #fbefe8;
-  --tmn-border-hairline: #d6d8d2;
-  --tmn-border-strong: #7d8582;
-  --tmn-border-focus: #874129;
-  --tmn-status-success: #3d624c;
-  --tmn-status-success-tint: #eaf3ec;
-  --tmn-status-caution: #794e00;
-  --tmn-status-caution-tint: #fbf2df;
-  --tmn-status-info: #425b71;
-  --tmn-status-info-tint: #ebf1f6;
-  --tmn-status-risk: #7a2f1d;
-  --tmn-overlay-scrim: #151a1c66;
-  --tmn-selection: #e9b35a66;
-  --tmn-highlight: #fff5de;
-  --tmn-state-layer: #1e2528;
-  --tmn-dataviz-1: #1e2528;
-  --tmn-dataviz-2: #a4472e;
-  --tmn-dataviz-3: #577792;
-  --tmn-dataviz-4: #537f63;
-  --tmn-dataviz-5: #9b6700;
-  --tmn-dataviz-grid: #e2e4dd;
- }
- @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
-  --tmn-canvas: #151a1c;
-  --tmn-surface-base: #1c2326;
-  --tmn-surface-raised: #232b2e;
-  --tmn-surface-tint: #232b2e;
-  --tmn-surface-inverse: #ece9e4;
-  --tmn-surface-glass: #151a1cc7;
-  --tmn-surface-risk: #2c1d18;
-  --tmn-text-primary: #ece9e4;
-  --tmn-text-secondary: #b8bdb8;
-  --tmn-text-tertiary: #949b97;
-  --tmn-text-disabled: #6a716e;
-  --tmn-text-on-inverse: #151a1c;
-  --tmn-text-on-accent: #171c1f;
-  --tmn-text-link: #f0c27a;
-  --tmn-accent: #e9b35a;
-  --tmn-accent-tint: #2e2618;
-  --tmn-border-hairline: #30393c;
-  --tmn-border-strong: #7f8885;
-  --tmn-border-focus: #e9b35a;
-  --tmn-status-success: #95c5a4;
-  --tmn-status-success-tint: #1c2a22;
-  --tmn-status-caution: #e3ad4e;
-  --tmn-status-caution-tint: #2e2618;
-  --tmn-status-info: #97bcdb;
-  --tmn-status-info-tint: #1f2730;
-  --tmn-status-risk: #f4a487;
-  --tmn-overlay-scrim: #00000099;
-  --tmn-selection: #e9b35a55;
-  --tmn-highlight: #34230c;
-  --tmn-state-layer: #ece9e4;
-  --tmn-dataviz-1: #ece9e4;
-  --tmn-dataviz-2: #e9b35a;
-  --tmn-dataviz-3: #97bcdb;
-  --tmn-dataviz-4: #95c5a4;
-  --tmn-dataviz-5: #fccd79;
-  --tmn-dataviz-grid: #2a3235;
- } }
-}
-[data-theme="light"] { color-scheme: light; }
-[data-theme="dark"] { color-scheme: dark; }
 [data-theme="dark"] {
-  --tmn-shadow-xs: 0 1px 1px #00000040;
-  --tmn-shadow-sm: 0 1px 2px #00000052, 0 0 0 1px #ffffff0a;
-  --tmn-shadow-md: 0 6px 16px -2px #00000066, 0 0 0 1px #ffffff0f;
-  --tmn-shadow-lg: 0 16px 40px -6px #00000080, 0 0 0 1px #ffffff12;
-  --tmn-shadow-xl: 0 28px 72px -12px #00000099, 0 0 0 1px #ffffff14;
-  --tmn-shadow-overlay: 0 0 0 1px #ffffff1a, 0 20px 56px -8px #0000008c;
-  --tmn-shadow-inner: inset 0 1px 2px #00000052;
-  --tmn-shadow-focus: 0 0 0 2px #151a1c, 0 0 0 4px #e9b35a;
+  --canvas: #151a1c;
+  --surface-base: #1c2326;
+  --surface-raised: #232b2e;
+  --surface-tint: #232b2e;
+  --surface-inverse: #ece9e4;
+  --surface-glass: #151a1cc7;
+  --surface-risk: #2c1d18;
+  --text-primary: #ece9e4;
+  --text-secondary: #b8bdb8;
+  --text-tertiary: #949b97;
+  --text-disabled: #6a716e;
+  --text-on-inverse: #151a1c;
+  --text-on-accent: #171c1f;
+  --text-link: #f0c27a;
+  --accent: #e9b35a;
+  --accent-tint: #2e2618;
+  --border-hairline: #30393c;
+  --border-strong: #7f8885;
+  --border-focus: #e9b35a;
+  --status-success: #95c5a4;
+  --status-success-tint: #1c2a22;
+  --status-caution: #e3ad4e;
+  --status-caution-tint: #2e2618;
+  --status-info: #97bcdb;
+  --status-info-tint: #1f2730;
+  --status-risk: #f4a487;
+  --overlay-scrim: #00000099;
+  --selection: #e9b35a55;
+  --highlight: #34230c;
+  --state-layer: #ece9e4;
+  --dataviz-1: #ece9e4;
+  --dataviz-2: #e9b35a;
+  --dataviz-3: #97bcdb;
+  --dataviz-4: #95c5a4;
+  --dataviz-5: #fccd79;
+  --dataviz-grid: #2a3235;
+  --shadow-xs: 0 1px 1px #00000040;
+  --shadow-sm: 0 1px 2px #00000052, 0 0 0 1px #ffffff0a;
+  --shadow-md: 0 6px 16px -2px #00000066, 0 0 0 1px #ffffff0f;
+  --shadow-lg: 0 16px 40px -6px #00000080, 0 0 0 1px #ffffff12;
+  --shadow-xl: 0 28px 72px -12px #00000099, 0 0 0 1px #ffffff14;
+  --shadow-overlay: 0 0 0 1px #ffffff1a, 0 20px 56px -8px #0000008c;
+  --shadow-inner: inset 0 1px 2px #00000052;
+  --shadow-focus: 0 0 0 2px #151a1c, 0 0 0 4px #e9b35a;
 }
-[data-theme="hc-light"], :root[data-contrast="more"][data-theme="light"] { color-scheme: light;
-  --tmn-canvas: #ffffff;
-  --tmn-surface-base: #ffffff;
-  --tmn-surface-raised: #ffffff;
-  --tmn-surface-tint: #f1f0ec;
-  --tmn-surface-inverse: #0e1214;
-  --tmn-surface-glass: #ffffff;
-  --tmn-surface-risk: #fbefe8;
-  --tmn-text-primary: #0e1214;
-  --tmn-text-secondary: #2c3234;
-  --tmn-text-tertiary: #3c4141;
-  --tmn-text-disabled: #5f6664;
-  --tmn-text-on-inverse: #ffffff;
-  --tmn-text-on-accent: #ffffff;
-  --tmn-text-link: #5e2a1a;
-  --tmn-accent: #7a2f1d;
-  --tmn-accent-tint: #fbefe8;
-  --tmn-border-hairline: #3c4141;
-  --tmn-border-strong: #0e1214;
-  --tmn-border-focus: #0e1214;
-  --tmn-status-success: #244232;
-  --tmn-status-success-tint: #eaf3ec;
-  --tmn-status-caution: #4f3300;
-  --tmn-status-caution-tint: #fbf2df;
-  --tmn-status-info: #263a4c;
-  --tmn-status-info-tint: #ebf1f6;
-  --tmn-status-risk: #5e2213;
-  --tmn-overlay-scrim: #000000b3;
-  --tmn-selection: #ffcf7a;
-  --tmn-highlight: #fff5de;
-  --tmn-state-layer: #0e1214;
-  --tmn-dataviz-1: #0e1214;
-  --tmn-dataviz-2: #7a2f1d;
-  --tmn-dataviz-3: #263a4c;
-  --tmn-dataviz-4: #244232;
-  --tmn-dataviz-5: #4f3300;
-  --tmn-dataviz-grid: #b3b9b3;
-  --tmn-shadow-xs: none;
-  --tmn-shadow-sm: none;
-  --tmn-shadow-md: 0 0 0 2px #0e1214;
-  --tmn-shadow-lg: 0 0 0 2px #0e1214;
-  --tmn-shadow-xl: 0 0 0 3px #0e1214;
-  --tmn-shadow-overlay: 0 0 0 2px #0e1214;
-  --tmn-shadow-inner: none;
-  --tmn-shadow-focus: 0 0 0 2px #ffffff, 0 0 0 4px #0e1214;
+[data-theme="hc-light"] {
+  --canvas: #ffffff;
+  --surface-base: #ffffff;
+  --surface-raised: #ffffff;
+  --surface-tint: #f1f0ec;
+  --surface-inverse: #0e1214;
+  --surface-glass: #ffffff;
+  --surface-risk: #fbefe8;
+  --text-primary: #0e1214;
+  --text-secondary: #2c3234;
+  --text-tertiary: #3c4141;
+  --text-disabled: #5f6664;
+  --text-on-inverse: #ffffff;
+  --text-on-accent: #ffffff;
+  --text-link: #5e2a1a;
+  --accent: #7a2f1d;
+  --accent-tint: #fbefe8;
+  --border-hairline: #3c4141;
+  --border-strong: #0e1214;
+  --border-focus: #0e1214;
+  --status-success: #244232;
+  --status-success-tint: #eaf3ec;
+  --status-caution: #4f3300;
+  --status-caution-tint: #fbf2df;
+  --status-info: #263a4c;
+  --status-info-tint: #ebf1f6;
+  --status-risk: #5e2213;
+  --overlay-scrim: #000000b3;
+  --selection: #ffcf7a;
+  --highlight: #fff5de;
+  --state-layer: #0e1214;
+  --dataviz-1: #0e1214;
+  --dataviz-2: #7a2f1d;
+  --dataviz-3: #263a4c;
+  --dataviz-4: #244232;
+  --dataviz-5: #4f3300;
+  --dataviz-grid: #b3b9b3;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 0 0 2px #0e1214;
+  --shadow-lg: 0 0 0 2px #0e1214;
+  --shadow-xl: 0 0 0 3px #0e1214;
+  --shadow-overlay: 0 0 0 2px #0e1214;
+  --shadow-inner: none;
+  --shadow-focus: 0 0 0 2px #ffffff, 0 0 0 4px #0e1214;
 }
-[data-theme="hc-dark"], :root[data-contrast="more"][data-theme="dark"] { color-scheme: dark;
-  --tmn-canvas: #000000;
-  --tmn-surface-base: #0e1214;
-  --tmn-surface-raised: #171c1f;
-  --tmn-surface-tint: #171c1f;
-  --tmn-surface-inverse: #ffffff;
-  --tmn-surface-glass: #000000;
-  --tmn-surface-risk: #2c1d18;
-  --tmn-text-primary: #ffffff;
-  --tmn-text-secondary: #e2e4dd;
-  --tmn-text-tertiary: #d2d6cf;
-  --tmn-text-disabled: #9aa19c;
-  --tmn-text-on-inverse: #000000;
-  --tmn-text-on-accent: #000000;
-  --tmn-text-link: #ffd896;
-  --tmn-accent: #ffcf7a;
-  --tmn-accent-tint: #2e2618;
-  --tmn-border-hairline: #b3b9b3;
-  --tmn-border-strong: #ffffff;
-  --tmn-border-focus: #ffcf7a;
-  --tmn-status-success: #bfe6cb;
-  --tmn-status-success-tint: #1c2a22;
-  --tmn-status-caution: #ffcf7a;
-  --tmn-status-caution-tint: #2e2618;
-  --tmn-status-info: #c4e0f6;
-  --tmn-status-info-tint: #1f2730;
-  --tmn-status-risk: #ffc0a8;
-  --tmn-overlay-scrim: #000000cc;
-  --tmn-selection: #ffcf7a;
-  --tmn-highlight: #34230c;
-  --tmn-state-layer: #ffffff;
-  --tmn-dataviz-1: #ffffff;
-  --tmn-dataviz-2: #ffcf7a;
-  --tmn-dataviz-3: #c4e0f6;
-  --tmn-dataviz-4: #bfe6cb;
-  --tmn-dataviz-5: #ffd896;
-  --tmn-dataviz-grid: #3c4141;
-  --tmn-shadow-xs: none;
-  --tmn-shadow-sm: none;
-  --tmn-shadow-md: 0 0 0 2px #ffffff;
-  --tmn-shadow-lg: 0 0 0 2px #ffffff;
-  --tmn-shadow-xl: 0 0 0 3px #ffffff;
-  --tmn-shadow-overlay: 0 0 0 2px #ffffff;
-  --tmn-shadow-inner: none;
-  --tmn-shadow-focus: 0 0 0 2px #000000, 0 0 0 4px #ffcf7a;
+[data-theme="hc-dark"] {
+  --canvas: #000000;
+  --surface-base: #0e1214;
+  --surface-raised: #171c1f;
+  --surface-tint: #171c1f;
+  --surface-inverse: #ffffff;
+  --surface-glass: #000000;
+  --surface-risk: #2c1d18;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e4dd;
+  --text-tertiary: #d2d6cf;
+  --text-disabled: #9aa19c;
+  --text-on-inverse: #000000;
+  --text-on-accent: #000000;
+  --text-link: #ffd896;
+  --accent: #ffcf7a;
+  --accent-tint: #2e2618;
+  --border-hairline: #b3b9b3;
+  --border-strong: #ffffff;
+  --border-focus: #ffcf7a;
+  --status-success: #bfe6cb;
+  --status-success-tint: #1c2a22;
+  --status-caution: #ffcf7a;
+  --status-caution-tint: #2e2618;
+  --status-info: #c4e0f6;
+  --status-info-tint: #1f2730;
+  --status-risk: #ffc0a8;
+  --overlay-scrim: #000000cc;
+  --selection: #ffcf7a;
+  --highlight: #34230c;
+  --state-layer: #ffffff;
+  --dataviz-1: #ffffff;
+  --dataviz-2: #ffcf7a;
+  --dataviz-3: #c4e0f6;
+  --dataviz-4: #bfe6cb;
+  --dataviz-5: #ffd896;
+  --dataviz-grid: #3c4141;
+  --shadow-xs: none;
+  --shadow-sm: none;
+  --shadow-md: 0 0 0 2px #ffffff;
+  --shadow-lg: 0 0 0 2px #ffffff;
+  --shadow-xl: 0 0 0 3px #ffffff;
+  --shadow-overlay: 0 0 0 2px #ffffff;
+  --shadow-inner: none;
+  --shadow-focus: 0 0 0 2px #000000, 0 0 0 4px #ffcf7a;
 }
-@media (prefers-contrast: more) { :root:not([data-theme]) { color-scheme: light dark;
-  --tmn-canvas: light-dark(#ffffff, #000000);
-  --tmn-surface-base: light-dark(#ffffff, #0e1214);
-  --tmn-surface-raised: light-dark(#ffffff, #171c1f);
-  --tmn-surface-tint: light-dark(#f1f0ec, #171c1f);
-  --tmn-surface-inverse: light-dark(#0e1214, #ffffff);
-  --tmn-surface-glass: light-dark(#ffffff, #000000);
-  --tmn-surface-risk: light-dark(#fbefe8, #2c1d18);
-  --tmn-text-primary: light-dark(#0e1214, #ffffff);
-  --tmn-text-secondary: light-dark(#2c3234, #e2e4dd);
-  --tmn-text-tertiary: light-dark(#3c4141, #d2d6cf);
-  --tmn-text-disabled: light-dark(#5f6664, #9aa19c);
-  --tmn-text-on-inverse: light-dark(#ffffff, #000000);
-  --tmn-text-on-accent: light-dark(#ffffff, #000000);
-  --tmn-text-link: light-dark(#5e2a1a, #ffd896);
-  --tmn-accent: light-dark(#7a2f1d, #ffcf7a);
-  --tmn-accent-tint: light-dark(#fbefe8, #2e2618);
-  --tmn-border-hairline: light-dark(#3c4141, #b3b9b3);
-  --tmn-border-strong: light-dark(#0e1214, #ffffff);
-  --tmn-border-focus: light-dark(#0e1214, #ffcf7a);
-  --tmn-status-success: light-dark(#244232, #bfe6cb);
-  --tmn-status-success-tint: light-dark(#eaf3ec, #1c2a22);
-  --tmn-status-caution: light-dark(#4f3300, #ffcf7a);
-  --tmn-status-caution-tint: light-dark(#fbf2df, #2e2618);
-  --tmn-status-info: light-dark(#263a4c, #c4e0f6);
-  --tmn-status-info-tint: light-dark(#ebf1f6, #1f2730);
-  --tmn-status-risk: light-dark(#5e2213, #ffc0a8);
-  --tmn-overlay-scrim: light-dark(#000000b3, #000000cc);
-  --tmn-selection: light-dark(#ffcf7a, #ffcf7a);
-  --tmn-highlight: light-dark(#fff5de, #34230c);
-  --tmn-state-layer: light-dark(#0e1214, #ffffff);
-  --tmn-dataviz-1: light-dark(#0e1214, #ffffff);
-  --tmn-dataviz-2: light-dark(#7a2f1d, #ffcf7a);
-  --tmn-dataviz-3: light-dark(#263a4c, #c4e0f6);
-  --tmn-dataviz-4: light-dark(#244232, #bfe6cb);
-  --tmn-dataviz-5: light-dark(#4f3300, #ffd896);
-  --tmn-dataviz-grid: light-dark(#b3b9b3, #3c4141);
-} }
+:root {
+  --space-0: 0; /* No gap. */
+  --space-0-5: 2px; /* Hairline nudge; icon-to-badge. */
+  --space-1: 4px; /* Base unit. Icon-to-label inside chips. */
+  --space-2: 8px; /* Icon-to-label in buttons; tight stacks. */
+  --space-3: 12px; /* Field label to input; list item padding (compact). */
+  --space-4: 16px; /* Card padding (compact); default stack gap. */
+  --space-5: 20px; /* Card padding (comfortable, mobile). */
+  --space-6: 24px; /* Card padding (comfortable); gutters on mobile. */
+  --space-8: 32px; /* Between groups within a section. */
+  --space-10: 40px; /* Section padding on mobile. */
+  --space-12: 48px; /* Between app sections. */
+  --space-16: 64px; /* Section gap (marketing, mobile). */
+  --space-20: 80px; /* Section gap (marketing, desktop). */
+  --space-24: 96px; /* Hero padding. */
+  --space-30: 120px; /* Largest editorial gap. */
+  --size-control-sm: 32px; /* Small control height (pointer contexts only). */
+  --size-control-md: 40px; /* Default control height, web. */
+  --size-control-lg: 44px; /* Touch control height; iOS minimum. */
+  --size-target-pointer: 24px; /* Minimum pointer target (WCAG 2.2 SC 2.5.8). */
+  --size-target-touch: 44px; /* Minimum touch target (Apple HIG). */
+  --size-icon-sm: 16px; /* Inline icon. */
+  --size-icon-md: 20px; /* Button icon. */
+  --size-icon-lg: 24px; /* Default UI icon grid. */
+  --size-icon-xl: 32px; /* Empty-state and feature icon. */
+  --container-max: 1200px; /* Marketing content max width. */
+  --container-app: 1440px; /* App shell max width. */
+  --sidebar-width: 264px; /* App sidebar, desktop. */
+  --radius-none: 0; /* Tables, rows, dividers, risk-stop inner edges flush with card. */
+  --radius-xs: 4px; /* Checkbox, kbd, tag, inline code, progress track. */
+  --radius-sm: 6px; /* Chips, badges, tooltip, small buttons, skeleton lines. */
+  --radius-md: 10px; /* Buttons, inputs, selects, segmented control, menu items. */
+  --radius-lg: 14px; /* Cards, popovers, menus, toasts, media. */
+  --radius-xl: 20px; /* Dialogs, large cards, app-icon-adjacent tiles. */
+  --radius-2xl: 28px; /* Sheets (top corners), plan cards on marketing. */
+  --radius-full: 9999px; /* Switch, avatar, pill status dot. Not buttons. */
+  --border-hairline-width: 1px; /* Dividers and card edges. */
+  --border-control-width: 1.5px; /* Inputs, checkboxes, ghost buttons. Reads as ink, not CSS default. */
+  --border-focus-width: 2px; /* Focus ring. */
+  --border-focus-offset: 2px; /* Focus ring offset. */
+  --opacity-hover: 0.06; /* State layer: hover. */
+  --opacity-pressed: 0.10; /* State layer: pressed. */
+  --opacity-selected: 0.12; /* State layer: selected. */
+  --opacity-dragged: 0.16; /* State layer: dragged item. */
+  --opacity-disabled: 0.40; /* Disabled icons/media only; text uses text-disabled. */
+  --opacity-scrim: 0.40; /* Reference only; scrim colour carries alpha. */
+  --z-base: 0; /* Content. */
+  --z-raised: 1; /* Card hover lift within flow. */
+  --z-sticky: 100; /* Sticky table headers, section headers. */
+  --z-header: 200; /* App header and tab bar. */
+  --z-drawer: 500; /* Non-modal drawers (modal ones use top layer). */
+  --z-skip-link: 1000; /* Skip link when focused. */
+  --blur-glass: 20px; /* backdrop-filter blur for glass chrome (with saturate(1.4)). */
+  --blur-scrim: 0px; /* No blur behind dialogs: content stays legible as context. */
+  --blur-placeholder: 24px; /* Blur-up image placeholder. */
+  --duration-instant: 0ms; /* Risk stop appearance; reduced motion. */
+  --duration-press: 90ms; /* Press scale in and out. */
+  --duration-state: 140ms; /* Hover, focus, toggle, checkbox state-change. */
+  --duration-tooltip: 160ms; /* Tooltip and popover fade. */
+  --duration-exit: 180ms; /* Surfaces leaving (accelerate). */
+  --duration-enter: 240ms; /* Surfaces entering (decelerate). */
+  --duration-route: 280ms; /* View-transition crossfade between routes. */
+  --duration-sheet: 340ms; /* Sheet present/dismiss travel. */
+  --duration-value: 480ms; /* Single count reveal on numbers. Hard ceiling for interaction. */
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1); /* Elements that stay: symmetric state changes. */
+  --ease-enter: cubic-bezier(0, 0, 0, 1); /* Decelerate: surfaces entering. */
+  --ease-exit: cubic-bezier(0.3, 0, 1, 1); /* Accelerate: surfaces leaving. */
+  --ease-linear: linear; /* Progress bars, skeleton sweep. */
+  --font-sans: "Instrument Sans", "Instrument Sans Fallback", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", Menlo, monospace;
+  --text-display-xl: 400 72px/0.98 var(--font-serif); /* Marketing hero statement. Desktop 72px, mobile 44px (clamp). Once per page. */
+  --text-display-l: 400 56px/1 var(--font-serif); /* Marketing section opener. Mobile 36px. */
+  --text-headline-l: 600 40px/1.1 var(--font-sans); /* Page title on marketing and docs. Mobile 30px. */
+  --text-headline-m: 600 32px/1.15 var(--font-sans); /* App page title (Today, Invoices). Mobile 26px. */
+  --text-title-l: 600 24px/1.25 var(--font-sans); /* Section title in app. */
+  --text-title-m: 600 20px/1.3 var(--font-sans); /* Card and dialog title. */
+  --text-title-s: 600 17px/1.35 var(--font-sans); /* Group heading, list section header. Matches Apple Headline. */
+  --text-body-l: 400 18px/1.6 var(--font-sans); /* Long-form docs and marketing body. Measure 66ch. */
+  --text-body-m: 400 16px/1.55 var(--font-sans); /* Default app body. Measure 72ch. */
+  --text-body-s: 400 14px/1.5 var(--font-sans); /* Dense tables, helper text. */
+  --text-label-m: 500 14px/1.3 var(--font-sans); /* Buttons, field labels, tabs. */
+  --text-label-s: 500 12px/1.3 var(--font-sans); /* Badges, chips, small buttons. */
+  --text-overline: 600 12px/1.3 var(--font-sans); /* Uppercase eyebrow above a section. Sparingly. */
+  --text-caption: 400 12px/1.4 var(--font-sans); /* Timestamps, footnotes, chart captions. */
+  --text-numeral-l: 600 32px/1.1 var(--font-sans); /* Stat blocks, savings calculator result. Tabular, lining figures (font-variant-numeric: tabular-nums lining-nums). */
+  --text-numeral-m: 500 16px/1.4 var(--font-sans); /* Money and dates in tables. Tabular, lining. */
+  --text-code: 400 14px/1.5 var(--font-mono); /* Code blocks, client codes (IND-001), keys. */
 }
-@layer tokens { @media (prefers-reduced-motion: reduce) { :root { --tmn-duration-instant: 0ms; --tmn-duration-press: 0ms; --tmn-duration-state: 0ms; --tmn-duration-tooltip: 0ms; --tmn-duration-exit: 0ms; --tmn-duration-enter: 0ms; --tmn-duration-route: 0ms; --tmn-duration-sheet: 0ms; --tmn-duration-value: 0ms; } } }
-@media (prefers-reduced-transparency: reduce) { :root { --tmn-surface-glass: var(--tmn-surface-raised); --tmn-blur-glass: 0px; } }
-@media (forced-colors: active) { :root { --tmn-canvas: Canvas; --tmn-surface-base: Canvas; --tmn-surface-raised: Canvas; --tmn-surface-tint: Canvas; --tmn-surface-glass: Canvas; --tmn-surface-risk: Canvas; --tmn-text-primary: CanvasText; --tmn-text-secondary: CanvasText; --tmn-text-tertiary: CanvasText; --tmn-text-disabled: GrayText; --tmn-text-link: LinkText; --tmn-accent: Highlight; --tmn-border-hairline: CanvasText; --tmn-border-strong: CanvasText; --tmn-border-focus: Highlight; --tmn-status-risk: CanvasText; } }
-/* Density: compact */
-[data-density="compact"] { --tmn-size-control-md: 32px; --tmn-size-control-lg: 40px; --tmn-space-4: 12px; --tmn-space-6: 16px; }
-/* Fonts: size-adjusted fallback prevents layout shift */
-@font-face { font-family: "Instrument Sans Fallback"; src: local("Arial"); size-adjust: 97%; ascent-override: 98%; descent-override: 26%; line-gap-override: 0%; }
+.display-xl {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  line-height: 0.98;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+.display-l {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  line-height: 1;
+  font-weight: 400;
+  letter-spacing: -0.015em;
+}
+.headline-l {
+  font-family: var(--font-sans);
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.headline-m {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+.title-l {
+  font-family: var(--font-sans);
+  font-size: 24px;
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.title-m {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+.title-s {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.body-l {
+  font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.6;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-m {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.body-s {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.label-m {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.005em;
+}
+.label-s {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+.overline {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.3;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
+.caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 400;
+  letter-spacing: 0.005em;
+}
+.numeral-l {
+  font-family: var(--font-sans);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.numeral-m {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+.code {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/InstrumentSans-latin-wght.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/InstrumentSans-latin-ext-wght.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/InstrumentSans-latin-wght-italic.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/InstrumentSerif-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

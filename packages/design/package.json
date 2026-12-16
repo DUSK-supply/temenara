@@ -5,8 +5,9 @@
   "description": "Temenara design tokens, fonts and icon sprite. Source: the Temenara design system v1.0.0.",
   "exports": {
     "./tokens.css": "./tokens.css",
-    "./fonts.css": "./fonts.css",
+    "./components.css": "./components.css",
+    "./fonts/*": "./fonts/*",
     "./icons/sprite.svg": "./icons/sprite.svg",
-    "./fonts/*": "./fonts/*"
+    "./identity/*": "./identity/*"
   }
 }
