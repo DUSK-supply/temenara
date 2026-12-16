@@ -13,13 +13,15 @@ const active = (href: string) => (current === href || (href !== '/' && current.s
     </nav>
     <div class="bar-end">
       <ThemeSwitch />
-      <a class="tmn-btn tmn-btn--primary tmn-btn--sm" style="text-decoration:none" href="/docs/starter">Get Starter</a>
+      <a class="tmn-btn tmn-btn--secondary tmn-btn--sm" style="text-decoration:none" href="/login">Sign in</a>
+      <a class="tmn-btn tmn-btn--primary tmn-btn--sm" style="text-decoration:none" href="/signup">Create free account</a>
     </div>
     <details class="nav-menu">
       <summary aria-label="Menu"><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/icons.svg#tmn-menu" /></svg><span>Menu</span></summary>
       <nav aria-label="Main (menu)">
         {nav.map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
-        <a href="/docs/starter">Get Starter</a>
+        <a href="/login">Sign in</a>
+        <a href="/signup">Create free account</a>
       </nav>
     </details>
   </div>

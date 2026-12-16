@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+export const prerender = false;
+const { auth } = Astro.locals;
+const user = auth.user;
+---
+<Base title="Your account" description="Your Temenara account." current="/account">
+  <PageHero eyebrow="Account" title="Your account" lede="You are signed in to Temenara." image="header-onboarding" compact />
+  <section class="section"><div class="narrow">
+    <div class="tmn-card tmn-card--flat">
+      <p class="muted small">Signed in as</p>
+      <p><strong>{user?.email}</strong></p>
+      <p class="muted small">Plan</p>
+      <p><strong>Starter</strong> (free)</p>
+    </div>
+    <p class="small muted" style="margin-top:1.5rem">Connections, plan changes and account deletion are coming next. Until then, <a href="/your-data">ask us</a> to delete your data.</p>
+    <div class="actions"><Button href="/logout" variant="secondary">Sign out</Button></div>
+  </div></section>
+</Base>
