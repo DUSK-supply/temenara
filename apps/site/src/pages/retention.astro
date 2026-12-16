@@ -1,0 +1,15 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { legal } from '../data/site';
+---
+<Policy title="Data retention" description="How long each kind of data is kept.">
+  <div class="table-wrap"><table>
+    <thead><tr><th>Data</th><th>Kept</th></tr></thead>
+    <tbody>
+      <tr><td>Account details and connections</td><td>While your account is open. Removed when you delete your account.</td></tr>
+      <tr><td>Activity and usage records</td><td>Removed with the account, apart from what the law requires us to keep.</td></tr>
+      <tr><td>Billing records</td><td>As long as tax and accounting law requires.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Exact periods will be stated here before paid plans open.</p>
+</Policy>

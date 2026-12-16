@@ -9,7 +9,7 @@ const plans = [
 <Base title="Pricing" description="Three ways to use Temenara: look around, register for Starter, or add Practice. Plans and prices are to be confirmed." current="/pricing">
   <section class="section">
     <div class="wrap">
-      <div class="draft" role="note"><p>Placeholder tiers, TBC</p><p class="small">Plan contents and prices are not decided. Nothing on this page is an offer.</p></div>
+      <div class="note" role="note"><strong>Prices not set yet</strong><p>Plan contents and prices are not decided. Nothing on this page is an offer.</p></div>
       <p class="eyebrow">Pricing</p>
       <h1>Start free, upgrade when it helps</h1>
       <p class="lede">Starter is meant to be useful on its own. Practice adds the rest when you are ready, at a fair price.</p>
@@ -19,15 +19,15 @@ const plans = [
     <div class="wrap grid">
       {plans.map((p) => (
         <div class="card reveal">
-          <span class="tag tag-tbc">Plan {p.n} · TBC</span>
+          <span class="badge">Plan {p.n}</span>
           <h3>{p.name}</h3>
           <p class="muted small">{p.who}</p>
           <p>{p.line}</p>
           <p><strong>{p.price}</strong></p>
-          <a class="btn btn-secondary" href="/docs" aria-disabled="false">Read the docs</a>
+          <a class="btn btn-secondary" href="/docs">Read the docs</a>
         </div>
       ))}
     </div>
-    <div class="wrap"><p class="small muted" style="margin-top:1.5rem">Subscriptions and payments are not set up. This page will be completed before launch.</p></div>
+    <div class="wrap"><p class="small muted" style="margin-top:1.5rem">Subscriptions and payments are not set up. Refund terms will be published before any plan is sold: see <a href="/refunds">cancellation and refunds</a>.</p></div>
   </section>
 </Base>

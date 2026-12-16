@@ -1,0 +1,21 @@
+---
+---
+<button type="button" class="theme-switch" data-theme-switch aria-label="Switch between light and dark theme">
+  <svg class="icon" width="20" height="20" aria-hidden="true" focusable="false"><use href="/icons.svg#tmn-settings" /></svg>
+  <span data-theme-label>Theme</span>
+</button>
+<script is:inline>
+  (function () {
+    var b = document.querySelector('[data-theme-switch]');
+    var l = document.querySelector('[data-theme-label]');
+    function current() { return document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+    function paint() { l.textContent = current() === 'dark' ? 'Light theme' : 'Dark theme'; }
+    b.addEventListener('click', function () {
+      var next = current() === 'dark' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = next;
+      try { localStorage.setItem('tmn-theme', next); } catch (e) {}
+      paint();
+    });
+    paint();
+  })();
+</script>

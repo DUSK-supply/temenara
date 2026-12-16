@@ -1,12 +1,17 @@
 ---
-import Prose from '../layouts/Prose.astro';
-import DraftBanner from '../components/DraftBanner.astro';
+import Policy from '../layouts/Policy.astro';
+import { legal } from '../data/site';
 ---
-<Prose title="Accessibility statement" description="How accessible this site is and how to report a problem.">
-  <DraftBanner what="This Accessibility statement" />
-  <h2>Who we are</h2><p>To be written.</p>
-  <h2>What this covers</h2><p>To be written.</p>
-  <h2>Your rights and choices</h2><p>To be written.</p>
-  <h2>Contact</h2><p>See the <a href="/contact">contact page</a>.</p>
-  <p class="small muted">Last reviewed: not yet reviewed.</p>
-</Prose>
+<Policy title="Accessibility statement" description="How accessible this site is, and how to report a problem.">
+  <p>We aim for this site to meet WCAG 2.2 level AA. It has not yet had an independent audit.</p>
+  <h2>What we have built in</h2>
+  <ul>
+    <li>Keyboard use throughout, a skip link and a visible focus ring.</li>
+    <li>Text contrast of at least 4.5:1 in light and dark themes, and status shown in words as well as colour.</li>
+    <li>Respect for reduced motion and for your system light or dark setting.</li>
+  </ul>
+  <h2>Known gaps</h2>
+  <p>We have not yet tested with a full range of screen readers. Tell us if something does not work for you.</p>
+  <h2>Report a problem</h2>
+  <p>Email <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a> with the page and what went wrong. If you are not happy with our reply, you can contact the Equality Advisory and Support Service.</p>
+</Policy>

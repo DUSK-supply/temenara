@@ -1,0 +1,7 @@
+---
+import Prose from '../layouts/Prose.astro';
+import { policies } from '../data/site';
+---
+<Prose title="Policies" description="Every Temenara policy in one place.">
+  <ul>{policies.map((p) => <li><a href={p.href}>{p.label}</a>: {p.blurb}</li>)}</ul>
+</Prose>

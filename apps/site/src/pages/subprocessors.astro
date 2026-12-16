@@ -1,0 +1,15 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { legal } from '../data/site';
+---
+<Policy title="Sub-processors" description="The providers that process data for us.">
+  <div class="table-wrap"><table>
+    <thead><tr><th>Provider</th><th>What for</th></tr></thead>
+    <tbody>
+      <tr><td>Cloudflare</td><td>Hosting and the account database (EU jurisdiction).</td></tr>
+      <tr><td>WorkOS</td><td>Sign-in and account authentication.</td></tr>
+      <tr><td>Paddle</td><td>Payments, as merchant of record, once paid plans exist.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Some of these providers may process data outside the UK. We will list the transfer safeguards for each here once confirmed. We will update this page before adding a provider.</p>
+</Policy>

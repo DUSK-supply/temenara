@@ -1,39 +1,43 @@
 ---
 import Base from '../layouts/Base.astro';
-const points = [
-  { h: 'Waiting list and diary', p: 'Keep the waiting list in order and find free session times, without opening a single clinical note.' },
-  { h: 'Invoices and month-end', p: 'Invoices are prepared for you to check. Month-end figures are gathered into one place.' },
-  { h: 'Tax preparation', p: 'Prepares your Making Tax Digital and Self Assessment figures for you to review and submit yourself.' },
-  { h: 'Renewals and CPD', p: 'See the renewals, supervision and CPD dates coming up before they become urgent.' },
+const rows = [
+  { img: 'feature-diary-16x9-light', h: 'Waiting list and diary', p: 'Keep the waiting list in order and find free session times, without opening a single clinical note.' },
+  { img: 'feature-invoices-16x9-light', h: 'Invoices and month-end', p: 'Invoices are prepared for you to check. Month-end figures are gathered into one place.' },
+  { img: 'feature-tax-16x9-light', h: 'Tax preparation', p: 'Prepares your Making Tax Digital and Self Assessment figures for you to review and submit yourself.' },
+  { img: 'feature-renewals-16x9-light', h: 'Renewals and CPD', p: 'See the renewals, supervision and CPD dates coming up before they become urgent.' },
 ];
 ---
 <Base title="Temenara" description="Practice admin for therapists, kept firmly outside the therapy room." current="/">
-  <section class="hero">
+  <section class="hero hero-light">
     <div class="wrap">
-      <img class="mark rise" src="/favicon.svg" alt="" width="64" height="64" />
-      <p class="eyebrow rise">For therapists, counsellors and psychotherapists</p>
-      <h1 class="rise">A quiet boundary around your practice</h1>
-      <p class="lede rise">Temenara runs the business side of a solo or small therapy practice, so your attention stays on your clients. It works from client codes, asks before every send, and stops at any mention of risk.</p>
-      <div class="actions rise">
-        <a class="btn btn-primary" href="/docs/starter">Get started free</a>
-        <a class="btn btn-secondary" href="/features">See what it does</a>
+      <div class="copy">
+        <p class="eyebrow rise">For therapists, counsellors and psychotherapists</p>
+        <h1 class="display rise">Practice admin, kept outside the therapy room</h1>
+        <p class="lede rise">Temenara runs the business side of a solo or small practice: waiting list, diary, invoices, tax preparation and renewals. It works from client codes, asks before every send, and stops at any mention of risk.</p>
+        <div class="actions rise">
+          <a class="btn btn-primary" href="/docs/starter">Get Temenara Starter</a>
+          <a class="btn btn-secondary" href="/features">See what it does</a>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <h2 class="reveal">The admin that fills your evenings</h2>
-      <div class="grid">
-        {points.map((x) => <div class="card reveal"><h3>{x.h}</h3><p>{x.p}</p></div>)}
+  {rows.map((r, i) => (
+    <section class={`section ${i % 2 ? 'band' : ''}`}>
+      <div class={`wrap split ${i % 2 ? 'flip' : ''}`}>
+        <div>
+          <h2>{r.h}</h2>
+          <p class="lede">{r.p}</p>
+        </div>
+        <img class="photo" src={`/media/${r.img}.webp`} alt="" width="1920" height="1080" loading="lazy" />
       </div>
-    </div>
-  </section>
+    </section>
+  ))}
 
   <section class="section">
     <div class="wrap">
-      <h2 class="reveal">Built to stay out of the therapy room</h2>
-      <ul class="list-plain reveal">
+      <h2>Built to stay out of the therapy room</h2>
+      <ul class="checks">
         <li><strong>Client codes, never names.</strong> Notes, files and summaries use a code such as IND-001.</li>
         <li><strong>It stops at risk.</strong> If a message mentions risk to a real person, Temenara stops and hands it back to you.</li>
         <li><strong>Your exact yes, every time.</strong> Every email, calendar change and record update waits for you to approve that specific action.</li>
@@ -42,11 +46,11 @@ const points = [
     </div>
   </section>
 
-  <section class="section">
+  <section class="section band">
     <div class="wrap">
-      <h2 class="reveal">Start free, add more when you need it</h2>
-      <p class="lede reveal">There are three ways in: look around without an account, register for the free Starter plan, or add the paid Practice plan. Plans and prices are still to be confirmed.</p>
-      <div class="actions reveal"><a class="btn btn-secondary" href="/pricing">See the plans</a></div>
+      <h2>Start free, add more when you need it</h2>
+      <p class="lede">Look around without an account, use the free Starter plugin, or add the paid Practice plan later. Plans and prices are still to be confirmed.</p>
+      <div class="actions"><a class="btn btn-secondary" href="/pricing">See the plans</a></div>
     </div>
   </section>
 </Base>

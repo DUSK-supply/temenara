@@ -23,7 +23,7 @@ const agents = ['policy-drift-watcher', 'waitlist-matcher', 'renewals-watcher', 
       {groups.map((g) => (
         <div class="card reveal">
           <h3>{g.h}</h3>
-          <ul class="list-plain">{g.items.map((i) => <li>{i}</li>)}</ul>
+          <ul class="checks">{g.items.map((i) => <li>{i}</li>)}</ul>
         </div>
       ))}
     </div>
@@ -31,10 +31,10 @@ const agents = ['policy-drift-watcher', 'waitlist-matcher', 'renewals-watcher', 
 
   <section class="section">
     <div class="wrap">
-      <span class="tag tag-tbc">Planned for Practice, TBC</span>
+      <span class="badge">Planned for Practice, to be confirmed</span>
       <h2>Agents that watch the details</h2>
       <p class="lede">Planned background helpers for the paid Practice plan. Each one prepares something for you to review. None acts on its own.</p>
-      <ul class="grid list-plain">
+      <ul class="grid checks">
         {agents.map((a) => <li><code>{a}</code></li>)}
       </ul>
     </div>
@@ -43,7 +43,7 @@ const agents = ['policy-drift-watcher', 'waitlist-matcher', 'renewals-watcher', 
   <section class="section">
     <div class="wrap">
       <h2>Safeguards</h2>
-      <ul class="list-plain">
+      <ul class="checks">
         <li>Client codes, never names.</li>
         <li>It stops at any mention of risk to a real person.</li>
         <li>It never opens clinical notes and gives no clinical opinions.</li>

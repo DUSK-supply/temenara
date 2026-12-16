@@ -1,0 +1,6 @@
+---
+// Sprite lives in public/icons.svg (from @temenara/design). Decorative: the label next to it carries the meaning.
+interface Props { name: string; size?: number }
+const { name, size = 20 } = Astro.props;
+---
+<svg class="icon" width={size} height={size} aria-hidden="true" focusable="false"><use href={`/icons.svg#tmn-${name}`} /></svg>

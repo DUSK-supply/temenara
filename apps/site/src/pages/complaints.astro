@@ -1,0 +1,8 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { legal } from '../data/site';
+---
+<Policy title="Complaints" description="How to complain, and where to go next.">
+  <p>Tell us what went wrong at <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a>. We will reply and try to put it right.</p>
+  <p>For data protection concerns you can also contact the <a href="https://ico.org.uk">Information Commissioner's Office</a>. For accessibility, see the <a href="/accessibility">accessibility statement</a>.</p>
+</Policy>

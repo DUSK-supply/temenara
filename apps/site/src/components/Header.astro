@@ -1,18 +1,29 @@
 ---
+import { nav } from '../data/site';
+import ThemeSwitch from './ThemeSwitch.astro';
 interface Props { current?: string }
 const { current = '' } = Astro.props;
-const links = [
-  { href: '/features', label: 'Features' },
-  { href: '/pricing', label: 'Pricing' },
-  { href: '/docs', label: 'Docs' },
-  { href: '/contact', label: 'Contact' },
-];
+const active = (href: string) => (current === href || (href !== '/' && current.startsWith(`${href}/`)) ? 'page' : undefined);
 ---
 <header class="site-header">
-  <div class="wrap">
-    <a class="brand" href="/" aria-label="Temenara home"><img src="/logo-horizontal.svg" alt="Temenara" width="176" height="44" /></a>
-    <nav class="nav" aria-label="Main">
-      {links.map((l) => <a href={l.href} aria-current={current === l.href ? 'page' : undefined}>{l.label}</a>)}
+  <div class="wrap bar">
+    <a class="brand" href="/" aria-label="Temenara home">
+      <img class="logo-light" src="/logo-horizontal.svg" alt="" width="176" height="44" />
+      <img class="logo-dark" src="/logo-horizontal-dark.svg" alt="" width="176" height="44" />
+    </a>
+    <nav class="nav nav-wide" aria-label="Main">
+      {nav.map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
     </nav>
+    <div class="bar-end">
+      <ThemeSwitch />
+      <a class="btn btn-primary btn-sm" href="/docs/starter">Get Starter</a>
+    </div>
+    <details class="nav-menu">
+      <summary aria-label="Menu"><svg class="icon" width="24" height="24" aria-hidden="true" focusable="false"><use href="/icons.svg#tmn-menu" /></svg><span>Menu</span></summary>
+      <nav aria-label="Main (menu)">
+        {nav.map((l) => <a href={l.href} aria-current={active(l.href)}>{l.label}</a>)}
+        <a href="/docs/starter">Get Starter</a>
+      </nav>
+    </details>
   </div>
 </header>

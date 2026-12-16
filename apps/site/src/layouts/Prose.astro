@@ -1,7 +1,7 @@
 ---
 import Base from './Base.astro';
-interface Props { title: string; description: string; crumbs?: { href: string; label: string }[]; current?: string }
-const { title, description, crumbs = [], current } = Astro.props;
+interface Props { title: string; description: string; crumbs?: { href: string; label: string }[]; current?: string; updated?: string }
+const { title, description, crumbs = [], current, updated } = Astro.props;
 ---
 <Base title={title} description={description} current={current}>
   <article class="section">
@@ -10,6 +10,7 @@ const { title, description, crumbs = [], current } = Astro.props;
         <p class="crumbs">{crumbs.map((c) => <><a href={c.href}>{c.label}</a> / </>)}{title}</p>
       )}
       <h1>{title}</h1>
+      {updated && <p class="small muted">Last updated {updated}</p>}
       <slot />
     </div>
   </article>

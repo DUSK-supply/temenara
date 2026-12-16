@@ -54,9 +54,9 @@ importers:
 
   apps/site:
     dependencies:
-      '@fontsource/instrument-sans':
-        specifier: ^5.0.0
-        version: 5.3.1
+      '@temenara/design':
+        specifier: workspace:*
+        version: link:../../packages/design
       astro:
         specifier: ^7.5.1
         version: 7.5.2(@types/node@26.6.12)(aws4fetch@1.0.20)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.0)(yaml@2.9.1)
@@ -163,6 +163,8 @@ importers:
       vitest:
         specifier: ^4.1.0
         version: 4.1.12(@opentelemetry/api@1.10.0)(@types/node@26.6.12)(vite@8.4.4(@types/node@26.6.12)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.46.0)(yaml@2.9.1))
+
+  packages/design: {}
 
   packages/ui:
     dependencies:

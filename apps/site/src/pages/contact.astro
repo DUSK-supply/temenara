@@ -1,8 +1,8 @@
 ---
 import Prose from '../layouts/Prose.astro';
+import { legal } from '../data/site';
 ---
-<Prose title="Contact" description="How to get in touch about Temenara." current="/contact">
+<Prose title="Contact" description="How to get in touch about Temenara.">
   <p class="lede">Questions about Temenara, or a problem to report.</p>
-  <p>Email <a href="mailto:support@dusk.solutions">support@dusk.solutions</a>.</p>
-  <p class="small muted">Please do not send client names or clinical details by email. A contact form and response times are to be confirmed.</p>
+  <p>Email <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a>. Please do not send client names or clinical details.</p>
 </Prose>

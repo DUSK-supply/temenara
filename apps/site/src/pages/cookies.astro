@@ -1,12 +1,16 @@
 ---
-import Prose from '../layouts/Prose.astro';
-import DraftBanner from '../components/DraftBanner.astro';
+import Policy from '../layouts/Policy.astro';
+import { legal } from '../data/site';
 ---
-<Prose title="Cookie policy" description="How this site uses cookies.">
-  <DraftBanner what="This Cookie policy" />
-  <h2>Who we are</h2><p>To be written.</p>
-  <h2>What this covers</h2><p>To be written.</p>
-  <h2>Your rights and choices</h2><p>To be written.</p>
-  <h2>Contact</h2><p>See the <a href="/contact">contact page</a>.</p>
-  <p class="small muted">Last reviewed: not yet reviewed.</p>
-</Prose>
+<Policy title="Cookie policy" description="What this site stores on your device.">
+  <p>This site uses no advertising or tracking cookies and no analytics.</p>
+  <h2>What is stored</h2>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Name</th><th>Purpose</th><th>Kept</th></tr></thead>
+    <tbody>
+      <tr><td><code>tmn-theme</code> (local storage)</td><td>Remembers your light or dark choice.</td><td>Until you clear it</td></tr>
+      <tr><td>Sign-in session cookie</td><td>Keeps you signed in once you sign in. Set only after you sign in.</td><td>For the session</td></tr>
+    </tbody>
+  </table></div>
+  <p>Because these are needed for features you ask for, no consent banner is shown. If we add anything else, we will update this page first and ask before using it.</p>
+</Policy>
