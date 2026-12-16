@@ -26,5 +26,6 @@
     "bookkeeping",
     "scheduling"
   ],
-  "icon": "./.claude-plugin/icon.png"
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://temenara.dusk.solutions/privacy"
 }
