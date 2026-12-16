@@ -1,0 +1,67 @@
+---
+name: notion-brain
+description: "Use when the practice's Notion teamspace is read or changed as the master record: creating or updating pages, rows and tasks, planning a project, logging a change, versioning a policy, mirroring the schedule, or finding a page. Triggers: 'add to Notion', 'make a task', 'change log', 'update the handbook'. Confirms before writing."
+argument-hint: "<what to find, add, plan or log in Notion>"
+---
+
+# Notion: the practice's brain
+
+Request: $ARGUMENTS
+
+The Notion teamspace (named in the settings) is the master source of truth for the practice's documents, policies and their versions, compliance records, plans, tasks, decisions and the change history. Live systems keep their own data (the session calendar named in the settings is the diary, QuickBooks the books, Resend the email log), and Notion mirrors what matters from them.
+
+## Practice boundaries (apply throughout)
+
+- **Setup first.** If `temenara.local.md` (in your Project files) or `.claude/temenara.local.md` is missing, or `setup_complete` is not true, stop and offer `/temenara-starter:setup`.
+- **Approve the exact action.** Prepare and show first; send, book, post, publish or change a record only after a yes to that exact action. Never pay or move money, submit to a tax authority, or delete (archive or void instead).
+- **Codes and no clinical material.** Use client codes or calendar initials, never real names, in chat, notes and files. Never open clinical notes, intake or health answers, supervision records or recordings.
+- **Not a clinician.** On any mention of suicide, self-harm, abuse or danger about a real person: stop, draft nothing, and tell the practitioner to deal with it themselves today (risk-language-stop skill).
+
+Full rules (connector refusals, standing approvals, tax and legal advice, voice): `${CLAUDE_PLUGIN_ROOT}/skills/practice-guardrails/references/boundaries.md`.
+
+## What lives where
+
+The full map of pages, databases, data sources, fields and views is in `${CLAUDE_PLUGIN_ROOT}/skills/practice-profile/references/notion-map.md`. Fetch a data source before relying on a field.
+
+| Kind of record | Notion home |
+| --- | --- |
+| Clients, sessions (mirror), payments (mirror), enquiries and wait list, available sessions | Practice Manager |
+| Credentials, renewals, CPD log, goals | Professional |
+| Policy register, requests and incidents, clinical will, data register, processor agreements | Legal & compliance |
+| Monthly figures, fee schedule, tax years | Finance & book keeping |
+| Document library (tiers Internal, Client-only, Public), Decision Log | Documentation |
+| SOPs, runbooks, system guides | Practice handbook, Support & knowledge |
+| Tasks, plans, projects | Tasks & planning |
+| Every change made in the Notion teamspace | Change Log |
+| Retired material | Archive (never deleted) |
+
+## Ways of working
+
+1. **Find before creating.** Search with the practice's Notion teamspace id, or fetch the known page. Never create a second page for something that exists.
+2. **Read through saved views** in view mode; the SQL query quota is small. Lessons on the tools are in `references/notion-tool-lessons.md`.
+3. **Writes.** The practitioner's yes is needed for Notion changes (switch `notion_writes`). Status changes, anything client-facing, sharing changes and publishing always wait for their yes to that exact change. Routine log rows and drafts they asked for can go ahead and are reported.
+4. **Log every change** in the Change Log (one row per change: what, where, why, who asked, date). Fetch the Change Log for its fields first.
+5. **Version documents and policies** with the conventions in `references/notion-conventions.md`: version number, effective date, review date, change notes, superseded versions archived, never overwritten without a record.
+6. **Names and codes.** Real names only in Clients and Enquiries. Everywhere else (tasks, plans, logs, page titles) use codes, initials or topics.
+7. **Archive, never delete.** Move retired pages to Archive with a note of why.
+
+## Tasks and plans
+
+- A task: Tasks & planning database, with a plain title (verb first, no client name), due date, priority, area (Admin, Books, Compliance, Clients, Website, Development), status, and a link to the source page. Fetch the database for its exact fields.
+- A multi-step project (for example the January launch or a policy rewrite): call the Notion notion-planner skill for the plan shape, then build it in Tasks & planning with the practice's fields.
+- Turning an agreed spec page into tasks: notion-memory:notion-spec-to-implementation or Notion tasks:plan and tasks:build.
+- A new tracker: Notion notion-database-designer, only after the practitioner agrees the fields; record the decision in the Decision Log.
+- The Friday "what moved in Notion" digest: Notion notion-weekly-project-digest, in counts and titles only.
+
+## Schedule mirror
+
+The daily session sync (06:33) keeps Notion Sessions in step with the session calendar. Never edit sessions by hand to "fix" the calendar: the calendar wins, and the practitioner changes it themselves. See `${CLAUDE_PLUGIN_ROOT}/skills/practice-profile/references/routines.md`.
+
+## Companion tools
+
+Notion create-page, create-database-row, database-query, find, search, create-task, tasks:setup, tasks:plan, tasks:build, notion-planner, notion-database-designer, notion-weekly-project-digest, notion-create-my-team-handbook; notion-memory:notion-spec-to-implementation; productivity:task-management (method only: the list lives in Notion). Agent: notion-librarian for a full read-only sweep of versions, review dates, change log gaps and privacy tiers.
+
+## Additional resources
+
+- `references/notion-conventions.md`: page and version conventions, Change Log row, privacy tiers, naming.
+- `references/notion-tool-lessons.md`: how the Notion tools behave in this workspace.
