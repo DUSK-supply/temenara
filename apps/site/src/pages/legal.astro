@@ -1,7 +1,11 @@
 ---
-import Prose from '../layouts/Prose.astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
 import { policies } from '../data/site';
+const icons = ['policies','document','settings','read-only','risk-stop','connections','month-end','client-code','billing','caution','email'];
 ---
-<Prose title="Policies" description="Every Temenara policy in one place.">
-  <ul>{policies.map((p) => <li><a href={p.href}>{p.label}</a>: {p.blurb}</li>)}</ul>
-</Prose>
+<Base title="Policies" description="Every Temenara policy in one place." current="/legal">
+  <PageHero eyebrow="Policies" title="Policies" lede="How Temenara handles your data, and the terms of using it." image="feature-policies" compact />
+  <section class="section"><div class="wrap"><div class="grid">{policies.map((p, i) => <FeatureCard icon={icons[i]} title={p.label} href={p.href}>{p.blurb}</FeatureCard>)}</div></div></section>
+</Base>

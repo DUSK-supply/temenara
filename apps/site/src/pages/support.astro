@@ -1,14 +1,28 @@
 ---
-import Prose from '../layouts/Prose.astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Faq from '../components/Faq.astro';
 import { legal } from '../data/site';
+const faq = [
+  { q: 'Can I send you client details to get help?', a: 'No. Please use client codes and never send names, notes or health details.' },
+  { q: 'How do I delete my account?', a: 'See your data rights. Deleting removes your Temenara data but not your sign-in login, which is held by our sign-in provider.' },
+  { q: 'Something is wrong with the site.', a: 'Email us with the page and what happened. For accessibility problems, see the accessibility statement.' },
+];
 ---
-<Prose title="Support" description="Get help with Temenara.">
-  <p class="lede">Help with Temenara Starter and Temenara Practice.</p>
-  <p>Email <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a>. Please do not send client names or clinical details.</p>
-  <ul>
-    <li>Setup guides: <a href="/docs">docs</a>.</li>
-    <li>Plans: <a href="/pricing">pricing</a>.</li>
-    <li>Your data: <a href="/your-data">your data rights</a>.</li>
-    <li>Security problem: <a href="/vulnerability-reporting">report a vulnerability</a>.</li>
-  </ul>
-</Prose>
+<Base title="Support" description="Get help with Temenara." current="/support">
+  <PageHero eyebrow="Support" title="How can we help?" lede="Help with Temenara Starter and Temenara Practice." image="header-onboarding" />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid">
+        <FeatureCard icon="email" title="Email us" href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}. Please do not send client names or clinical details.</FeatureCard>
+        <FeatureCard icon="document" title="Setup guides" href="/docs">Install, first-run setup and what to expect.</FeatureCard>
+        <FeatureCard icon="billing" title="Plans and refunds" href="/pricing">What each plan includes, and how refunds will work.</FeatureCard>
+        <FeatureCard icon="settings" title="Your data" href="/your-data">See, correct, export or delete what we hold.</FeatureCard>
+        <FeatureCard icon="risk-stop" title="Report a vulnerability" href="/vulnerability-reporting">Tell us privately about a security problem.</FeatureCard>
+        <FeatureCard icon="caution" title="Complaints" href="/complaints">How to complain, and where to go next.</FeatureCard>
+      </div>
+    </div>
+  </section>
+  <section class="section band"><div class="narrow"><h2>Common questions</h2><Faq items={faq} /></div></section>
+</Base>

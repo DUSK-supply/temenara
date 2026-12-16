@@ -1,15 +1,13 @@
 ---
 import Base from './Base.astro';
-interface Props { title: string; description: string; crumbs?: { href: string; label: string }[]; current?: string; updated?: string }
-const { title, description, crumbs = [], current, updated } = Astro.props;
+import PageHero from '../components/PageHero.astro';
+interface Props { title: string; description: string; lede?: string; image?: string; crumbs?: { href: string; label: string }[]; current?: string; updated?: string; eyebrow?: string }
+const { title, description, lede, image = 'header-docs', crumbs = [], current, updated, eyebrow } = Astro.props;
 ---
 <Base title={title} description={description} current={current}>
+  <PageHero eyebrow={eyebrow} title={title} lede={lede} image={image} crumbs={crumbs} compact />
   <article class="section">
     <div class="narrow prose">
-      {crumbs.length > 0 && (
-        <p class="crumbs">{crumbs.map((c) => <><a href={c.href}>{c.label}</a> / </>)}{title}</p>
-      )}
-      <h1>{title}</h1>
       {updated && <p class="small muted">Last updated {updated}</p>}
       <slot />
     </div>

@@ -1,0 +1,22 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+interface Props { title: string; description: string; lede?: string; image?: string }
+const { title, description, lede, image = 'header-docs' } = Astro.props;
+const here = Astro.url.pathname.replace(/\/$/, '') || '/';
+const pages = [
+  { href: '/docs', label: 'Overview' },
+  { href: '/docs/starter', label: 'temenara-starter' },
+  { href: '/docs/practice', label: 'temenara-practice' },
+  { href: '/support', label: 'Support' },
+];
+---
+<Base title={title} description={description} current="/docs">
+  <PageHero eyebrow="Docs" title={title} lede={lede} image={image} crumbs={here === '/docs' ? [] : [{ href: '/docs', label: 'Docs' }]} compact />
+  <div class="wrap docs-layout">
+    <nav class="side-nav" aria-label="Docs">
+      <ul>{pages.map((p) => <li><a href={p.href} aria-current={here === p.href ? 'page' : undefined}>{p.label}</a></li>)}</ul>
+    </nav>
+    <div class="prose doc-body"><slot /></div>
+  </div>
+</Base>

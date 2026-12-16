@@ -1,17 +1,12 @@
 ---
-import Base from '../../layouts/Base.astro';
+import Docs from '../../layouts/Docs.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
 ---
-<Base title="Docs" description="Guides for the temenara-starter and temenara-practice plugins." current="/docs">
-  <section class="section">
-    <div class="wrap">
-      <p class="eyebrow">Docs</p>
-      <h1>Get set up</h1>
-      <p class="lede">Temenara works inside Claude as a plugin. Choose the one that matches your plan.</p>
-      <div class="docs-nav">
-        <a class="card" href="/docs/starter" style="text-decoration:none"><h3>temenara-starter</h3><p>The free core plugin. Start here.</p></a>
-        <a class="card" href="/docs/practice" style="text-decoration:none"><h3>temenara-practice</h3><p>The paid add-on for the full suite.</p></a>
-      </div>
-      <p class="small muted" style="margin-top:2rem">Plugin names and install steps will be confirmed once the plugins are published.</p>
-    </div>
-  </section>
-</Base>
+<Docs title="Get set up" description="Guides for the temenara-starter and temenara-practice plugins." lede="Temenara works inside Claude as a plugin. Choose the one that matches your plan.">
+  <div class="grid">
+    <FeatureCard icon="plan" title="temenara-starter" href="/docs/starter">The free core plugin. Start here.</FeatureCard>
+    <FeatureCard icon="agents" title="temenara-practice" href="/docs/practice">The planned paid add-on for the full suite.</FeatureCard>
+    <FeatureCard icon="email" title="Support" href="/support">Stuck? Get help.</FeatureCard>
+  </div>
+  <p class="small muted" style="margin-top:2rem">Install steps will be confirmed once the plugins are published.</p>
+</Docs>

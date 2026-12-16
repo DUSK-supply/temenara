@@ -1,15 +1,15 @@
 ---
-import Prose from '../../layouts/Prose.astro';
+import Docs from '../../layouts/Docs.astro';
+import Steps from '../../components/Steps.astro';
 ---
-<Prose title="Getting started with temenara-practice" description="Add the paid Temenara Practice plugin to the Starter plugin." current="/docs" crumbs={[{ href: '/docs', label: 'Docs' }]}>
-  <p class="lede">Draft guide. The Practice plan and its plugin are not yet available.</p>
+<Docs title="Getting started with temenara-practice" description="Add the paid Temenara Practice plugin to the Starter plugin." lede="The Practice plan and its plugin are not yet available." image="header-plugin">
   <h2>What it adds</h2>
-  <p>Practice is planned as an add-on to Starter. It is intended to include tax and Making Tax Digital preparation, legal and ethical reference libraries, dashboards and the background agents. The exact contents are to be confirmed.</p>
-  <h2>How it will work</h2>
-  <ol>
-    <li>Install <a href="/docs/starter">temenara-starter</a> and register a free account.</li>
-    <li>Upgrade to Practice.</li>
-    <li>Sign in from the plugin. Your Practice tools are then added to Starter.</li>
-  </ol>
+  <p>Practice is planned as an add-on to Starter. It is intended to include tax and Making Tax Digital preparation, legal and ethical reference libraries, dashboards and background agents. The exact contents are to be confirmed.</p>
+  <h2>How it is planned to work</h2>
+  <Steps steps={[
+    { title: 'Install Starter', text: 'Set up temenara-starter and register a free account.' },
+    { title: 'Upgrade', text: 'Choose Practice once it is on sale.' },
+    { title: 'Sign in from the plugin', text: 'Your Practice tools are then added to Starter.' },
+  ]} />
   <p class="small muted">This flow is a plan, not a description of a working product.</p>
-</Prose>
+</Docs>

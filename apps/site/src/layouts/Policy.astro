@@ -4,7 +4,7 @@ import { legal, policies } from '../data/site';
 interface Props { title: string; description: string }
 const { title, description } = Astro.props;
 ---
-<Prose title={title} description={description} crumbs={[{ href: '/legal', label: 'Policies' }]} updated={legal.updated}>
+<Prose title={title} description={description} eyebrow="Policies" image="feature-policies" crumbs={[{ href: '/legal', label: 'Policies' }]} updated={legal.updated}>
   <slot />
   <hr />
   <p class="small muted">Temenara supports practitioner judgement and gives no legal, clinical or tax advice. Questions about this page: <a href="/contact">contact us</a>.</p>

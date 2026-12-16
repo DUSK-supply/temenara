@@ -1,0 +1,16 @@
+---
+import Icon from './Icon.astro';
+interface Props { eyebrow?: string; title: string; lede?: string; image?: string; crumbs?: { href: string; label: string }[]; compact?: boolean }
+const { eyebrow, title, lede, image = 'header-docs', crumbs = [], compact = false } = Astro.props;
+---
+<section class={`page-hero ${compact ? 'compact' : ''}`} style={`--hero: url('/media/${image}.webp')`}>
+  <div class="wrap">
+    <div class="copy">
+      {crumbs.length > 0 && <p class="crumbs">{crumbs.map((c) => <><a href={c.href}>{c.label}</a> <Icon name="chevron-right" size={14} /> </>)}<span>{title}</span></p>}
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

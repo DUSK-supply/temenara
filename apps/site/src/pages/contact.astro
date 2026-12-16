@@ -1,8 +1,14 @@
 ---
-import Prose from '../layouts/Prose.astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
 import { legal } from '../data/site';
 ---
-<Prose title="Contact" description="How to get in touch about Temenara.">
-  <p class="lede">Questions about Temenara, or a problem to report.</p>
-  <p>Email <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a>. Please do not send client names or clinical details.</p>
-</Prose>
+<Base title="Contact" description="How to get in touch about Temenara." current="/contact">
+  <PageHero eyebrow="Contact" title="Get in touch" lede="Questions about Temenara, or a problem to report." image="header-onboarding" compact />
+  <section class="section"><div class="wrap"><div class="grid">
+    <FeatureCard icon="email" title="General" href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</FeatureCard>
+    <FeatureCard icon="risk-stop" title="Security" href={`mailto:${legal.securityEmail}`}>{legal.securityEmail}</FeatureCard>
+    <FeatureCard icon="registration" title="Post">{legal.entityName}, {legal.address}.</FeatureCard>
+  </div><p class="small muted" style="margin-top:1.5rem">Please do not send client names or clinical details.</p></div></section>
+</Base>

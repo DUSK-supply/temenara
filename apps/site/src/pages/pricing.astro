@@ -1,33 +1,42 @@
 ---
 import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+import Faq from '../components/Faq.astro';
+import Icon from '../components/Icon.astro';
 const plans = [
-  { n: '01', name: 'Visitor', who: 'No account', line: 'Look around the site and read the docs.', price: 'Free' },
-  { n: '02', name: 'Starter', who: 'Registered, free', line: 'The core essentials for running a practice, with the temenara-starter plugin.', price: 'Free' },
-  { n: '03', name: 'Practice', who: 'Paid', line: 'The full suite: tax, Making Tax Digital, legal references, dashboards and the agents, with the temenara-practice plugin.', price: 'Price TBC' },
+  { name: 'Visitor', who: 'No account', price: 'Free', note: 'Always', cta: 'Read the docs', href: '/docs', feats: [['Read the site and docs', 1], ['Try the guides', 1], ['Use the plugin', 0]] },
+  { name: 'Starter', who: 'Registered, free', price: 'Free', note: 'Registered account', cta: 'Set up Starter', href: '/docs/starter', feats: [['Waiting list and diary tools', 1], ['Invoices prepared for your check', 1], ['Renewals and CPD dates', 1], ['Tax and legal libraries', 0]] },
+  { name: 'Practice', who: 'Paid, planned', price: 'To be confirmed', note: 'Not on sale yet', cta: 'Read about Practice', href: '/docs/practice', featured: true, feats: [['Everything in Starter', 1], ['Tax and Making Tax Digital preparation', 1], ['Legal and ethical reference libraries', 1], ['Dashboards and background agents', 1]] },
+];
+const faq = [
+  { q: 'Can I buy Practice today?', a: 'No. Paid plans are not on sale yet and nothing on this page is an offer.' },
+  { q: 'Will my clients\' details be stored?', a: 'No. Temenara works from client codes and keeps no client names or notes. See the privacy policy.' },
+  { q: 'How will refunds work?', a: 'Terms will be published before any plan is sold. See cancellation and refunds.' },
+  { q: 'Who takes payment?', a: 'Paddle, as merchant of record, once paid plans exist.' },
 ];
 ---
 <Base title="Pricing" description="Three ways to use Temenara: look around, register for Starter, or add Practice. Plans and prices are to be confirmed." current="/pricing">
+  <PageHero eyebrow="Pricing" title="Start free, upgrade when it helps" lede="Starter is meant to be useful on its own. Practice adds the rest when you are ready." image="header-pricing" />
   <section class="section">
     <div class="wrap">
       <div class="note" role="note"><strong>Prices not set yet</strong><p>Plan contents and prices are not decided. Nothing on this page is an offer.</p></div>
-      <p class="eyebrow">Pricing</p>
-      <h1>Start free, upgrade when it helps</h1>
-      <p class="lede">Starter is meant to be useful on its own. Practice adds the rest when you are ready, at a fair price.</p>
+      <div class="plans">
+        {plans.map((p) => (
+          <div class={`plan reveal ${p.featured ? 'featured' : ''}`}>
+            {p.featured && <span class="badge">Planned</span>}
+            <h3>{p.name}</h3>
+            <p class="muted small">{p.who}</p>
+            <p class="price">{p.price}</p>
+            <p class="small muted">{p.note}</p>
+            <ul>{p.feats.map(([t, on]) => <li class={on ? '' : 'off'}><Icon name={on ? 'done' : 'close'} size={18} /><span>{t}{on ? '' : ' (not included)'}</span></li>)}</ul>
+            <Button href={p.href} variant={p.featured ? 'primary' : 'secondary'}>{p.cta}</Button>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap grid">
-      {plans.map((p) => (
-        <div class="card reveal">
-          <span class="badge">Plan {p.n}</span>
-          <h3>{p.name}</h3>
-          <p class="muted small">{p.who}</p>
-          <p>{p.line}</p>
-          <p><strong>{p.price}</strong></p>
-          <a class="btn btn-secondary" href="/docs">Read the docs</a>
-        </div>
-      ))}
-    </div>
-    <div class="wrap"><p class="small muted" style="margin-top:1.5rem">Subscriptions and payments are not set up. Refund terms will be published before any plan is sold: see <a href="/refunds">cancellation and refunds</a>.</p></div>
+  <section class="section band">
+    <div class="narrow"><h2>Questions</h2><Faq items={faq} /><p class="small muted" style="margin-top:1.5rem">See <a href="/refunds">cancellation and refunds</a>.</p></div>
   </section>
 </Base>
