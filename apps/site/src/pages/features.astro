@@ -1,0 +1,53 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Button from '../components/Button.astro';
+const groups = [
+  { icon: 'waiting-list', h: 'Waiting list', p: 'Review who has waited longest, and match an open slot to the waiting list.' },
+  { icon: 'diary', h: 'Diary', p: 'Find free session times and offer consultation times from your own diary.' },
+  { icon: 'invoice', h: 'Invoices', p: 'Prepare monthly invoices for your check before anything is sent.' },
+  { icon: 'month-end', h: 'Month-end', p: 'Close the month with figures gathered in one place.' },
+  { icon: 'tax-preparation', h: 'Tax preparation', p: 'Prepare your Making Tax Digital quarterly update and Self Assessment figures to review. UK only.' },
+  { icon: 'renewals', h: 'Renewals', p: 'See renewals and dates coming up, from insurance to registration.' },
+  { icon: 'cpd', h: 'CPD and supervision', p: 'Check CPD and supervision hours against what your body asks for.' },
+  { icon: 'policies', h: 'Policy references', p: 'Keep accrediting-body policy references organised, with source and date.' },
+  { icon: 'email', h: 'Client communications', p: 'Email from your own templates, and check a draft for names or clinical detail first.' },
+];
+const agents = ['policy-drift-watcher', 'waitlist-matcher', 'renewals-watcher', 'capacity-scanner', 'books-reconciler', 'compliance-auditor', 'month-end-preparer'];
+---
+<Base title="Features" description="What Temenara does for a therapy practice: waiting list, diary, invoices, tax preparation, renewals and compliance." current="/features">
+  <PageHero eyebrow="Features" title="Practice admin, handled with care" lede="Temenara looks after the business side of your practice and leaves the clinical work to you." image="header-plugin" />
+  <section class="section">
+    <div class="wrap">
+      <div class="grid">{groups.map((g) => <FeatureCard icon={g.icon} title={g.h}>{g.p}</FeatureCard>)}</div>
+      <p class="small muted" style="margin-top:1.5rem">Which feature sits in which plan is still being decided. See <a href="/pricing">pricing</a>.</p>
+    </div>
+  </section>
+  <section class="section band">
+    <div class="wrap split">
+      <div class="reveal">
+        <span class="tmn-badge tmn-badge--accent">Planned for Practice, to be confirmed</span>
+        <h2>Agents that watch the details</h2>
+        <p class="lede">Background helpers that each prepare something for you to review. None acts on its own.</p>
+      </div>
+      <ul class="grid checks reveal">{agents.map((a) => <li><code>{a}</code></li>)}</ul>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap split">
+      <img class="photo reveal" src="/media/safeguard-exact-yes.webp" alt="" width="1920" height="1080" loading="lazy" />
+      <div class="reveal">
+        <h2>Safeguards</h2>
+        <ul class="checks">
+          <li>Client codes, never names.</li>
+          <li>It stops at any mention of risk to a real person.</li>
+          <li>It never opens clinical notes and gives no clinical opinions.</li>
+          <li>Connections to accounting, payment, calendar and email tools start read-only.</li>
+        </ul>
+        <p class="small muted">Temenara supports your judgement. It does not give legal, clinical or tax advice.</p>
+      </div>
+    </div>
+  </section>
+  <section class="section band cta-band"><div class="wrap"><h2>Try Starter free</h2><div class="actions"><Button href="/docs/starter" icon="chevron-right">Set up Starter</Button></div></div></section>
+</Base>

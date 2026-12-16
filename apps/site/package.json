@@ -1,0 +1,26 @@
+{
+  "name": "@temenara/site",
+  "private": true,
+  "version": "0.0.1",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "type-check": "astro check",
+    "lint": "biome lint src"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "15.0.0",
+    "@temenara/design": "workspace:*",
+    "@workos-inc/node": "^12.6.0",
+    "@workos/authkit-astro": "0.2.2",
+    "astro": "^7.5.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "cf": "^1.1.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  }
+}

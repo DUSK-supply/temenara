@@ -1,0 +1,6 @@
+<!-- @dsCard group="Status" height=90 -->
+<div id="root" style="padding:20px;font-family:var(--font-sans,system-ui,sans-serif);color:var(--text-primary,#1e2528)"></div>
+<script>
+var T=window.Temenara,h=React.createElement;function row(l,el){return h('div',{style:{display:'grid',gap:'6px'}},h('p',{style:{margin:0,font:'500 11px/1.3 var(--font-sans,system-ui)',letterSpacing:'.04em',textTransform:'uppercase',color:'var(--text-tertiary,#646c69)'}},l),el)}
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{display:'flex',gap:'8px',flexWrap:'wrap'}},h(T.Badge,null,'Draft'),h(T.Badge,{tone:'accent'},'Ready for you to check'),h(T.Badge,{tone:'success'},'Paid'),h(T.Badge,{tone:'caution'},'Due this week'),h(T.Badge,{tone:'info'},'Policy changed'),h(T.Badge,{tone:'risk'},'Paused'),h(T.Badge,{icon:'read-only'},'Read-only')));
+</script>

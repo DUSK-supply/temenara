@@ -1,0 +1,33 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { legal } from '../data/site';
+---
+<Policy title="Privacy policy" description="What Temenara holds about you, why, and for how long.">
+  <p>Temenara is built for therapists, counsellors and psychotherapists in private practice. The short version: <strong>Temenara does not store your clients' details, your session notes or your practice records.</strong> Those stay in your own tools. This policy covers what we hold about you as a user.</p>
+  <h2>Who we are</h2>
+  <p>The controller of the personal data described here is {legal.entityName}. Address: {legal.address}. Data protection registration reference: {legal.icoNumber}. Contact: <a href="/contact">contact page</a>.</p>
+  <h2>What we hold</h2>
+  <ul>
+    <li><strong>Account details:</strong> your email address, your name if you give it, your practice name and region, and a sign-in identifier from our sign-in provider.</li>
+    <li><strong>Plan and billing references:</strong> which plan you are on, trial dates, and reference numbers from our payment provider. We never see or store your card number.</li>
+    <li><strong>Connections you approve:</strong> a record of which assistants or tools you have allowed to use your Temenara account, so you can see and remove them.</li>
+    <li><strong>Technical records:</strong> a log of what was done on your account and when, and usage counts used to apply plan limits. They do not contain the content of what you asked Claude to do.</li>
+  </ul>
+  <h2>What we do not hold</h2>
+  <p>We do not hold client names, contact details, session notes, health information, invoices or your practice records. Tools refer to clients by code (for example IND-001) or initials and keep nothing of what they are sent. Please never type clients' names or health details into Temenara.</p>
+  <h2>Why we use it</h2>
+  <ul>
+    <li>To provide your account and plan: performance of our contract with you.</li>
+    <li>To take payment and keep financial records: contract and legal obligation.</li>
+    <li>To keep the service working and understand use in aggregate: our legitimate interests.</li>
+    <li>To email you about your account: contract or legitimate interests. We send marketing only if you ask.</li>
+  </ul>
+  <h2>Who processes data for us</h2>
+  <p>See <a href="/subprocessors">sub-processors</a>. Some providers may process data outside the UK. The safeguards for each will be listed there.</p>
+  <h2>How long we keep it</h2>
+  <p>See <a href="/retention">data retention</a>.</p>
+  <h2>Your rights</h2>
+  <p>You can ask to see, correct, export or delete your data, and to restrict or object to its use. See <a href="/your-data">your data rights</a>. You can complain to the Information Commissioner's Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p>
+  <h2>Your own clients' data</h2>
+  <p>You remain responsible for your clients' information, your own data protection registration and your professional body's rules.</p>
+</Policy>

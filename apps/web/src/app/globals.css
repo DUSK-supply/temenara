@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@import "@temenara/config/tailwind/theme.css";
+
+body {
+  background: var(--tmn-canvas);
+  color: var(--tmn-text-primary);
+  font-family: var(--tmn-font-sans);
+}

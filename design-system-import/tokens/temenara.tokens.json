@@ -1,0 +1,3136 @@
+{
+ "$schema": "https://www.designtokens.org/schemas/2025.10/format.json",
+ "$description": "Temenara design tokens v1.0.0. Three layers: primitive, semantic, component. Modes: light, dark, hc-light, hc-dark via $extensions uk.co.dusk.modes (resolver fallback until DTCG Resolver Module is supported by tooling).",
+ "primitive": {
+  "$description": "Layer 1: primitives. Raw values. Components never reference these.",
+  "color": {
+   "neutral": {
+    "50": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9647,
+       0.9647,
+       0.9529
+      ],
+      "hex": "#f6f6f3"
+     },
+     "$type": "color",
+     "$description": "neutral 50",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(97.2% 0.004 106.5)"
+     }
+    },
+    "100": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9333,
+       0.9333,
+       0.9137
+      ],
+      "hex": "#eeeee9"
+     },
+     "$type": "color",
+     "$description": "neutral 100",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(94.8% 0.007 106.5)"
+     }
+    },
+    "150": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.8863,
+       0.8941,
+       0.8667
+      ],
+      "hex": "#e2e4dd"
+     },
+     "$type": "color",
+     "$description": "neutral 150",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(91.5% 0.010 119.6)"
+     }
+    },
+    "200": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.8235,
+       0.8392,
+       0.8118
+      ],
+      "hex": "#d2d6cf"
+     },
+     "$type": "color",
+     "$description": "neutral 200",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(87.1% 0.010 131.4)"
+     }
+    },
+    "300": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.702,
+       0.7255,
+       0.702
+      ],
+      "hex": "#b3b9b3"
+     },
+     "$type": "color",
+     "$description": "neutral 300",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(77.9% 0.011 145.5)"
+     }
+    },
+    "400": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.5569,
+       0.5882,
+       0.5686
+      ],
+      "hex": "#8e9691"
+     },
+     "$type": "color",
+     "$description": "neutral 400",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(66.5% 0.012 158.7)"
+     }
+    },
+    "500": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.4275,
+       0.4588,
+       0.4471
+      ],
+      "hex": "#6d7572"
+     },
+     "$type": "color",
+     "$description": "neutral 500",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(55.5% 0.011 171.5)"
+     }
+    },
+    "600": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.3216,
+       0.3529,
+       0.3451
+      ],
+      "hex": "#525a58"
+     },
+     "$type": "color",
+     "$description": "neutral 600",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(46.0% 0.011 179.2)"
+     }
+    },
+    "700": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.2353,
+       0.2549,
+       0.2549
+      ],
+      "hex": "#3c4141"
+     },
+     "$type": "color",
+     "$description": "neutral 700",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(37.1% 0.007 196.9)"
+     }
+    },
+    "800": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.1412,
+       0.1529,
+       0.1529
+      ],
+      "hex": "#242727"
+     },
+     "$type": "color",
+     "$description": "neutral 800",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(27.0% 0.004 196.9)"
+     }
+    },
+    "900": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.098,
+       0.098,
+       0.102
+      ],
+      "hex": "#19191a"
+     },
+     "$type": "color",
+     "$description": "neutral 900",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(21.4% 0.002 286.2)"
+     }
+    }
+   },
+   "clay": {
+    "50": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       1.0,
+       0.9412,
+       0.8902
+      ],
+      "hex": "#fff0e3"
+     },
+     "$type": "color",
+     "$description": "clay 50",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(96.3% 0.024 63.5)"
+     }
+    },
+    "100": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       1.0,
+       0.8824,
+       0.7882
+      ],
+      "hex": "#ffe1c9"
+     },
+     "$type": "color",
+     "$description": "clay 100",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(92.8% 0.046 60.9)"
+     }
+    },
+    "200": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       1.0,
+       0.7373,
+       0.5843
+      ],
+      "hex": "#ffbc95"
+     },
+     "$type": "color",
+     "$description": "clay 200",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(84.8% 0.093 51.3)"
+     }
+    },
+    "300": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9843,
+       0.6078,
+       0.451
+      ],
+      "hex": "#fb9b73"
+     },
+     "$type": "color",
+     "$description": "clay 300",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(77.9% 0.127 43.2)"
+     }
+    },
+    "400": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.8353,
+       0.4627,
+       0.3176
+      ],
+      "hex": "#d57651"
+     },
+     "$type": "color",
+     "$description": "clay 400",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(66.5% 0.130 41.6)"
+     }
+    },
+    "500": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.6784,
+       0.3412,
+       0.2157
+      ],
+      "hex": "#ad5737"
+     },
+     "$type": "color",
+     "$description": "clay 500",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(55.5% 0.122 40.6)"
+     }
+    },
+    "600": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.5294,
+       0.2549,
+       0.1608
+      ],
+      "hex": "#874129"
+     },
+     "$type": "color",
+     "$description": "clay 600",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(46.0% 0.103 39.3)"
+     }
+    },
+    "700": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.3804,
+       0.1882,
+       0.1255
+      ],
+      "hex": "#613020"
+     },
+     "$type": "color",
+     "$description": "clay 700",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(37.0% 0.076 38.7)"
+     }
+    },
+    "800": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.2235,
+       0.1176,
+       0.0902
+      ],
+      "hex": "#391e17"
+     },
+     "$type": "color",
+     "$description": "clay 800",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(27.0% 0.044 35.4)"
+     }
+    }
+   },
+   "lamp": {
+    "50": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       1.0,
+       0.9608,
+       0.8706
+      ],
+      "hex": "#fff5de"
+     },
+     "$type": "color",
+     "$description": "lamp 50",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(97.2% 0.032 87.3)"
+     }
+    },
+    "100": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       1.0,
+       0.9216,
+       0.7373
+      ],
+      "hex": "#ffebbc"
+     },
+     "$type": "color",
+     "$description": "lamp 100",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(94.5% 0.064 87.7)"
+     }
+    },
+    "200": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9882,
+       0.8039,
+       0.4745
+      ],
+      "hex": "#fccd79"
+     },
+     "$type": "color",
+     "$description": "lamp 200",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(87.2% 0.115 80.8)"
+     }
+    },
+    "300": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.8902,
+       0.6784,
+       0.3059
+      ],
+      "hex": "#e3ad4e"
+     },
+     "$type": "color",
+     "$description": "lamp 300",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(78.0% 0.128 79.0)"
+     }
+    },
+    "400": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.749,
+       0.5333,
+       0.1255
+      ],
+      "hex": "#bf8820"
+     },
+     "$type": "color",
+     "$description": "lamp 400",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(66.5% 0.129 77.6)"
+     }
+    },
+    "500": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.6078,
+       0.4039,
+       0.0
+      ],
+      "hex": "#9b6700"
+     },
+     "$type": "color",
+     "$description": "lamp 500",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(55.5% 0.117 74.4)"
+     }
+    },
+    "600": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.4745,
+       0.3059,
+       0.0
+      ],
+      "hex": "#794e00"
+     },
+     "$type": "color",
+     "$description": "lamp 600",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(46.1% 0.098 72.9)"
+     }
+    },
+    "700": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.3451,
+       0.2196,
+       0.0157
+      ],
+      "hex": "#583804"
+     },
+     "$type": "color",
+     "$description": "lamp 700",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(37.0% 0.076 72.3)"
+     }
+    }
+   },
+   "sage": {
+    "50": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9333,
+       0.9765,
+       0.9412
+      ],
+      "hex": "#eef9f0"
+     },
+     "$type": "color",
+     "$description": "sage 50",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(97.1% 0.017 151.1)"
+     }
+    },
+    "200": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.7176,
+       0.8824,
+       0.7608
+      ],
+      "hex": "#b7e1c2"
+     },
+     "$type": "color",
+     "$description": "sage 200",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(87.1% 0.061 153.0)"
+     }
+    },
+    "300": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.5843,
+       0.7725,
+       0.6431
+      ],
+      "hex": "#95c5a4"
+     },
+     "$type": "color",
+     "$description": "sage 300",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(78.0% 0.069 154.5)"
+     }
+    },
+    "500": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.3255,
+       0.498,
+       0.3882
+      ],
+      "hex": "#537f63"
+     },
+     "$type": "color",
+     "$description": "sage 500",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(55.6% 0.065 155.7)"
+     }
+    },
+    "600": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.2392,
+       0.3843,
+       0.298
+      ],
+      "hex": "#3d624c"
+     },
+     "$type": "color",
+     "$description": "sage 600",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(46.1% 0.056 157.3)"
+     }
+    },
+    "700": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.1765,
+       0.2745,
+       0.2157
+      ],
+      "hex": "#2d4637"
+     },
+     "$type": "color",
+     "$description": "sage 700",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(36.9% 0.040 157.4)"
+     }
+    }
+   },
+   "slate": {
+    "50": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9294,
+       0.9686,
+       1.0
+      ],
+      "hex": "#edf7ff"
+     },
+     "$type": "color",
+     "$description": "slate 50",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(97.1% 0.015 241.8)"
+     }
+    },
+    "200": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.7176,
+       0.8549,
+       0.9647
+      ],
+      "hex": "#b7daf6"
+     },
+     "$type": "color",
+     "$description": "slate 200",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(87.2% 0.054 242.4)"
+     }
+    },
+    "300": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.5922,
+       0.7373,
+       0.8588
+      ],
+      "hex": "#97bcdb"
+     },
+     "$type": "color",
+     "$description": "slate 300",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(77.9% 0.060 243.9)"
+     }
+    },
+    "500": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.3412,
+       0.4667,
+       0.5725
+      ],
+      "hex": "#577792"
+     },
+     "$type": "color",
+     "$description": "slate 500",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(55.5% 0.056 244.5)"
+     }
+    },
+    "600": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.2588,
+       0.3569,
+       0.4431
+      ],
+      "hex": "#425b71"
+     },
+     "$type": "color",
+     "$description": "slate 600",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(46.0% 0.047 245.6)"
+     }
+    },
+    "700": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.1882,
+       0.2588,
+       0.3216
+      ],
+      "hex": "#304252"
+     },
+     "$type": "color",
+     "$description": "slate 700",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(37.1% 0.036 245.8)"
+     }
+    }
+   },
+   "brand": {
+    "ink": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.1176,
+       0.1451,
+       0.1569
+      ],
+      "hex": "#1e2528"
+     },
+     "$type": "color",
+     "$description": "brand ink",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(25.9% 0.012 225.6)"
+     }
+    },
+    "paper": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9608,
+       0.9569,
+       0.949
+      ],
+      "hex": "#f5f4f2"
+     },
+     "$type": "color",
+     "$description": "brand paper",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(96.7% 0.003 84.6)"
+     }
+    },
+    "clay": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.6431,
+       0.2784,
+       0.1804
+      ],
+      "hex": "#a4472e"
+     },
+     "$type": "color",
+     "$description": "brand clay",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(51.5% 0.129 36.0)"
+     }
+    },
+    "lamp": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9137,
+       0.702,
+       0.3529
+      ],
+      "hex": "#e9b35a"
+     },
+     "$type": "color",
+     "$description": "brand lamp",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(79.9% 0.123 77.9)"
+     }
+    },
+    "night": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.0824,
+       0.102,
+       0.1098
+      ],
+      "hex": "#151a1c"
+     },
+     "$type": "color",
+     "$description": "brand night",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(21.3% 0.009 223.9)"
+     }
+    },
+    "stone": {
+     "$value": {
+      "colorSpace": "srgb",
+      "components": [
+       0.9255,
+       0.9137,
+       0.8941
+      ],
+      "hex": "#ece9e4"
+     },
+     "$type": "color",
+     "$description": "brand stone",
+     "$extensions": {
+      "uk.co.dusk.oklch": "oklch(93.5% 0.007 80.7)"
+     }
+    }
+   }
+  }
+ },
+ "semantic": {
+  "color": {
+   "canvas": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.9608,
+      0.9569,
+      0.949
+     ],
+     "hex": "#f5f4f2"
+    },
+    "$type": "color",
+    "$description": "Page ground. Paper in light; night in dark. Never pure white in default light.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9608,
+        0.9569,
+        0.949
+       ],
+       "hex": "#f5f4f2"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0824,
+        0.102,
+        0.1098
+       ],
+       "hex": "#151a1c"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "hex": "#000000"
+      }
+     }
+    }
+   },
+   "surface-base": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "hex": "#ffffff"
+    },
+    "$type": "color",
+    "$description": "Cards, panels, table bodies sitting on canvas.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1098,
+        0.1373,
+        0.149
+       ],
+       "hex": "#1c2326"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0549,
+        0.0706,
+        0.0784
+       ],
+       "hex": "#0e1214"
+      }
+     }
+    }
+   },
+   "surface-raised": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "hex": "#ffffff"
+    },
+    "$type": "color",
+    "$description": "Floating layers without glass: menus, popovers when transparency is reduced.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1373,
+        0.1686,
+        0.1804
+       ],
+       "hex": "#232b2e"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0902,
+        0.1098,
+        0.1216
+       ],
+       "hex": "#171c1f"
+      }
+     }
+    }
+   },
+   "surface-tint": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.9255,
+      0.9176,
+      0.898
+     ],
+     "hex": "#eceae5"
+    },
+    "$type": "color",
+    "$description": "Second register: alternating bands, wells, selected rows, read-only fields.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9255,
+        0.9176,
+        0.898
+       ],
+       "hex": "#eceae5"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1373,
+        0.1686,
+        0.1804
+       ],
+       "hex": "#232b2e"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9451,
+        0.9412,
+        0.9255
+       ],
+       "hex": "#f1f0ec"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0902,
+        0.1098,
+        0.1216
+       ],
+       "hex": "#171c1f"
+      }
+     }
+    }
+   },
+   "surface-inverse": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.1176,
+      0.1451,
+      0.1569
+     ],
+     "hex": "#1e2528"
+    },
+    "$type": "color",
+    "$description": "Inverse panels: footers, the primary button fill, tooltips.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1176,
+        0.1451,
+        0.1569
+       ],
+       "hex": "#1e2528"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9255,
+        0.9137,
+        0.8941
+       ],
+       "hex": "#ece9e4"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0549,
+        0.0706,
+        0.0784
+       ],
+       "hex": "#0e1214"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      }
+     }
+    }
+   },
+   "surface-glass": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.9608,
+      0.9569,
+      0.949
+     ],
+     "hex": "#f5f4f2",
+     "alpha": 0.8
+    },
+    "$type": "color",
+    "$description": "Glass fill for floating chrome only. Opaque in increased contrast. Pair with blur-glass.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9608,
+        0.9569,
+        0.949
+       ],
+       "hex": "#f5f4f2",
+       "alpha": 0.8
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0824,
+        0.102,
+        0.1098
+       ],
+       "hex": "#151a1c",
+       "alpha": 0.78
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "hex": "#000000"
+      }
+     }
+    }
+   },
+   "surface-risk": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.9843,
+      0.9373,
+      0.9098
+     ],
+     "hex": "#fbefe8"
+    },
+    "$type": "color",
+    "$description": "Risk-stop card ground. Opaque, never glass, never animated.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9843,
+        0.9373,
+        0.9098
+       ],
+       "hex": "#fbefe8"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1725,
+        0.1137,
+        0.0941
+       ],
+       "hex": "#2c1d18"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9843,
+        0.9373,
+        0.9098
+       ],
+       "hex": "#fbefe8"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1725,
+        0.1137,
+        0.0941
+       ],
+       "hex": "#2c1d18"
+      }
+     }
+    }
+   },
+   "text-primary": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.1176,
+      0.1451,
+      0.1569
+     ],
+     "hex": "#1e2528"
+    },
+    "$type": "color",
+    "$description": "Body and headings on canvas, surface and tint.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1176,
+        0.1451,
+        0.1569
+       ],
+       "hex": "#1e2528"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9255,
+        0.9137,
+        0.8941
+       ],
+       "hex": "#ece9e4"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0549,
+        0.0706,
+        0.0784
+       ],
+       "hex": "#0e1214"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      }
+     }
+    }
+   },
+   "text-secondary": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.3098,
+      0.3451,
+      0.3373
+     ],
+     "hex": "#4f5856"
+    },
+    "$type": "color",
+    "$description": "Supporting text, helper text, table secondary columns.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.3098,
+        0.3451,
+        0.3373
+       ],
+       "hex": "#4f5856"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.7216,
+        0.7412,
+        0.7216
+       ],
+       "hex": "#b8bdb8"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1725,
+        0.1961,
+        0.2039
+       ],
+       "hex": "#2c3234"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.8863,
+        0.8941,
+        0.8667
+       ],
+       "hex": "#e2e4dd"
+      }
+     }
+    }
+   },
+   "text-tertiary": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.3922,
+      0.4235,
+      0.4118
+     ],
+     "hex": "#646c69"
+    },
+    "$type": "color",
+    "$description": "Metadata, timestamps, placeholders. Still 4.5:1 on canvas and surface.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.3922,
+        0.4235,
+        0.4118
+       ],
+       "hex": "#646c69"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.5804,
+        0.6078,
+        0.5922
+       ],
+       "hex": "#949b97"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.2353,
+        0.2549,
+        0.2549
+       ],
+       "hex": "#3c4141"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.8235,
+        0.8392,
+        0.8118
+       ],
+       "hex": "#d2d6cf"
+      }
+     }
+    }
+   },
+   "text-disabled": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.6039,
+      0.6314,
+      0.6118
+     ],
+     "hex": "#9aa19c"
+    },
+    "$type": "color",
+    "$description": "Disabled labels only (WCAG exempt); always paired with a non-colour cue.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.6039,
+        0.6314,
+        0.6118
+       ],
+       "hex": "#9aa19c"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.4157,
+        0.4431,
+        0.4314
+       ],
+       "hex": "#6a716e"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.3725,
+        0.4,
+        0.3922
+       ],
+       "hex": "#5f6664"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.6039,
+        0.6314,
+        0.6118
+       ],
+       "hex": "#9aa19c"
+      }
+     }
+    }
+   },
+   "text-on-inverse": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.9608,
+      0.9569,
+      0.949
+     ],
+     "hex": "#f5f4f2"
+    },
+    "$type": "color",
+    "$description": "Text on surface-inverse, including the primary button label.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9608,
+        0.9569,
+        0.949
+       ],
+       "hex": "#f5f4f2"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0824,
+        0.102,
+        0.1098
+       ],
+       "hex": "#151a1c"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "hex": "#000000"
+      }
+     }
+    }
+   },
+   "text-on-accent": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1.0,
+      1.0,
+      1.0
+     ],
+     "hex": "#ffffff"
+    },
+    "$type": "color",
+    "$description": "Text on accent fills.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0902,
+        0.1098,
+        0.1216
+       ],
+       "hex": "#171c1f"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "hex": "#000000"
+      }
+     }
+    }
+   },
+   "text-link": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.5294,
+      0.2549,
+      0.1608
+     ],
+     "hex": "#874129"
+    },
+    "$type": "color",
+    "$description": "Inline links, always underlined.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.5294,
+        0.2549,
+        0.1608
+       ],
+       "hex": "#874129"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9412,
+        0.7608,
+        0.4784
+       ],
+       "hex": "#f0c27a"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.3686,
+        0.1647,
+        0.102
+       ],
+       "hex": "#5e2a1a"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.8471,
+        0.5882
+       ],
+       "hex": "#ffd896"
+      }
+     }
+    }
+   },
+   "accent": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.6431,
+      0.2784,
+      0.1804
+     ],
+     "hex": "#a4472e"
+    },
+    "$type": "color",
+    "$description": "The scarce accent: the inner room of the mark, the current-step marker, one data series. Never a large fill.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.6431,
+        0.2784,
+        0.1804
+       ],
+       "hex": "#a4472e"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9137,
+        0.702,
+        0.3529
+       ],
+       "hex": "#e9b35a"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.4784,
+        0.1843,
+        0.1137
+       ],
+       "hex": "#7a2f1d"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.8118,
+        0.4784
+       ],
+       "hex": "#ffcf7a"
+      }
+     }
+    }
+   },
+   "accent-tint": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.9843,
+      0.9373,
+      0.9098
+     ],
+     "hex": "#fbefe8"
+    },
+    "$type": "color",
+    "$description": "Faint wash behind an accent-marked item (selected nav item, active step).",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9843,
+        0.9373,
+        0.9098
+       ],
+       "hex": "#fbefe8"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1804,
+        0.149,
+        0.0941
+       ],
+       "hex": "#2e2618"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9843,
+        0.9373,
+        0.9098
+       ],
+       "hex": "#fbefe8"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1804,
+        0.149,
+        0.0941
+       ],
+       "hex": "#2e2618"
+      }
+     }
+    }
+   },
+   "border-hairline": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.8392,
+      0.8471,
+      0.8235
+     ],
+     "hex": "#d6d8d2"
+    },
+    "$type": "color",
+    "$description": "Decorative 1px dividers between content. Not a control boundary.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.8392,
+        0.8471,
+        0.8235
+       ],
+       "hex": "#d6d8d2"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1882,
+        0.2235,
+        0.2353
+       ],
+       "hex": "#30393c"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.2353,
+        0.2549,
+        0.2549
+       ],
+       "hex": "#3c4141"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.702,
+        0.7255,
+        0.702
+       ],
+       "hex": "#b3b9b3"
+      }
+     }
+    }
+   },
+   "border-strong": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.4902,
+      0.5216,
+      0.5098
+     ],
+     "hex": "#7d8582"
+    },
+    "$type": "color",
+    "$description": "Control boundaries (inputs, checkboxes, switches): 3:1 against canvas and surface.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.4902,
+        0.5216,
+        0.5098
+       ],
+       "hex": "#7d8582"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.498,
+        0.5333,
+        0.5216
+       ],
+       "hex": "#7f8885"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0549,
+        0.0706,
+        0.0784
+       ],
+       "hex": "#0e1214"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      }
+     }
+    }
+   },
+   "border-focus": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.5294,
+      0.2549,
+      0.1608
+     ],
+     "hex": "#874129"
+    },
+    "$type": "color",
+    "$description": "Focus ring, 2px with 2px offset. 3:1 against every ground.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.5294,
+        0.2549,
+        0.1608
+       ],
+       "hex": "#874129"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9137,
+        0.702,
+        0.3529
+       ],
+       "hex": "#e9b35a"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0549,
+        0.0706,
+        0.0784
+       ],
+       "hex": "#0e1214"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.8118,
+        0.4784
+       ],
+       "hex": "#ffcf7a"
+      }
+     }
+    }
+   },
+   "status-success": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.2392,
+      0.3843,
+      0.298
+     ],
+     "hex": "#3d624c"
+    },
+    "$type": "color",
+    "$description": "Done, reviewed, paid. Text and icon colour; never colour alone.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.2392,
+        0.3843,
+        0.298
+       ],
+       "hex": "#3d624c"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.5843,
+        0.7725,
+        0.6431
+       ],
+       "hex": "#95c5a4"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1412,
+        0.2588,
+        0.1961
+       ],
+       "hex": "#244232"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.749,
+        0.902,
+        0.7961
+       ],
+       "hex": "#bfe6cb"
+      }
+     }
+    }
+   },
+   "status-success-tint": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.9176,
+      0.9529,
+      0.9255
+     ],
+     "hex": "#eaf3ec"
+    },
+    "$type": "color",
+    "$description": "Container for success messages.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9176,
+        0.9529,
+        0.9255
+       ],
+       "hex": "#eaf3ec"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1098,
+        0.1647,
+        0.1333
+       ],
+       "hex": "#1c2a22"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9176,
+        0.9529,
+        0.9255
+       ],
+       "hex": "#eaf3ec"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1098,
+        0.1647,
+        0.1333
+       ],
+       "hex": "#1c2a22"
+      }
+     }
+    }
+   },
+   "status-caution": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.4745,
+      0.3059,
+      0.0
+     ],
+     "hex": "#794e00"
+    },
+    "$type": "color",
+    "$description": "Needs attention soon: overdue, due this week. Calm amber, no alarm.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.4745,
+        0.3059,
+        0.0
+       ],
+       "hex": "#794e00"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.8902,
+        0.6784,
+        0.3059
+       ],
+       "hex": "#e3ad4e"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.3098,
+        0.2,
+        0.0
+       ],
+       "hex": "#4f3300"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.8118,
+        0.4784
+       ],
+       "hex": "#ffcf7a"
+      }
+     }
+    }
+   },
+   "status-caution-tint": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.9843,
+      0.949,
+      0.8745
+     ],
+     "hex": "#fbf2df"
+    },
+    "$type": "color",
+    "$description": "Container for caution messages.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9843,
+        0.949,
+        0.8745
+       ],
+       "hex": "#fbf2df"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1804,
+        0.149,
+        0.0941
+       ],
+       "hex": "#2e2618"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9843,
+        0.949,
+        0.8745
+       ],
+       "hex": "#fbf2df"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1804,
+        0.149,
+        0.0941
+       ],
+       "hex": "#2e2618"
+      }
+     }
+    }
+   },
+   "status-info": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.2588,
+      0.3569,
+      0.4431
+     ],
+     "hex": "#425b71"
+    },
+    "$type": "color",
+    "$description": "Neutral information, drift notices.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.2588,
+        0.3569,
+        0.4431
+       ],
+       "hex": "#425b71"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.5922,
+        0.7373,
+        0.8588
+       ],
+       "hex": "#97bcdb"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.149,
+        0.2275,
+        0.298
+       ],
+       "hex": "#263a4c"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.7686,
+        0.8784,
+        0.9647
+       ],
+       "hex": "#c4e0f6"
+      }
+     }
+    }
+   },
+   "status-info-tint": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.9216,
+      0.9451,
+      0.9647
+     ],
+     "hex": "#ebf1f6"
+    },
+    "$type": "color",
+    "$description": "Container for information.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9216,
+        0.9451,
+        0.9647
+       ],
+       "hex": "#ebf1f6"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1216,
+        0.1529,
+        0.1882
+       ],
+       "hex": "#1f2730"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9216,
+        0.9451,
+        0.9647
+       ],
+       "hex": "#ebf1f6"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1216,
+        0.1529,
+        0.1882
+       ],
+       "hex": "#1f2730"
+      }
+     }
+    }
+   },
+   "status-risk": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.4784,
+      0.1843,
+      0.1137
+     ],
+     "hex": "#7a2f1d"
+    },
+    "$type": "color",
+    "$description": "Risk stop text and icon on surface-risk. Deep clay, not alarm red.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.4784,
+        0.1843,
+        0.1137
+       ],
+       "hex": "#7a2f1d"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9569,
+        0.6431,
+        0.5294
+       ],
+       "hex": "#f4a487"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.3686,
+        0.1333,
+        0.0745
+       ],
+       "hex": "#5e2213"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.7529,
+        0.6588
+       ],
+       "hex": "#ffc0a8"
+      }
+     }
+    }
+   },
+   "overlay-scrim": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.0824,
+      0.102,
+      0.1098
+     ],
+     "hex": "#151a1c",
+     "alpha": 0.4
+    },
+    "$type": "color",
+    "$description": "Behind dialogs and sheets.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0824,
+        0.102,
+        0.1098
+       ],
+       "hex": "#151a1c",
+       "alpha": 0.4
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "hex": "#000000",
+       "alpha": 0.6
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "hex": "#000000",
+       "alpha": 0.702
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0,
+        0.0,
+        0.0
+       ],
+       "hex": "#000000",
+       "alpha": 0.8
+      }
+     }
+    }
+   },
+   "selection": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.9137,
+      0.702,
+      0.3529
+     ],
+     "hex": "#e9b35a",
+     "alpha": 0.4
+    },
+    "$type": "color",
+    "$description": "Text selection background.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9137,
+        0.702,
+        0.3529
+       ],
+       "hex": "#e9b35a",
+       "alpha": 0.4
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9137,
+        0.702,
+        0.3529
+       ],
+       "hex": "#e9b35a",
+       "alpha": 0.333
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.8118,
+        0.4784
+       ],
+       "hex": "#ffcf7a"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.8118,
+        0.4784
+       ],
+       "hex": "#ffcf7a"
+      }
+     }
+    }
+   },
+   "highlight": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      1.0,
+      0.9608,
+      0.8706
+     ],
+     "hex": "#fff5de"
+    },
+    "$type": "color",
+    "$description": "Search-match and saved-just-now highlight wash.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.9608,
+        0.8706
+       ],
+       "hex": "#fff5de"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.2039,
+        0.1373,
+        0.0471
+       ],
+       "hex": "#34230c"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.9608,
+        0.8706
+       ],
+       "hex": "#fff5de"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.2039,
+        0.1373,
+        0.0471
+       ],
+       "hex": "#34230c"
+      }
+     }
+    }
+   },
+   "state-layer": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.1176,
+      0.1451,
+      0.1569
+     ],
+     "hex": "#1e2528"
+    },
+    "$type": "color",
+    "$description": "Colour of interaction state layers; opacity from opacity-hover, -pressed, -selected, -dragged.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1176,
+        0.1451,
+        0.1569
+       ],
+       "hex": "#1e2528"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9255,
+        0.9137,
+        0.8941
+       ],
+       "hex": "#ece9e4"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0549,
+        0.0706,
+        0.0784
+       ],
+       "hex": "#0e1214"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      }
+     }
+    }
+   },
+   "dataviz-1": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.1176,
+      0.1451,
+      0.1569
+     ],
+     "hex": "#1e2528"
+    },
+    "$type": "color",
+    "$description": "Series 1 (ink).",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1176,
+        0.1451,
+        0.1569
+       ],
+       "hex": "#1e2528"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9255,
+        0.9137,
+        0.8941
+       ],
+       "hex": "#ece9e4"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.0549,
+        0.0706,
+        0.0784
+       ],
+       "hex": "#0e1214"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        1.0,
+        1.0
+       ],
+       "hex": "#ffffff"
+      }
+     }
+    }
+   },
+   "dataviz-2": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.6431,
+      0.2784,
+      0.1804
+     ],
+     "hex": "#a4472e"
+    },
+    "$type": "color",
+    "$description": "Series 2 (accent).",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.6431,
+        0.2784,
+        0.1804
+       ],
+       "hex": "#a4472e"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9137,
+        0.702,
+        0.3529
+       ],
+       "hex": "#e9b35a"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.4784,
+        0.1843,
+        0.1137
+       ],
+       "hex": "#7a2f1d"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.8118,
+        0.4784
+       ],
+       "hex": "#ffcf7a"
+      }
+     }
+    }
+   },
+   "dataviz-3": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.3412,
+      0.4667,
+      0.5725
+     ],
+     "hex": "#577792"
+    },
+    "$type": "color",
+    "$description": "Series 3 (slate).",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.3412,
+        0.4667,
+        0.5725
+       ],
+       "hex": "#577792"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.5922,
+        0.7373,
+        0.8588
+       ],
+       "hex": "#97bcdb"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.149,
+        0.2275,
+        0.298
+       ],
+       "hex": "#263a4c"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.7686,
+        0.8784,
+        0.9647
+       ],
+       "hex": "#c4e0f6"
+      }
+     }
+    }
+   },
+   "dataviz-4": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.3255,
+      0.498,
+      0.3882
+     ],
+     "hex": "#537f63"
+    },
+    "$type": "color",
+    "$description": "Series 4 (sage).",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.3255,
+        0.498,
+        0.3882
+       ],
+       "hex": "#537f63"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.5843,
+        0.7725,
+        0.6431
+       ],
+       "hex": "#95c5a4"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1412,
+        0.2588,
+        0.1961
+       ],
+       "hex": "#244232"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.749,
+        0.902,
+        0.7961
+       ],
+       "hex": "#bfe6cb"
+      }
+     }
+    }
+   },
+   "dataviz-5": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.6078,
+      0.4039,
+      0.0
+     ],
+     "hex": "#9b6700"
+    },
+    "$type": "color",
+    "$description": "Series 5 (lamp).",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.6078,
+        0.4039,
+        0.0
+       ],
+       "hex": "#9b6700"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.9882,
+        0.8039,
+        0.4745
+       ],
+       "hex": "#fccd79"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.3098,
+        0.2,
+        0.0
+       ],
+       "hex": "#4f3300"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        1.0,
+        0.8471,
+        0.5882
+       ],
+       "hex": "#ffd896"
+      }
+     }
+    }
+   },
+   "dataviz-grid": {
+    "$value": {
+     "colorSpace": "srgb",
+     "components": [
+      0.8863,
+      0.8941,
+      0.8667
+     ],
+     "hex": "#e2e4dd"
+    },
+    "$type": "color",
+    "$description": "Chart gridlines and baselines.",
+    "$extensions": {
+     "uk.co.dusk.modes": {
+      "light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.8863,
+        0.8941,
+        0.8667
+       ],
+       "hex": "#e2e4dd"
+      },
+      "dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.1647,
+        0.1961,
+        0.2078
+       ],
+       "hex": "#2a3235"
+      },
+      "hc-light": {
+       "colorSpace": "srgb",
+       "components": [
+        0.702,
+        0.7255,
+        0.702
+       ],
+       "hex": "#b3b9b3"
+      },
+      "hc-dark": {
+       "colorSpace": "srgb",
+       "components": [
+        0.2353,
+        0.2549,
+        0.2549
+       ],
+       "hex": "#3c4141"
+      }
+     }
+    }
+   }
+  },
+  "space": {
+   "0": {
+    "$value": "0",
+    "$type": "dimension",
+    "$description": "No gap."
+   },
+   "0-5": {
+    "$value": {
+     "value": 2.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Hairline nudge; icon-to-badge."
+   },
+   "1": {
+    "$value": {
+     "value": 4.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Base unit. Icon-to-label inside chips."
+   },
+   "2": {
+    "$value": {
+     "value": 8.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Icon-to-label in buttons; tight stacks."
+   },
+   "3": {
+    "$value": {
+     "value": 12.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Field label to input; list item padding (compact)."
+   },
+   "4": {
+    "$value": {
+     "value": 16.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Card padding (compact); default stack gap."
+   },
+   "5": {
+    "$value": {
+     "value": 20.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Card padding (comfortable, mobile)."
+   },
+   "6": {
+    "$value": {
+     "value": 24.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Card padding (comfortable); gutters on mobile."
+   },
+   "8": {
+    "$value": {
+     "value": 32.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Between groups within a section."
+   },
+   "10": {
+    "$value": {
+     "value": 40.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Section padding on mobile."
+   },
+   "12": {
+    "$value": {
+     "value": 48.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Between app sections."
+   },
+   "16": {
+    "$value": {
+     "value": 64.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Section gap (marketing, mobile)."
+   },
+   "20": {
+    "$value": {
+     "value": 80.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Section gap (marketing, desktop)."
+   },
+   "24": {
+    "$value": {
+     "value": 96.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Hero padding."
+   },
+   "30": {
+    "$value": {
+     "value": 120.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Largest editorial gap."
+   }
+  },
+  "radius": {
+   "none": {
+    "$value": "0",
+    "$type": "dimension",
+    "$description": "Tables, rows, dividers, risk-stop inner edges flush with card."
+   },
+   "xs": {
+    "$value": {
+     "value": 4.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Checkbox, kbd, tag, inline code, progress track."
+   },
+   "sm": {
+    "$value": {
+     "value": 6.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Chips, badges, tooltip, small buttons, skeleton lines."
+   },
+   "md": {
+    "$value": {
+     "value": 10.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Buttons, inputs, selects, segmented control, menu items."
+   },
+   "lg": {
+    "$value": {
+     "value": 14.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Cards, popovers, menus, toasts, media."
+   },
+   "xl": {
+    "$value": {
+     "value": 20.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Dialogs, large cards, app-icon-adjacent tiles."
+   },
+   "2xl": {
+    "$value": {
+     "value": 28.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Sheets (top corners), plan cards on marketing."
+   },
+   "full": {
+    "$value": {
+     "value": 9999.0,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Switch, avatar, pill status dot. Not buttons."
+   }
+  },
+  "duration": {
+   "instant": {
+    "$value": {
+     "value": 0,
+     "unit": "ms"
+    },
+    "$type": "duration",
+    "$description": "Risk stop appearance; reduced motion."
+   },
+   "press": {
+    "$value": {
+     "value": 90,
+     "unit": "ms"
+    },
+    "$type": "duration",
+    "$description": "Press scale in and out."
+   },
+   "state": {
+    "$value": {
+     "value": 140,
+     "unit": "ms"
+    },
+    "$type": "duration",
+    "$description": "Hover, focus, toggle, checkbox state-change."
+   },
+   "tooltip": {
+    "$value": {
+     "value": 160,
+     "unit": "ms"
+    },
+    "$type": "duration",
+    "$description": "Tooltip and popover fade."
+   },
+   "exit": {
+    "$value": {
+     "value": 180,
+     "unit": "ms"
+    },
+    "$type": "duration",
+    "$description": "Surfaces leaving (accelerate)."
+   },
+   "enter": {
+    "$value": {
+     "value": 240,
+     "unit": "ms"
+    },
+    "$type": "duration",
+    "$description": "Surfaces entering (decelerate)."
+   },
+   "route": {
+    "$value": {
+     "value": 280,
+     "unit": "ms"
+    },
+    "$type": "duration",
+    "$description": "View-transition crossfade between routes."
+   },
+   "sheet": {
+    "$value": {
+     "value": 340,
+     "unit": "ms"
+    },
+    "$type": "duration",
+    "$description": "Sheet present/dismiss travel."
+   },
+   "value": {
+    "$value": {
+     "value": 480,
+     "unit": "ms"
+    },
+    "$type": "duration",
+    "$description": "Single count reveal on numbers. Hard ceiling for interaction."
+   }
+  },
+  "easing": {
+   "standard": {
+    "$value": [
+     0.2,
+     0,
+     0,
+     1
+    ],
+    "$type": "cubicBezier",
+    "$description": "Symmetric"
+   },
+   "enter": {
+    "$value": [
+     0,
+     0,
+     0,
+     1
+    ],
+    "$type": "cubicBezier",
+    "$description": "Decelerate"
+   },
+   "exit": {
+    "$value": [
+     0.3,
+     0,
+     1,
+     1
+    ],
+    "$type": "cubicBezier",
+    "$description": "Accelerate"
+   },
+   "spring-critical": {
+    "$value": [
+     0.2,
+     0,
+     0,
+     1
+    ],
+    "$type": "cubicBezier",
+    "$description": "Critically damped spring; CSS linear() in $extensions.",
+    "$extensions": {
+     "uk.co.dusk.css": "linear(0, 0.157 4.5%, 0.438 11%, 0.674 18.5%, 0.836 27%, 0.932 37%, 0.978 49%, 0.995 63%, 1)"
+    }
+   }
+  },
+  "fontFamily": {
+   "sans": {
+    "$value": [
+     "Instrument Sans",
+     "Instrument Sans Fallback",
+     "-apple-system",
+     "BlinkMacSystemFont",
+     "SF Pro Text",
+     "Segoe UI",
+     "Roboto",
+     "sans-serif"
+    ],
+    "$type": "fontFamily",
+    "$description": "sans"
+   },
+   "serif": {
+    "$value": [
+     "Instrument Serif",
+     "Iowan Old Style",
+     "Georgia",
+     "serif"
+    ],
+    "$type": "fontFamily",
+    "$description": "serif"
+   },
+   "mono": {
+    "$value": [
+     "ui-monospace",
+     "SF Mono",
+     "Cascadia Mono",
+     "Roboto Mono",
+     "Menlo",
+     "monospace"
+    ],
+    "$type": "fontFamily",
+    "$description": "mono"
+   }
+  },
+  "fontWeight": {
+   "regular": {
+    "$value": 400,
+    "$type": "fontWeight",
+    "$description": "Body"
+   },
+   "medium": {
+    "$value": 500,
+    "$type": "fontWeight",
+    "$description": "Labels"
+   },
+   "semibold": {
+    "$value": 600,
+    "$type": "fontWeight",
+    "$description": "Headings"
+   }
+  }
+ },
+ "component": {
+  "button": {
+   "radius": {
+    "$value": "{semantic.radius.md}",
+    "$type": "dimension",
+    "$description": "Button corner"
+   },
+   "height": {
+    "md": {
+     "$value": {
+      "value": 40,
+      "unit": "px"
+     },
+     "$type": "dimension",
+     "$description": "Web"
+    },
+    "lg": {
+     "$value": {
+      "value": 44,
+      "unit": "px"
+     },
+     "$type": "dimension",
+     "$description": "Touch"
+    }
+   },
+   "primary": {
+    "background": {
+     "$value": "{semantic.color.surface-inverse}",
+     "$type": "color",
+     "$description": "Ink fill"
+    },
+    "label": {
+     "$value": "{semantic.color.text-on-inverse}",
+     "$type": "color",
+     "$description": "Paper label"
+    }
+   }
+  },
+  "card": {
+   "radius": {
+    "$value": "{semantic.radius.lg}",
+    "$type": "dimension",
+    "$description": "Card corner"
+   },
+   "background": {
+    "$value": "{semantic.color.surface-base}",
+    "$type": "color",
+    "$description": "Flat card"
+   }
+  },
+  "focus": {
+   "width": {
+    "$value": {
+     "value": 2,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Ring"
+   },
+   "offset": {
+    "$value": {
+     "value": 2,
+     "unit": "px"
+    },
+    "$type": "dimension",
+    "$description": "Offset"
+   },
+   "color": {
+    "$value": "{semantic.color.border-focus}",
+    "$type": "color",
+    "$description": "Ring colour"
+   }
+  },
+  "risk-stop": {
+   "background": {
+    "$value": "{semantic.color.surface-risk}",
+    "$type": "color",
+    "$description": "Opaque; never glass"
+   },
+   "text": {
+    "$value": "{semantic.color.status-risk}",
+    "$type": "color",
+    "$description": "Risk text"
+   },
+   "motion": {
+    "$value": "{semantic.duration.instant}",
+    "$type": "duration",
+    "$description": "Appears instantly"
+   }
+  }
+ },
+ "$extensions": {
+  "uk.co.dusk.changelog": [
+   {
+    "version": "1.0.0",
+    "date": "2026-12-15",
+    "note": "Initial release (Stage 1)."
+   }
+  ]
+ }
+}

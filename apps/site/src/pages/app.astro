@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Button from '../components/Button.astro';
+---
+<Base title="Temenara web app" description="The Temenara web app is coming soon." current="/app">
+  <PageHero eyebrow="Web app" title="The web app is coming soon" lede="A calm dashboard for your practice, alongside the plugin. It is still being built." image="header-onboarding">
+    <div class="actions"><Button href="/plugin" icon="chevron-right">Use the plugin now</Button></div>
+  </PageHero>
+  <section class="section"><div class="wrap"><div class="grid">
+    <FeatureCard icon="today" title="Today">What needs your attention, in one quiet list.</FeatureCard>
+    <FeatureCard icon="review-queue" title="Review queue">Everything ready for you to check, with its exact effect.</FeatureCard>
+    <FeatureCard icon="connections" title="Connections">See and remove the tools and assistants you have allowed.</FeatureCard>
+  </div></div></section>
+</Base>

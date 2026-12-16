@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Button from '../components/Button.astro';
+---
+<Base title="Signed out" description="You are signed out of Temenara." current="/signed-out">
+  <PageHero title="You are signed out" lede="Your Temenara session has ended." image="header-onboarding" compact>
+    <div class="actions"><Button href="/login" icon="chevron-right">Sign in again</Button><Button href="/" variant="secondary">Back to home</Button></div>
+  </PageHero>
+</Base>

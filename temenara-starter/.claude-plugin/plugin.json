@@ -1,0 +1,34 @@
+{
+  "name": "temenara-starter",
+  "displayName": "Temenara Starter for Claude",
+  "version": "1.0.0",
+  "description": "Free practice admin for therapists in private practice: profile, waiting list, diary, client emails, referrals and CPD, with safeguards built in.",
+  "author": {
+    "name": "DUSK Solutions (Dan Mackenzie)",
+    "email": "support@dusk.solutions"
+  },
+  "homepage": "https://dusk.solutions/temenara",
+  "repository": "https://github.com/DUSK-supply/temenara",
+  "license": "Apache-2.0",
+  "keywords": [
+    "therapist",
+    "counsellor",
+    "psychotherapist",
+    "private-practice",
+    "practice-admin",
+    "practice-management",
+    "waiting-list",
+    "invoicing",
+    "making-tax-digital",
+    "self-assessment",
+    "cpd",
+    "gdpr",
+    "bookkeeping",
+    "scheduling"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://temenara.dusk.solutions/privacy",
+  "supportUrl": "https://temenara.dusk.solutions/support",
+  "documentationUrl": "https://temenara.dusk.solutions/docs",
+  "termsOfServiceUrl": "https://temenara.dusk.solutions/terms"
+}

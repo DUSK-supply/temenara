@@ -1,0 +1,14 @@
+{
+  "name": "@temenara/design",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Temenara design tokens, fonts and icon sprite. Source: the Temenara design system v1.0.0.",
+  "exports": {
+    "./tokens.css": "./tokens.css",
+    "./components.css": "./components.css",
+    "./fonts/*": "./fonts/*",
+    "./icons/sprite.svg": "./icons/sprite.svg",
+    "./identity/*": "./identity/*",
+    "./fonts.css": "./fonts.css"
+  }
+}

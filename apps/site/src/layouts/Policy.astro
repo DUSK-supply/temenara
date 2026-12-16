@@ -1,0 +1,15 @@
+---
+import Prose from './Prose.astro';
+import { legal, policies } from '../data/site';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<Prose title={title} description={description} eyebrow="Policies" image="feature-policies" crumbs={[{ href: '/legal', label: 'Policies' }]} updated={legal.updated}>
+  <slot />
+  <hr />
+  <p class="small muted">Temenara supports practitioner judgement and gives no legal, clinical or tax advice. Questions about this page: <a href="/contact">contact us</a>.</p>
+  <nav class="policy-nav" aria-label="Other policies">
+    <h2>Other policies</h2>
+    <ul>{policies.filter((p) => p.label !== title).map((p) => <li><a href={p.href}>{p.label}</a></li>)}</ul>
+  </nav>
+</Prose>

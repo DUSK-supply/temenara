@@ -1,0 +1,26 @@
+---
+import { legal } from '../data/site';
+const groups = [
+  { h: 'Product', links: [['/features', 'Features'], ['/plugin', 'Plugin'], ['/app', 'Web app'], ['/pricing', 'Pricing'], ['/docs', 'Docs']] },
+  { h: 'Legal', links: [['/privacy', 'Privacy policy'], ['/terms', 'Terms of service'], ['/cookies', 'Cookie policy'], ['/acceptable-use', 'Acceptable use'], ['/refunds', 'Cancellation and refunds']] },
+  { h: 'Your data', links: [['/your-data', 'Your data rights'], ['/retention', 'Data retention'], ['/subprocessors', 'Sub-processors'], ['/vulnerability-reporting', 'Report a vulnerability']] },
+  { h: 'Help', links: [['/support', 'Support'], ['/contact', 'Contact'], ['/complaints', 'Complaints'], ['/accessibility', 'Accessibility'], ['/legal', 'All policies']] },
+];
+---
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <img class="foot-mark logo-light-only" src="/mark-ink.svg" alt="Temenara" width="40" height="40" /><img class="foot-mark logo-dark-only" src="/mark-reversed.svg" alt="Temenara" width="40" height="40" />
+        <p>Practice admin for therapists, kept firmly outside the therapy room. By {legal.controller}.</p>
+      </div>
+      {groups.map((g) => (
+        <div>
+          <h2>{g.h}</h2>
+          <ul>{g.links.map(([href, label]) => <li><a href={href}>{label}</a></li>)}</ul>
+        </div>
+      ))}
+    </div>
+    <p class="small" style="margin-top:2rem">&copy; {new Date().getFullYear()} {legal.controller}. Temenara supports practitioner judgement and gives no legal, clinical or tax advice.</p>
+  </div>
+</footer>

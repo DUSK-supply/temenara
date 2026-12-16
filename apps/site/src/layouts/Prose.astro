@@ -1,0 +1,15 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+interface Props { title: string; description: string; lede?: string; image?: string; crumbs?: { href: string; label: string }[]; current?: string; updated?: string; eyebrow?: string }
+const { title, description, lede, image = 'header-docs', crumbs = [], current, updated, eyebrow } = Astro.props;
+---
+<Base title={title} description={description} current={current}>
+  <PageHero eyebrow={eyebrow} title={title} lede={lede} image={image} crumbs={crumbs} compact />
+  <article class="section">
+    <div class="narrow prose">
+      {updated && <p class="small muted">Last updated {updated}</p>}
+      <slot />
+    </div>
+  </article>
+</Base>

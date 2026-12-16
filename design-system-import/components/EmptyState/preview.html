@@ -1,0 +1,6 @@
+<!-- @dsCard group="Feedback" height=260 -->
+<div id="root" style="padding:20px;font-family:var(--font-sans,system-ui,sans-serif);color:var(--text-primary,#1e2528)"></div>
+<script>
+var T=window.Temenara,h=React.createElement;function row(l,el){return h('div',{style:{display:'grid',gap:'6px'}},h('p',{style:{margin:0,font:'500 11px/1.3 var(--font-sans,system-ui)',letterSpacing:'.04em',textTransform:'uppercase',color:'var(--text-tertiary,#646c69)'}},l),el)}
+ReactDOM.createRoot(document.getElementById("root")).render(h(T.Card,null,h(T.EmptyState,{title:'Nothing to check today',action:'Open the diary'},'When something is ready for you, it will appear here. This can wait until it does.')));
+</script>

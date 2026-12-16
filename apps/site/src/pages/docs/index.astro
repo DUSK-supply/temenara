@@ -1,0 +1,12 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import FeatureCard from '../../components/FeatureCard.astro';
+---
+<Docs title="Get set up" description="Guides for the temenara-starter and temenara-practice plugins." lede="Temenara works inside Claude as a plugin. Choose the one that matches your plan.">
+  <div class="grid">
+    <FeatureCard icon="plan" title="temenara-starter" href="/docs/starter">The free core plugin. Start here.</FeatureCard>
+    <FeatureCard icon="agents" title="temenara-practice" href="/docs/practice">The planned paid add-on for the full suite.</FeatureCard>
+    <FeatureCard icon="email" title="Support" href="/support">Stuck? Get help.</FeatureCard>
+  </div>
+  <p class="small muted" style="margin-top:2rem">Install steps will be confirmed once the plugins are published.</p>
+</Docs>

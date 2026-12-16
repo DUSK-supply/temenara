@@ -1,0 +1,47 @@
+{
+  // Placeholders only. No account ID, no resource IDs, no secrets. Nothing is deployed from this file
+  // until Dan approves the first preview deploy (docs/specs/billing-build-plan.md section 4).
+  // Secrets are set with `wrangler secret put` (names in .dev.vars.example), never here.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "temenara-web",
+  "main": ".open-next/worker.js",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "assets": { "binding": "ASSETS", "directory": ".open-next/assets" },
+  "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "temenara-web" }],
+  "vars": {
+    "NEXT_PUBLIC_PADDLE_ENV": "sandbox",
+    "NEXT_PUBLIC_PADDLE_CLIENT_TOKEN": "",
+    "NEXT_PUBLIC_WORKOS_REDIRECT_URI": "http://localhost:3000/callback"
+  },
+
+  // Bindings are not inherited by environments, so each repeats what it needs.
+  // Worker names become temenara-web-preview and temenara-web-production.
+  "env": {
+    "preview": {
+      "main": ".open-next/worker.js",
+      "assets": { "binding": "ASSETS", "directory": ".open-next/assets" },
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "temenara-web-preview" }],
+      "vars": {
+        "NEXT_PUBLIC_PADDLE_ENV": "sandbox",
+        "NEXT_PUBLIC_PADDLE_CLIENT_TOKEN": "",
+        "NEXT_PUBLIC_WORKOS_REDIRECT_URI": "https://PREVIEW_HOST/callback"
+      }
+      // "routes": [{ "pattern": "preview.temenara.dusklabs.app", "custom_domain": true }]
+    },
+    "production": {
+      "main": ".open-next/worker.js",
+      "assets": { "binding": "ASSETS", "directory": ".open-next/assets" },
+      "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "temenara-web-production" }],
+      "vars": {
+        "NEXT_PUBLIC_PADDLE_ENV": "production",
+        "NEXT_PUBLIC_PADDLE_CLIENT_TOKEN": "",
+        "NEXT_PUBLIC_WORKOS_REDIRECT_URI": "https://temenara.dusklabs.app/callback"
+      }
+      // "routes": [{ "pattern": "temenara.dusklabs.app", "custom_domain": true }]
+    }
+  }
+
+  // TODO (M2a): "d1_databases": [{ "binding": "DB", "database_name": "temenara", "database_id": "<TODO>" }]
+  // TODO (M3a, optional): "kv_namespaces": [{ "binding": "CACHE", "id": "<TODO>" }] for price-preview caching
+}

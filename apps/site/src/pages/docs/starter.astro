@@ -1,0 +1,17 @@
+---
+import Docs from '../../layouts/Docs.astro';
+import Steps from '../../components/Steps.astro';
+---
+<Docs title="Getting started with temenara-starter" description="Set up the free Temenara Starter plugin." lede="The free core plugin. Not yet published." image="header-onboarding">
+  <h2>Before you begin</h2>
+  <ul><li>A Claude account that can use plugins.</li><li>Your practice details to hand, such as your country and accrediting body.</li></ul>
+  <h2>Set up</h2>
+  <Steps steps={[
+    { title: 'Install', text: 'Open the plugin directory in Claude and find Temenara Starter. Steps will be linked here once it is published.' },
+    { title: 'Start setup', text: 'In a new conversation, ask Claude to set up Temenara.' },
+    { title: 'Answer a few questions', text: 'About 15 minutes, one at a time. It skips what it already knows and saves as you go, so you can stop and resume.' },
+  ]} />
+  <h2>What to expect</h2>
+  <ul><li>Client codes are used in place of names.</li><li>Every email or record change waits for your yes.</li><li>Risk mentions stop the work and come back to you.</li></ul>
+  <p class="muted">Want more? See <a href="/docs/practice">temenara-practice</a>.</p>
+</Docs>

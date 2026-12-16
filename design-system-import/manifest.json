@@ -1,0 +1,569 @@
+{
+  "manifestVersion": 3,
+  "name": "Temenara",
+  "namespace": "Temenara",
+  "files": [
+    "assets/Explorations/README.md",
+    "assets/Icons/README.md",
+    "assets/Identity/README.md",
+    "assets/Media/README.md",
+    "build-plan.md",
+    "components/ApprovalCard/README.md",
+    "components/Badge/README.md",
+    "components/Button/README.md",
+    "components/Card/README.md",
+    "components/Checkbox/README.md",
+    "components/ClientCodeField/README.md",
+    "components/EmptyState/README.md",
+    "components/IconButton/README.md",
+    "components/InlineAlert/README.md",
+    "components/Loader/README.md",
+    "components/LogoReveal/README.md",
+    "components/Readiness/README.md",
+    "components/ReadyRow/README.md",
+    "components/Reveal/README.md",
+    "components/RiskStop/README.md",
+    "components/SegmentedControl/README.md",
+    "components/StatBlock/README.md",
+    "components/SuccessMark/README.md",
+    "components/Switch/README.md",
+    "components/Table/README.md",
+    "components/Tabs/README.md",
+    "components/TextField/README.md",
+    "components/Toast/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "components/index.d.ts",
+    "design-decisions.md",
+    "fonts/InstrumentSans-latin-ext-wght.woff2",
+    "fonts/InstrumentSans-latin-wght-italic.woff2",
+    "fonts/InstrumentSans-latin-wght.woff2",
+    "fonts/InstrumentSerif-latin-400.woff2",
+    "icons/icons.json",
+    "icons/sprite.svg",
+    "icons/svg/add.svg",
+    "icons/svg/agent-on.svg",
+    "icons/svg/agents.svg",
+    "icons/svg/approve.svg",
+    "icons/svg/billing.svg",
+    "icons/svg/calendar-event.svg",
+    "icons/svg/caution.svg",
+    "icons/svg/chart-bar.svg",
+    "icons/svg/chart-line.svg",
+    "icons/svg/chevron-down.svg",
+    "icons/svg/chevron-left.svg",
+    "icons/svg/chevron-right.svg",
+    "icons/svg/chevron-up.svg",
+    "icons/svg/client-code.svg",
+    "icons/svg/close.svg",
+    "icons/svg/connection-tool.svg",
+    "icons/svg/connections.svg",
+    "icons/svg/copy.svg",
+    "icons/svg/cpd.svg",
+    "icons/svg/decline.svg",
+    "icons/svg/diary.svg",
+    "icons/svg/document.svg",
+    "icons/svg/done.svg",
+    "icons/svg/download.svg",
+    "icons/svg/drag.svg",
+    "icons/svg/drift.svg",
+    "icons/svg/edit.svg",
+    "icons/svg/email.svg",
+    "icons/svg/export.svg",
+    "icons/svg/external.svg",
+    "icons/svg/file-csv.svg",
+    "icons/svg/file-pdf.svg",
+    "icons/svg/filter.svg",
+    "icons/svg/home.svg",
+    "icons/svg/info.svg",
+    "icons/svg/insurance.svg",
+    "icons/svg/invoice.svg",
+    "icons/svg/key-value.svg",
+    "icons/svg/mark-reviewed.svg",
+    "icons/svg/menu.svg",
+    "icons/svg/money.svg",
+    "icons/svg/month-end.svg",
+    "icons/svg/more.svg",
+    "icons/svg/notifications.svg",
+    "icons/svg/offline.svg",
+    "icons/svg/pending.svg",
+    "icons/svg/plan.svg",
+    "icons/svg/policies.svg",
+    "icons/svg/read-only.svg",
+    "icons/svg/readiness.svg",
+    "icons/svg/ready-to-check.svg",
+    "icons/svg/receipt-paid.svg",
+    "icons/svg/registration.svg",
+    "icons/svg/renewals.svg",
+    "icons/svg/review-queue.svg",
+    "icons/svg/risk-stop.svg",
+    "icons/svg/saved.svg",
+    "icons/svg/savings.svg",
+    "icons/svg/schedule.svg",
+    "icons/svg/search.svg",
+    "icons/svg/send.svg",
+    "icons/svg/session.svg",
+    "icons/svg/settings.svg",
+    "icons/svg/sort.svg",
+    "icons/svg/supervision.svg",
+    "icons/svg/tax-preparation.svg",
+    "icons/svg/today.svg",
+    "icons/svg/undo.svg",
+    "icons/svg/waiting-list.svg",
+    "media.md",
+    "media/manifest.json",
+    "media/style-recipes.md",
+    "prompt-summary.md",
+    "tokens-reference.md",
+    "tokens.css",
+    "tokens/tailwind-theme.css",
+    "tokens/temenara.css",
+    "tokens/temenara.tokens.d.ts",
+    "tokens/temenara.tokens.json"
+  ],
+  "libraries": [
+    {
+      "name": "react",
+      "version": "18",
+      "global": "React"
+    },
+    {
+      "name": "react-dom",
+      "version": "18",
+      "global": "ReactDOM"
+    }
+  ],
+  "components": [
+    {
+      "name": "Icon"
+    },
+    {
+      "name": "Button",
+      "group": "Actions",
+      "summary": "Starts an action, named by its outcome (\"Send 3 invoices\", never \"Submit\")."
+    },
+    {
+      "name": "IconButton",
+      "group": "Actions",
+      "summary": "An icon-only action for compact toolbars and rows; it always has an accessible name."
+    },
+    {
+      "name": "TextField",
+      "group": "Forms",
+      "summary": "A labelled single-line input with helper, error and counter slots."
+    },
+    {
+      "name": "ClientCodeField",
+      "group": "Forms",
+      "summary": "The field where a client is identified."
+    },
+    {
+      "name": "Checkbox",
+      "group": "Forms",
+      "summary": "Independent on/off choices, or selection in lists and tables."
+    },
+    {
+      "name": "Switch",
+      "group": "Forms",
+      "summary": "Turns a setting or agent on and off immediately."
+    },
+    {
+      "name": "SegmentedControl",
+      "group": "Navigation",
+      "summary": "Switches between 2 to 5 views of the same content."
+    },
+    {
+      "name": "Tabs",
+      "group": "Navigation",
+      "summary": "Sections of one object or page."
+    },
+    {
+      "name": "Badge",
+      "group": "Status",
+      "summary": "A short status or category label."
+    },
+    {
+      "name": "Card",
+      "group": "Layout",
+      "summary": "A flat container for one object or group."
+    },
+    {
+      "name": "StatBlock",
+      "group": "Data",
+      "summary": "One number with its label."
+    },
+    {
+      "name": "InlineAlert",
+      "group": "Status",
+      "summary": "A calm message inside the page, tied to what it describes."
+    },
+    {
+      "name": "ApprovalCard",
+      "group": "Domain",
+      "summary": "The approve-before-action pattern."
+    },
+    {
+      "name": "RiskStop",
+      "group": "Domain",
+      "summary": "Appears when a note or message mentions risk to a real person."
+    },
+    {
+      "name": "ReadyRow",
+      "group": "Domain",
+      "summary": "One item in the review queue (\"ready for you to check\")."
+    },
+    {
+      "name": "Readiness",
+      "group": "Data",
+      "summary": "Shows how close a month-end, tax preparation or renewal is to ready."
+    },
+    {
+      "name": "Table",
+      "group": "Data",
+      "summary": "Rows of records."
+    },
+    {
+      "name": "Toast",
+      "group": "Feedback",
+      "summary": "Brief confirmation of something the practitioner just did."
+    },
+    {
+      "name": "EmptyState",
+      "group": "Feedback",
+      "summary": "What a view says when it has nothing in it yet."
+    },
+    {
+      "name": "LogoReveal",
+      "group": "Motion",
+      "summary": "The Tend mark drawing itself, then the wordmark settling in."
+    },
+    {
+      "name": "Loader",
+      "group": "Motion",
+      "summary": "Indeterminate loading: the Tend stroke traces and releases on a 1.6s cycle with the seed held still."
+    },
+    {
+      "name": "SuccessMark",
+      "group": "Motion",
+      "summary": "Confirmation that an approved action finished: the circle draws (240ms) and the tick follows (180ms, from 200ms)."
+    },
+    {
+      "name": "Reveal",
+      "group": "Motion",
+      "summary": "Section reveal on scroll: content rises 8px and fades in once (240ms, ease-enter)."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Identity",
+      "order": [
+        "mark-ink.svg",
+        "mark-reversed.svg",
+        "mark-one-colour-ink.svg",
+        "mark-one-colour-paper.svg",
+        "icon-tile-light.svg",
+        "icon-tile-dark.svg",
+        "icon-tile-paper.svg",
+        "wordmark-ink.svg",
+        "wordmark-reversed.svg",
+        "lockup-horizontal-ink.svg",
+        "lockup-horizontal-reversed.svg",
+        "lockup-stacked-ink.svg",
+        "lockup-stacked-reversed.svg",
+        "lockup-for-claude-ink.svg",
+        "lockup-for-claude-reversed.svg",
+        "lockup-endorsed-ink.svg",
+        "lockup-endorsed-reversed.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Identity/mark-ink.svg",
+          "id": "b5669e5ec008894a3fc69b778a3ecdbd"
+        },
+        {
+          "path": "assets/Identity/mark-reversed.svg",
+          "id": "9dd7b722dde810146c7a784f35dc7b7b"
+        },
+        {
+          "path": "assets/Identity/mark-one-colour-ink.svg",
+          "id": "c8e67f31c62b410c459f612e9ce165f9"
+        },
+        {
+          "path": "assets/Identity/mark-one-colour-paper.svg",
+          "id": "2e1a27c5099327c9e5a9fc75078772eb"
+        },
+        {
+          "path": "assets/Identity/icon-tile-light.svg",
+          "id": "3a9b91163d2d422709474b8f04d8a64d"
+        },
+        {
+          "path": "assets/Identity/icon-tile-dark.svg",
+          "id": "6d81ddae241aafa345018dc784820072"
+        },
+        {
+          "path": "assets/Identity/icon-tile-paper.svg",
+          "id": "743533b5c95eeb1f93d9ae0fb835c238"
+        },
+        {
+          "path": "assets/Identity/wordmark-ink.svg",
+          "id": "e88d5d23069b550098b1dc5eeb2a6572"
+        },
+        {
+          "path": "assets/Identity/wordmark-reversed.svg",
+          "id": "977b4a63dc0656ef210f503854180aed"
+        },
+        {
+          "path": "assets/Identity/lockup-horizontal-ink.svg",
+          "id": "e28b24469ce4e1457a349d4449693f1b"
+        },
+        {
+          "path": "assets/Identity/lockup-horizontal-reversed.svg",
+          "id": "5dea85675074648fb3d0eb370ae6b91d"
+        },
+        {
+          "path": "assets/Identity/lockup-stacked-ink.svg",
+          "id": "68ed30be04a8eec7f376548bddc9ce65"
+        },
+        {
+          "path": "assets/Identity/lockup-stacked-reversed.svg",
+          "id": "6cca8d0cef339e30991c46a77d3be036"
+        },
+        {
+          "path": "assets/Identity/lockup-for-claude-ink.svg",
+          "id": "03c960b46ecfa90985132918494e194b"
+        },
+        {
+          "path": "assets/Identity/lockup-for-claude-reversed.svg",
+          "id": "288503b174695cd54483bf1d0fefaa7f"
+        },
+        {
+          "path": "assets/Identity/lockup-endorsed-ink.svg",
+          "id": "df074769e827cb7c35234a404905a391"
+        },
+        {
+          "path": "assets/Identity/lockup-endorsed-reversed.svg",
+          "id": "9101ebab9e7a6afc4cf0d73e2edaad4a"
+        }
+      ]
+    },
+    {
+      "name": "Icons",
+      "tile": "l",
+      "order": [
+        "sticker-sheet.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Icons/sticker-sheet.svg",
+          "id": "f6e927c12ffb1ef01b418189dfeea47b"
+        }
+      ]
+    },
+    {
+      "name": "Media",
+      "tile": "l",
+      "order": [
+        "style-frames-sheet.jpg",
+        "contact-sheet-batch3.jpg",
+        "contact-sheet-batch4-6.jpg",
+        "contact-sheet-motion.jpg",
+        "contact-sheet-motion-dark.jpg"
+      ],
+      "files": [
+        {
+          "path": "assets/Media/style-frames-sheet.jpg",
+          "id": "9f2efd77d62d8003c882f37daf2429cb"
+        },
+        {
+          "path": "assets/Media/contact-sheet-batch3.jpg",
+          "id": "924e984e8880fea018ae2373d35e5452"
+        },
+        {
+          "path": "assets/Media/contact-sheet-batch4-6.jpg",
+          "id": "a72f850cd48a0c951076cf741c312e63"
+        },
+        {
+          "path": "assets/Media/contact-sheet-motion.jpg",
+          "id": "151840b9fb24fb658bf74fe803409973"
+        },
+        {
+          "path": "assets/Media/contact-sheet-motion-dark.jpg",
+          "id": "e1b297b27f29c9204ecedd29c1f547ab"
+        }
+      ]
+    },
+    {
+      "name": "Explorations",
+      "tile": "l",
+      "order": [
+        "mark-directions.svg",
+        "wordmark-construction.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Explorations/mark-directions.svg",
+          "id": "d27e48dd2c5e7bee1f8a779f54acffe5"
+        },
+        {
+          "path": "assets/Explorations/wordmark-construction.svg",
+          "id": "abe5530db9799ba46b19a6804a1c9307"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Explorations/mark-directions.svg": {
+        "store": "blob",
+        "id": "d27e48dd2c5e7bee1f8a779f54acffe5",
+        "bytes": 16677,
+        "type": "image/svg+xml"
+      },
+      "assets/Explorations/wordmark-construction.svg": {
+        "store": "blob",
+        "id": "abe5530db9799ba46b19a6804a1c9307",
+        "bytes": 13105,
+        "type": "image/svg+xml"
+      },
+      "assets/Icons/sticker-sheet.svg": {
+        "store": "blob",
+        "id": "f6e927c12ffb1ef01b418189dfeea47b",
+        "bytes": 25691,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/icon-tile-dark.svg": {
+        "store": "blob",
+        "id": "6d81ddae241aafa345018dc784820072",
+        "bytes": 2175,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/icon-tile-light.svg": {
+        "store": "blob",
+        "id": "3a9b91163d2d422709474b8f04d8a64d",
+        "bytes": 2175,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/icon-tile-paper.svg": {
+        "store": "blob",
+        "id": "743533b5c95eeb1f93d9ae0fb835c238",
+        "bytes": 2175,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/lockup-endorsed-ink.svg": {
+        "store": "blob",
+        "id": "df074769e827cb7c35234a404905a391",
+        "bytes": 26864,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/lockup-endorsed-reversed.svg": {
+        "store": "blob",
+        "id": "9101ebab9e7a6afc4cf0d73e2edaad4a",
+        "bytes": 26864,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/lockup-for-claude-ink.svg": {
+        "store": "blob",
+        "id": "03c960b46ecfa90985132918494e194b",
+        "bytes": 22026,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/lockup-for-claude-reversed.svg": {
+        "store": "blob",
+        "id": "288503b174695cd54483bf1d0fefaa7f",
+        "bytes": 22026,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/lockup-horizontal-ink.svg": {
+        "store": "blob",
+        "id": "e28b24469ce4e1457a349d4449693f1b",
+        "bytes": 14823,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/lockup-horizontal-reversed.svg": {
+        "store": "blob",
+        "id": "5dea85675074648fb3d0eb370ae6b91d",
+        "bytes": 14823,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/lockup-stacked-ink.svg": {
+        "store": "blob",
+        "id": "68ed30be04a8eec7f376548bddc9ce65",
+        "bytes": 18617,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/lockup-stacked-reversed.svg": {
+        "store": "blob",
+        "id": "6cca8d0cef339e30991c46a77d3be036",
+        "bytes": 18617,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/mark-ink.svg": {
+        "store": "blob",
+        "id": "b5669e5ec008894a3fc69b778a3ecdbd",
+        "bytes": 617,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/mark-one-colour-ink.svg": {
+        "store": "blob",
+        "id": "c8e67f31c62b410c459f612e9ce165f9",
+        "bytes": 617,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/mark-one-colour-paper.svg": {
+        "store": "blob",
+        "id": "2e1a27c5099327c9e5a9fc75078772eb",
+        "bytes": 617,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/mark-reversed.svg": {
+        "store": "blob",
+        "id": "9dd7b722dde810146c7a784f35dc7b7b",
+        "bytes": 617,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/wordmark-ink.svg": {
+        "store": "blob",
+        "id": "e88d5d23069b550098b1dc5eeb2a6572",
+        "bytes": 15736,
+        "type": "image/svg+xml"
+      },
+      "assets/Identity/wordmark-reversed.svg": {
+        "store": "blob",
+        "id": "977b4a63dc0656ef210f503854180aed",
+        "bytes": 15736,
+        "type": "image/svg+xml"
+      },
+      "assets/Media/contact-sheet-batch3.jpg": {
+        "store": "blob",
+        "id": "924e984e8880fea018ae2373d35e5452",
+        "bytes": 238599,
+        "type": "image/jpeg"
+      },
+      "assets/Media/contact-sheet-batch4-6.jpg": {
+        "store": "blob",
+        "id": "a72f850cd48a0c951076cf741c312e63",
+        "bytes": 244562,
+        "type": "image/jpeg"
+      },
+      "assets/Media/contact-sheet-motion-dark.jpg": {
+        "store": "blob",
+        "id": "e1b297b27f29c9204ecedd29c1f547ab",
+        "bytes": 305301,
+        "type": "image/jpeg"
+      },
+      "assets/Media/contact-sheet-motion.jpg": {
+        "store": "blob",
+        "id": "151840b9fb24fb658bf74fe803409973",
+        "bytes": 353035,
+        "type": "image/jpeg"
+      },
+      "assets/Media/style-frames-sheet.jpg": {
+        "store": "blob",
+        "id": "9f2efd77d62d8003c882f37daf2429cb",
+        "bytes": 518943,
+        "type": "image/jpeg"
+      }
+    },
+    "blobBytesUsed": 1921038
+  }
+}

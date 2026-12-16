@@ -1,0 +1,6 @@
+<!-- @dsCard group="Data" height=300 -->
+<div id="root" style="padding:20px;font-family:var(--font-sans,system-ui,sans-serif);color:var(--text-primary,#1e2528)"></div>
+<script>
+var T=window.Temenara,h=React.createElement;function row(l,el){return h('div',{style:{display:'grid',gap:'6px'}},h('p',{style:{margin:0,font:'500 11px/1.3 var(--font-sans,system-ui)',letterSpacing:'.04em',textTransform:'uppercase',color:'var(--text-tertiary,#646c69)'}},l),el)}
+ReactDOM.createRoot(document.getElementById("root")).render(h(T.Table,{caption:'Invoices',columns:[{key:'code',label:'Client'},{key:'date',label:'Issued',sort:'descending'},{key:'status',label:'Status'},{key:'amt',label:'Amount',num:true}],rows:[{code:'IND-001',date:'12 Jan 2026',status:h(T.Badge,{tone:'success'},'Paid'),amt:'£340.00'},{code:'IND-004',date:'12 Jan 2026',status:h(T.Badge,{tone:'caution'},'Due this week'),amt:'£170.00'},{code:'IND-009',date:'5 Jan 2026',status:h(T.Badge,{tone:'accent'},'Ready for you to check'),amt:'£85.00'}]}));
+</script>

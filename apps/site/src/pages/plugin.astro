@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FeatureCard from '../components/FeatureCard.astro';
+import Steps from '../components/Steps.astro';
+import Button from '../components/Button.astro';
+---
+<Base title="Temenara for Claude" description="The Temenara plugins for Claude: Starter and Practice." current="/plugin">
+  <PageHero eyebrow="Plugin" title="Temenara for Claude" lede="Temenara works inside Claude as a plugin, so the admin happens where you already work." image="header-plugin">
+    <div class="actions"><Button href="/docs/starter" icon="chevron-right">Set up Starter</Button><Button href="/docs/practice" variant="secondary">About Practice</Button></div>
+  </PageHero>
+  <section class="section">
+    <div class="wrap">
+      <div class="grid">
+        <FeatureCard icon="plan" title="temenara-starter" href="/docs/starter">The free core: waiting list, diary, invoices and renewals.</FeatureCard>
+        <FeatureCard icon="agents" title="temenara-practice" href="/docs/practice">The planned paid add-on: tax, legal references, dashboards and agents.</FeatureCard>
+        <FeatureCard icon="connections" title="Your own tools" href="/docs">Connections to calendar, email and accounting start read-only.</FeatureCard>
+      </div>
+    </div>
+  </section>
+  <section class="section band">
+    <div class="narrow"><h2>How it works</h2>
+      <Steps steps={[
+        { title: 'Install the plugin', text: 'Add Temenara Starter from the plugin directory in Claude.' },
+        { title: 'Answer a short setup', text: 'About 15 minutes, one question at a time. It saves as you go, so you can stop and resume.' },
+        { title: 'Ask for what you need', text: 'Every send or change shows its exact effect and waits for your yes.' },
+      ]} />
+    </div>
+  </section>
+</Base>

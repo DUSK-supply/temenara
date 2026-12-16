@@ -1,0 +1,11 @@
+---
+import Policy from '../layouts/Policy.astro';
+import { legal } from '../data/site';
+---
+<Policy title="Your data rights" description="See, correct, export or delete what we hold.">
+  <p>You can ask us to show you, correct, export or delete what we hold, and to restrict or object to how we use it.</p>
+  <h2>Delete your account</h2>
+  <p>Deleting your account removes your Temenara data and the connections you approved. <strong>It does not delete your sign-in login</strong> held by our sign-in provider, WorkOS, while Temenara shares that service with other products from {legal.controller}. We will say so before you confirm.</p>
+  <h2>Other requests</h2>
+  <p>Email <a href={`mailto:${legal.supportEmail}`}>{legal.supportEmail}</a>. We reply within one month. You can also complain to the <a href="https://ico.org.uk">Information Commissioner's Office</a>.</p>
+</Policy>

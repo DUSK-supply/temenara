@@ -1,0 +1,11 @@
+/* Shared Tailwind v4 theme. Tokens come from docs/brand.md. Import after `@import "tailwindcss";`. */
+@theme {
+  --color-paper: #f5f4f2;
+  --color-ink: #1e2528;
+  --color-slate: #4f5b60;
+  --color-clay: #a4472e;
+  --color-night: #171c1f;
+  --color-lamp: #e9b35a;
+  --color-stone: #d8d2c8;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+}

@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "temenara": {
+      "type": "http",
+      "url": "https://temenara.dusklabs.app/mcp"
+    }
+  }
+}
