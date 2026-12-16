@@ -1,5 +1,5 @@
 {
-  // Scaffold only. Not deployed. Account (Dusk State) and route are set at deploy time.
+  // Preview on workers.dev (account Dusk State). Production route and domain need approval.
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "temenara-site",
   "compatibility_date": "2026-12-01",
