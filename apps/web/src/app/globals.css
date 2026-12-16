@@ -2,7 +2,7 @@
 @import "@temenara/config/tailwind/theme.css";
 
 body {
-  background: var(--color-paper);
-  color: var(--color-ink);
+  background: var(--canvas);
+  color: var(--text-primary);
   font-family: var(--font-sans);
 }

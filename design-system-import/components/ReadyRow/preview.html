@@ -1,0 +1,6 @@
+<!-- @dsCard group="Domain" height=230 -->
+<div id="root" style="padding:20px;font-family:var(--font-sans,system-ui,sans-serif);color:var(--text-primary,#1e2528)"></div>
+<script>
+var T=window.Temenara,h=React.createElement;function row(l,el){return h('div',{style:{display:'grid',gap:'6px'}},h('p',{style:{margin:0,font:'500 11px/1.3 var(--font-sans,system-ui)',letterSpacing:'.04em',textTransform:'uppercase',color:'var(--text-tertiary,#646c69)'}},l),el)}
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{role:'list',style:{border:'1px solid var(--border-hairline,#d6d8d2)',borderRadius:'14px',background:'var(--surface-base,#fff)',overflow:'hidden'}},h(T.ReadyRow,{title:'Invoice for IND-001',meta:'4 sessions in January · due 31 Jan',amount:'£340.00'}),h(T.ReadyRow,{icon:'email',title:'Reminder to IND-009',meta:'Second reminder · drafted today',action:'Read'}),h(T.ReadyRow,{icon:'renewals',title:'Insurance renewal',meta:'Renews 27 Dec · quote attached',action:'Review'})));
+</script>

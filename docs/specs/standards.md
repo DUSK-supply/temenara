@@ -1,6 +1,6 @@
 # Temenara naming, tone and file standards (enhancement 13.5)
 
-Status: design for build threads. Author: T09 (Opus). Date: 15 Dec 2026. Source of truth for tone: `temenara-brand-package/BRAND.md` (copied rules in `docs/brand.md`). Precedence: validation report, then project instructions, then this file. Aligned with `docs/specs/legal-fetch.md` (new skill `legal-sources`, reference layout, header block).
+Status: design for build threads. Author: T09 (Opus). Date: 15 Dec 2026. Source of truth for tone: `temenara-brand-package/BRAND.md` (copied rules in `design-system-import/README.md`). Precedence: validation report, then project instructions, then this file. Aligned with `docs/specs/legal-fetch.md` (new skill `legal-sources`, reference layout, header block).
 
 Applies to every new or changed SKILL.md, agent, reference and README line. Build threads check their output against section 9 before handoff.
 

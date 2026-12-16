@@ -6,7 +6,7 @@ import sans from '@temenara/design/fonts/InstrumentSans-latin-wght.woff2?url';
 import serif from '@temenara/design/fonts/InstrumentSerif-latin-400.woff2?url';
 
 interface Props { title: string; description: string; current?: string; image?: string }
-const { title, description, current, image = '/og-cover.png' } = Astro.props;
+const { title, description, current, image = '/og-cover.jpg' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const full = title === 'Temenara' ? title : `${title} | Temenara`;
 ---
@@ -28,7 +28,8 @@ const full = title === 'Temenara' ? title : `${title} | Temenara`;
     <meta property="og:type" content="website" />
     <meta property="og:image" content={new URL(image, Astro.site)} />
     <script is:inline>
-      try { var t = localStorage.getItem('tmn-theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+      var t = null; try { t = localStorage.getItem('tmn-theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     </script>
   </head>
   <body>

@@ -4,7 +4,7 @@ interface Props { icon: string; title: string; href?: string }
 const { icon, title, href } = Astro.props;
 const Tag = href ? 'a' : 'div';
 ---
-<Tag class="card feature reveal" href={href}>
+<Tag class="tmn-card tmn-card--flat card feature reveal" href={href}>
   <Icon name={icon} size={24} />
   <h3>{title}</h3>
   <p><slot /></p>

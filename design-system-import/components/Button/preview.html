@@ -1,0 +1,9 @@
+<!-- @dsCard group="Actions" height=300 -->
+<div id="root" style="padding:20px;font-family:var(--font-sans,system-ui,sans-serif);color:var(--text-primary,#1e2528)"></div>
+<script>
+var T=window.Temenara,h=React.createElement;function row(l,el){return h('div',{style:{display:'grid',gap:'6px'}},h('p',{style:{margin:0,font:'500 11px/1.3 var(--font-sans,system-ui)',letterSpacing:'.04em',textTransform:'uppercase',color:'var(--text-tertiary,#646c69)'}},l),el)}
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{display:'grid',gap:'20px'}},
+row('Variants',h('div',{style:{display:'flex',gap:'12px',flexWrap:'wrap'}},h(T.Button,{icon:'send'},'Send 3 invoices'),h(T.Button,{variant:'secondary'},'Edit first'),h(T.Button,{variant:'tertiary'},'Not now'),h(T.Button,{variant:'text'},'See what changed'))),
+row('States (primary)',h('div',{style:{display:'flex',gap:'12px',flexWrap:'wrap'}},h(T.Button,null,'Default'),h(T.Button,{forceState:'hover'},'Hover'),h(T.Button,{forceState:'pressed'},'Pressed'),h(T.Button,{forceState:'focus'},'Focus'),h(T.Button,{loading:true,loadingLabel:'Sending'},'Send'),h(T.Button,{disabled:true},'Disabled'))),
+row('Sizes',h('div',{style:{display:'flex',gap:'12px',alignItems:'center'}},h(T.Button,{size:'sm'},'Small 32'),h(T.Button,null,'Medium 40'),h(T.Button,{size:'lg'},'Large 44')))));
+</script>

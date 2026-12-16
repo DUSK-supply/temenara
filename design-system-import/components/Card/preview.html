@@ -1,0 +1,6 @@
+<!-- @dsCard group="Layout" height=260 -->
+<div id="root" style="padding:20px;font-family:var(--font-sans,system-ui,sans-serif);color:var(--text-primary,#1e2528)"></div>
+<script>
+var T=window.Temenara,h=React.createElement;function row(l,el){return h('div',{style:{display:'grid',gap:'6px'}},h('p',{style:{margin:0,font:'500 11px/1.3 var(--font-sans,system-ui)',letterSpacing:'.04em',textTransform:'uppercase',color:'var(--text-tertiary,#646c69)'}},l),el)}
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{display:'grid',gap:'16px',gridTemplateColumns:'repeat(3,minmax(0,1fr))'}},h(T.Card,null,h('p',{style:{margin:0}},'Flat card: surface-base, 1px hairline, radius 14, no shadow.')),h(T.Card,{variant:'tint'},h('p',{style:{margin:0}},'Tint card: wells and done states.')),h(T.Card,{variant:'inverse'},h('p',{style:{margin:0}},'Inverse card: one per page at most.'))));
+</script>

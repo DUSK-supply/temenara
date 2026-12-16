@@ -20,11 +20,11 @@ const faq = [
   <PageHero eyebrow="Pricing" title="Start free, upgrade when it helps" lede="Starter is meant to be useful on its own. Practice adds the rest when you are ready." image="header-pricing" />
   <section class="section">
     <div class="wrap">
-      <div class="note" role="note"><strong>Prices not set yet</strong><p>Plan contents and prices are not decided. Nothing on this page is an offer.</p></div>
+      <div class="tmn-alert tmn-alert--info" role="note"><div class="tmn-alert__body"><p class="tmn-alert__title">Prices not set yet</p><p>Plan contents and prices are not decided. Nothing on this page is an offer.</p></div></div>
       <div class="plans">
         {plans.map((p) => (
           <div class={`plan reveal ${p.featured ? 'featured' : ''}`}>
-            {p.featured && <span class="badge">Planned</span>}
+            {p.featured && <span class="tmn-badge tmn-badge--accent">Planned</span>}
             <h3>{p.name}</h3>
             <p class="muted small">{p.who}</p>
             <p class="price">{p.price}</p>

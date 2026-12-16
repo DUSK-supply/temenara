@@ -1,0 +1,6 @@
+<!-- @dsCard group="Data" height=140 -->
+<div id="root" style="padding:20px;font-family:var(--font-sans,system-ui,sans-serif);color:var(--text-primary,#1e2528)"></div>
+<script>
+var T=window.Temenara,h=React.createElement;function row(l,el){return h('div',{style:{display:'grid',gap:'6px'}},h('p',{style:{margin:0,font:'500 11px/1.3 var(--font-sans,system-ui)',letterSpacing:'.04em',textTransform:'uppercase',color:'var(--text-tertiary,#646c69)'}},l),el)}
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{display:'grid',gap:'24px',gridTemplateColumns:'repeat(3,minmax(0,1fr))'}},h(T.StatBlock,{label:'Invoiced this month',value:'£2,380.00',detail:'28 sessions'}),h(T.StatBlock,{label:'Waiting list',value:'6',detail:'Longest wait 19 days'}),h(T.StatBlock,{label:'Admin time saved',value:'3h 40m',detail:'Estimate, last 4 weeks'})));
+</script>

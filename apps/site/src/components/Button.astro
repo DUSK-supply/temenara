@@ -2,7 +2,7 @@
 interface Props { href: string; variant?: 'primary' | 'secondary'; icon?: string; size?: 'sm' | 'md' }
 const { href, variant = 'primary', icon, size = 'md' } = Astro.props;
 ---
-<a class={`btn btn-${variant} ${size === 'sm' ? 'btn-sm' : ''}`} href={href}>
+<a class={`tmn-btn tmn-btn--${variant} ${size === 'sm' ? 'tmn-btn--sm' : ''}`} href={href} style="text-decoration:none">
   <slot />
   {icon && <svg class="icon" width="16" height="16" aria-hidden="true" focusable="false"><use href={`/icons.svg#tmn-${icon}`} /></svg>}
 </a>

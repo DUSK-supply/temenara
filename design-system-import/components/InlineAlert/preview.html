@@ -1,0 +1,6 @@
+<!-- @dsCard group="Status" height=300 -->
+<div id="root" style="padding:20px;font-family:var(--font-sans,system-ui,sans-serif);color:var(--text-primary,#1e2528)"></div>
+<script>
+var T=window.Temenara,h=React.createElement;function row(l,el){return h('div',{style:{display:'grid',gap:'6px'}},h('p',{style:{margin:0,font:'500 11px/1.3 var(--font-sans,system-ui)',letterSpacing:'.04em',textTransform:'uppercase',color:'var(--text-tertiary,#646c69)'}},l),el)}
+ReactDOM.createRoot(document.getElementById("root")).render(h('div',{style:{display:'grid',gap:'12px'}},h(T.InlineAlert,{tone:'info',title:'BACP updated its guidance'},'Two of your policies may need a look. Nothing has changed yet.'),h(T.InlineAlert,{tone:'caution',title:'Insurance renews in 12 days'},'This can wait until Monday, but not much longer.'),h(T.InlineAlert,{tone:'success',title:'Month-end is ready'},'Everything for December is in one place for you to check.')));
+</script>
