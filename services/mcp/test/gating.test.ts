@@ -17,6 +17,7 @@ describe("tool listing is gated by plan, generated from the matrix", () => {
 
   it("guest sees only the public tools", async () => {
     expect(await listToolNames("guest")).toEqual([
+      "temenara_agent_brief",
       "temenara_directory_bodies",
       "temenara_directory_sources",
       "temenara_plan_status",

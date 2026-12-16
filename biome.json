@@ -1,6 +1,6 @@
 {
   "files": {
-    "includes": ["apps/*/src/**", "packages/**", "services/**", "!**/dist", "!**/.astro", "!**/node_modules"]
+    "includes": ["apps/*/src/**", "packages/**", "services/**", "!**/dist", "!**/*.generated.ts", "!**/.astro", "!**/node_modules"]
   },
   "linter": {
     "enabled": true,
